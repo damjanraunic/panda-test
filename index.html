@@ -702,6 +702,15 @@ button.gm-card:hover{border-color:var(--jade)}
 .zi-practise{margin:12px 0 4px;border:1.5px solid var(--line-2);border-radius:var(--r);padding:10px 12px}
 .zi-modes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .zi-uh{font-size:15px;margin:14px 0 6px}
+.u-fold{border-bottom:1px solid var(--line)}.u-fold>summary{display:flex;align-items:center;gap:10px;padding:14px 2px;cursor:pointer;font-weight:700;font-size:16px;list-style:none}.u-fold>summary::-webkit-details-marker{display:none}.u-fold>summary::after{content:'▸';margin-left:auto;color:var(--muted);transition:transform .2s}.u-fold[open]>summary::after{transform:rotate(90deg)}.u-fold>.cat:first-of-type,.u-fold>summary+.cat{margin-top:4px}.u-fold>.cat:last-child{margin-bottom:14px}
+.gs-h{margin:18px 0 4px}.gs-pt{padding:14px 0;border-bottom:1px solid var(--line)}.gs-pt h3{margin:0 0 4px;font-size:17px}.gs-pt>p{margin:0 0 8px}.gs-pt .exs{margin:0}.gs-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0}
+.gs-watch{margin:18px 0 6px;padding:14px 16px;border:2px solid var(--red);border-radius:12px}.gs-watch h3{margin:0 0 8px;color:var(--red)}.gs-w{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}.gs-w:first-of-type{border-top:0}.gs-no,.gs-yes{font-family:var(--hz),var(--ui);font-size:17px}.gs-no{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}.gs-yes{color:var(--jade)}.gs-w .small{flex-basis:100%}
+.tl{position:relative}.tl-new{position:absolute;top:-6px;left:-6px;z-index:2;background:var(--red);color:var(--onred);font:700 10px/1 var(--ui);letter-spacing:.5px;text-transform:uppercase;padding:4px 6px;border-radius:999px;pointer-events:none}
+.res-side{margin-top:26px;border-top:2px solid var(--rule);padding-top:12px}.res-chart{display:flex;align-items:flex-end;gap:4px;height:64px;margin:8px 0 6px}.res-b{flex:1;max-width:22px;border-radius:3px 3px 0 0;background:var(--line-2)}.res-b.hi{background:var(--jade)}.res-b.mid{background:var(--muted)}.res-b.lo{background:var(--red)}
+.res-list{list-style:none;margin:6px 0 0;padding:0}.res-list li{display:grid;grid-template-columns:5.5em 3.2em 1fr;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}.res-avg{margin:0}
+@media (max-width:1099px){.res-wrap.res-none .res-side{display:none}.res-side .res-list li:nth-child(n+4){display:none}.res-wrap.res-mock .res-side{display:none}}
+@media (min-width:1100px){.res-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}.res-side{margin-top:6px;position:sticky;top:24px}.res-wrap.res-mock .res-main .mk-hist{display:none}}
+.poly{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--red);background:var(--paper2)}
 .zi-ud{border-bottom:1px solid var(--line)}.zi-ud>summary.zi-uh{display:flex;align-items:center;gap:10px;margin:0;padding:12px 2px;cursor:pointer;font-weight:700;list-style:none}
 .zi-ud>summary::-webkit-details-marker{display:none}.zi-ud>summary::after{content:'▸';margin-left:auto;color:var(--muted);transition:transform .2s}.zi-ud[open]>summary::after{transform:rotate(90deg)}.zi-ud>.zi-mine{padding:0 0 14px}
 .zi-mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
@@ -1112,6 +1121,7 @@ body.lesson main.enter-l{animation:up .4s cubic-bezier(.2,.8,.2,1)}
 .ln-qt{font-size:22px;font-weight:700;margin:0;text-align:left;line-height:1.3;letter-spacing:-.2px}
 .ln-qt .big-in{font-size:44px;font-weight:700;vertical-align:-6px;margin:0 4px}
 .ln-qt.zh{font-family:var(--hz);font-size:48px;line-height:1.25;letter-spacing:0}
+.ln-qt .hz-run{font-family:var(--hz);font-size:1.4em;font-weight:600;letter-spacing:.02em;line-height:1.2}
 .ln-pd{width:76px;margin-top:6px}
 .ln-play{margin:4px 0 0}
 .ln-opts{display:flex;flex-direction:column;gap:12px;max-width:none;margin:0}
@@ -1377,7 +1387,7 @@ body.lesson main{bottom:var(--kb,0px)}
 /* the quiz on phones: no big empty gap between the question and the answers */
 @media (max-width:760px){
   .ln-qs{flex:1 1 auto;padding-right:0;min-height:0}
-  .ln-qs .ln-pd{position:static;width:min(124px,30vw);margin:auto;align-self:center}
+  .ln-qs .ln-pd{position:static;width:min(84px,22vw);margin:auto;align-self:center}
   .ln-qs:has(.bigz){padding-right:70px}
   .ln-qs:has(.bigz) .ln-pd{position:absolute;right:0;top:14px;width:58px;margin:0}
   .ln-qs .bigz{align-self:center;margin:auto 0;font-size:min(150px,38vw)}
@@ -3797,6 +3807,40 @@ const P9_ALL = {
 const MK_P1 = [...P1_ORIG, ...P1_NEW], MK_P2 = [...P2_ORIG, ...P2_NEW], MK_P3 = [...P3_ORIG, ...P3_NEW], MK_P4 = P4,
   MK_P5 = [...P5_ORIG, ...P5_NEW], MK_P6 = P6, MK_P7 = [...P7_ORIG, ...P7_NEW], MK_P8 = P8, MK_P9 = P9_ALL;
 
+/* ----- 1.2.0: grammar on one page (Grammar → Summary, the link under each unit in Learn, and print).
+   One short line and one or two examples for each rule; "Watch out" lists the usual mistakes.
+   lv: the Learn level that teaches it, g: the grammar drill (names and numbers are looked up when shown). ----- */
+const GSUM = {
+  3: {
+    points: [
+      { t: 'Where are you from? 什么地方人', x: 'Ask where in a country someone is from with 什么地方人. Answer with the place + 人.', ex: [['你是什么地方人？', 'Nǐ shì shénme dìfang rén?', 'Where are you from?'], ['我是广东人。', 'Wǒ shì Guǎngdōng rén.', 'I’m from Guangdong.']], lv: 'u3-1' },
+      { t: '有: to have, there is', x: '有 means “to have”. After a place or a group it means “there is / there are”.', ex: [['我有两个孩子。', 'Wǒ yǒu liǎng gè háizi.', 'I have two children.'], ['我们学校有很多学生。', 'Wǒmen xuéxiào yǒu hěn duō xuésheng.', 'There are many students at our school.']], lv: 'u3-3', g: 'g-you' },
+      { t: '没有 and 有没有', x: 'The “not” of 有 is always 没有. Ask with 有…吗？ or 有没有…？', ex: [['我没有孩子。', 'Wǒ méiyǒu háizi.', 'I don’t have children.'], ['你有没有中国朋友？', 'Nǐ yǒu méiyǒu Zhōngguó péngyou?', 'Do you have Chinese friends?']], lv: 'u3-11', g: 'g-you' },
+      { t: 'Number + measure word + noun', x: 'A measure word always stands between a number and a noun. 个 is the most common; family members take 口, animals take 只 (zhī).', ex: [['三个朋友', 'sān gè péngyou', 'three friends'], ['我家有五口人。', 'Wǒ jiā yǒu wǔ kǒu rén.', 'There are five people in my family.']], lv: 'u3-4', g: 'g-mw' },
+      { t: '两, not 二', x: 'Before a measure word (and before 岁), “two” is 两. Inside numbers it stays 二: 十二, 二十.', ex: [['两个人', 'liǎng gè rén', 'two people'], ['女儿两岁。', 'Nǚ’ér liǎng suì.', 'My daughter is two.']], lv: 'u3-4', g: 'g-mw' },
+      { t: '几 or 多少', x: '几 asks about a small number and needs a measure word. 多少 works for any number; the measure word is often left out.', ex: [['你有几个孩子？', 'Nǐ yǒu jǐ gè háizi?', 'How many children do you have?'], ['你们学校有多少学生？', 'Nǐmen xuéxiào yǒu duōshao xuésheng?', 'How many students are there at your school?']], lv: 'u3-17', g: 'g-jiduo' },
+      { t: 'Age: 多大 and 岁', x: 'Ask with 多大. The answer is number + 岁, with no verb.', ex: [['你多大？', 'Nǐ duō dà?', 'How old are you?'], ['我二十岁。', 'Wǒ èrshí suì.', 'I’m twenty.']], lv: 'u3-6', g: 'g-jiduo' },
+      { t: 'Big numbers: 百, 千, 万', x: 'Numbers are built from the digits and 十, 百, 千, 万. A gap inside a number is read 零.', ex: [['一百零六', 'yìbǎi líng liù', '106'], ['一万', 'yíwàn', '10,000']], lv: 'u3-10', g: 'g-num' },
+      { t: 'Very: 很, 非常, 真 … 啊', x: '很, 非常 or 真 goes before an adjective; 啊 at the end makes it sound warmer.', ex: [['他们非常可爱。', 'Tāmen fēicháng kě’ài.', 'They are very cute.'], ['你真幸福啊！', 'Nǐ zhēn xìngfú a!', 'You are so lucky!']], lv: 'u3-7' },
+      { t: 'With or without 的', x: 'For family, close friends and groups you belong to, 的 is usually left out. For things, keep it.', ex: [['我妈妈', 'wǒ māma', 'my mum'], ['我们学校', 'wǒmen xuéxiào', 'our school'], ['我的名字', 'wǒ de míngzi', 'my name']], lv: 'u3-18', g: 'g-pron' },
+      { t: '想 + verb; 去 / 来 + place + verb', x: '想 + verb means “want to”. To say why you go somewhere, first the place, then what you do there.', ex: [['我想去中国工作。', 'Wǒ xiǎng qù Zhōngguó gōngzuò.', 'I want to go to China to work.']], lv: 'u3-12', g: 'g-series' },
+      { t: '让: have someone do something', x: '让 + person + verb: the person after 让 does the next action.', ex: [['老板让我去中国工作。', 'Lǎobǎn ràng wǒ qù Zhōngguó gōngzuò.', 'The boss is sending me to work in China.']], lv: 'u3-13', g: 'g-series' },
+      { t: '为什么 … ? 因为 …', x: 'Ask “why” with 为什么 before the verb; answer with 因为.', ex: [['你为什么想学习中文？', 'Nǐ wèi shénme xiǎng xuéxí Zhōngwén?', 'Why do you want to study Chinese?'], ['因为我想去中国工作。', 'Yīnwèi wǒ xiǎng qù Zhōngguó gōngzuò.', 'Because I want to work in China.']], lv: 'u3-13' },
+      { t: '还是 or 或者', x: 'In a question “A or B?” use 还是; in a statement use 或者.', ex: [['你是老师还是学生？', 'Nǐ shì lǎoshī háishi xuésheng?', 'Are you a teacher or a student?'], ['加拿大人说英语或者法语。', 'Jiānádàrén shuō Yīngyǔ huòzhě Fǎyǔ.', 'Canadians speak English or French.']], lv: 'u3-19' }
+    ],
+    watch: [
+      ['我不有孩子。', '我没有孩子。', 'The “not” of 有 is 没有.'],
+      ['二个孩子', '两个孩子', '两 before a measure word.'],
+      ['你家有几人？', '你家有几口人？', '几 always needs a measure word.'],
+      ['我是二十岁。', '我二十岁。', 'No verb with an age.'],
+      ['有多人学习中文。', '有很多人学习中文。', '多 does not stand alone before a noun: 很多.'],
+      ['十千', '一万', '10,000 has its own word.'],
+      ['一个 yī gè', '一个 yí gè', '一 is yí before a 4th tone and yì before the other tones; yī only on its own or at the end.'],
+      ['一只狗 yì zhǐ gǒu', '一只狗 yì zhī gǒu', 'As a measure word 只 is zhī; zhǐ means “only”.']
+    ]
+  }
+};
+
 </script>
 <script>
 (() => {
@@ -4633,10 +4677,21 @@ function setRowHtml(s) {
   const st = S.sets[s.id], n = s.items.reduce((a, it) => a + Math.max(1, inputsOf(s, it).length), 0);
   return `<button type="button" class="set-row" data-open-set="${s.id}"><span class="u-tag">U${s.u}</span><span><span class="set-src">${esc(s.src)}</span><span class="set-title">${isListenSet(s) ? LTAG : ''}${esc(s.title)}</span></span><span class="badge ${st && st.got === st.max ? 'full' : ''}">${st ? `${st.got}/${st.max}` : `${n} q`}</span></button>`;
 }
+// Long lists by unit (Book exercises, Grammar): each unit folds, so the page stays short. Open are the unit
+// you are on in Learn and any unit you opened or came back from. Never folded when a filter already narrows the list.
+const FOLD = { b: null, g: null };
+function foldOpen(k) { if (!FOLD[k]) FOLD[k] = new Set([lCurUnit()]); return FOLD[k]; }
+function foldUnit(k, u, inner, sub) {
+  return `<details class="u-fold" data-fold="${k}" data-u="${u}"${foldOpen(k).has(u) ? ' open' : ''}><summary><span>${esc(UNIT_NAMES[u] || 'Unit ' + u)}</span><span class="muted small">${esc(sub)}</span></summary>${inner}</details>`;
+}
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.u-fold')) { const o = foldOpen(d.dataset.fold), u = +d.dataset.u; if (d.open) o.add(u); else o.delete(u); } }, true);
 function bookByBook(vis) {
   const secs = [];
   bookSort(vis).forEach(s => { const k = s.u + '|' + bookSec(s); let g = secs.find(x => x.k === k); if (!g) secs.push(g = { k, label: bookSec(s), ss: [] }); g.ss.push(s); });
-  return secs.map(g => `<section class="cat"><h2>${esc(g.label)}</h2>${g.ss.map(setRowHtml).join('')}</section>`).join('');
+  const html = g => `<section class="cat"><h2>${esc(g.label)}</h2>${g.ss.map(setRowHtml).join('')}</section>`;
+  if (B.unit !== 'all' || B.fav) return secs.map(html).join('');
+  const us = [...new Set(vis.map(x => x.u))].sort((a, b) => a - b);
+  return us.map(u => { const ss = vis.filter(x => x.u === u), done = ss.filter(x => S.sets[x.id]).length; return foldUnit('b', u, secs.filter(g => g.ss[0].u === u).map(html).join(''), `${ss.length} exercises${done ? ` · ${done} done` : ''}`); }).join('');
 }
 function visibleSets() { return SETS.filter(s => (B.unit === 'all' || s.u === +B.unit) && (!B.fav || favUnitsOf(s).some(u => isFav(u.key))) && !(noListenOn() && isListenSet(s))); }
 function renderBook() {
@@ -4650,7 +4705,7 @@ function renderBook() {
 }
 function renderBookSet() {
   const list = bookOrd() === 'book' ? bookSort(visibleSets()) : visibleSets().sort((a, b) => CATS.findIndex(c => c[0] === a.cat) - CATS.findIndex(c => c[0] === b.cat));
-  const set0 = SETMAP[B.set], k = list.indexOf(set0); const fu = B.fav ? favUnitsOf(set0).filter(u => isFav(u.key)) : []; const set = fu.length ? synSubset(set0, fu, 'syn:bfav:' + set0.id) : set0;
+  const set0 = SETMAP[B.set], k = list.indexOf(set0); if (set0 && set0.u !== undefined) foldOpen('b').add(set0.u); const fu = B.fav ? favUnitsOf(set0).filter(u => isFav(u.key)) : []; const set = fu.length ? synSubset(set0, fu, 'syn:bfav:' + set0.id) : set0;
   main.innerHTML = `<nav class="crumbs"><button type="button" class="link" data-back-book>← All exercises</button><span class="muted">${esc(CATS.find(c => c[0] === set.cat)[1])}</span></nav>
     <h1 class="view-title">${esc(set.src)}</h1><div id="b-work"></div>
     <div class="pager">${k > 0 ? `<button type="button" class="btn" data-open-set="${list[k - 1].id}">← Previous exercise</button>` : '<span></span>'}${k < list.length - 1 ? `<button type="button" class="btn" data-open-set="${list[k + 1].id}">Next exercise →</button>` : ''}</div>`;
@@ -4662,12 +4717,13 @@ function renderBookSet() {
 const G = { id: null };
 function renderGrammar() {
   if (!G.id) {
-    main.innerHTML = `${pageHead('Grammar', { cap: 'Rules with drills', how: 'h2' })}${howto('h2', `<p>Each page explains one rule from the language points in 1.3 and 2.3 and the notes after the texts. You get the rule in plain words, examples with pinyin and English (tap the speaker to hear them), the typical mistakes marked in red, and a short drill at the bottom.</p><p>The drill works like the book exercises: type your answers, then “Check answers”. Use the buttons at the bottom of a page to go to the previous or next point.</p>`)}
-      <div class="frow"><span class="flabel">Show</span>${chip('★ Only favourites', !!G.fav, 'data-gfav')}</div>
-      ${[1, 2, 3, 4, 5].map(u => `<section class="cat"><h2>${UNIT_NAMES[u]}</h2>${GRAMMAR.filter(g => g.u === u && (!G.fav || favUnitsOf(g.drill).some(x => isFav(x.key)))).map(g => { const st = S.sets['gd-' + g.id]; return `<button type="button" class="set-row g-row" data-gram="${g.id}"><span class="g-zh">${esc(g.zh)}</span><span class="set-src">${esc(g.title)}</span><span class="badge ${st && st.got === st.max ? 'full' : ''}">${st ? `${st.got}/${st.max}` : 'drill'}</span></button>`; }).join('')}</section>`).join('')}`;
+    const sumOn = G.mode === 'sum', rowsOf = u => GRAMMAR.filter(g => g.u === u && (!G.fav || favUnitsOf(g.drill).some(x => isFav(x.key)))).map(g => { const st = S.sets['gd-' + g.id]; return `<button type="button" class="set-row g-row" data-gram="${g.id}"><span class="g-zh">${esc(g.zh)}</span><span class="set-src">${esc(g.title)}</span><span class="badge ${st && st.got === st.max ? 'full' : ''}">${st ? `${st.got}/${st.max}` : 'drill'}</span></button>`; }).join('');
+    main.innerHTML = `${pageHead('Grammar', { cap: sumOn ? 'Each unit on one page' : 'Rules with drills', how: 'h2' })}${howto('h2', `<p>Each page explains one rule from the language points in 1.3 and 2.3 and the notes after the texts. You get the rule in plain words, examples with pinyin and English (tap the speaker to hear them), the typical mistakes marked in red, and a short drill at the bottom.</p><p>The drill works like the book exercises: type your answers, then “Check answers”. Use the buttons at the bottom of a page to go to the previous or next point.</p><p><b>Summary</b> shows the grammar of a unit on one page: every rule in a line or two with an example, and the usual mistakes under “Watch out”. You can print it.</p>`)}
+      <div class="frow"><span class="flabel">Show</span><div class="seg" role="group" aria-label="Show"><button type="button" aria-pressed="${!sumOn}" data-gmode="drills">Drills</button><button type="button" aria-pressed="${sumOn}" data-gmode="sum">Summary</button></div>${sumOn ? '' : chip('★ Only favourites', !!G.fav, 'data-gfav')}</div>
+      ${sumOn ? gsumHtml() : [1, 2, 3, 4, 5].map(u => { const rows = rowsOf(u); if (G.fav) return `<section class="cat"><h2>${UNIT_NAMES[u]}</h2>${rows}</section>`; const n = GRAMMAR.filter(g => g.u === u).length; return foldUnit('g', u, `<div class="cat">${rows}</div>`, `${n} rules`); }).join('')}`;
     return;
   }
-  const k = GRAMMAR.findIndex(g => g.id === G.id), g = GRAMMAR[k];
+  const k = GRAMMAR.findIndex(g => g.id === G.id), g = GRAMMAR[k]; if (g) foldOpen('g').add(g.u);
   const body = g.body.map(b => {
     if (b.p) return `<p>${esc(b.p)}</p>`;
     if (b.h) return `<h3>${esc(b.h)}</h3>`;
@@ -4680,6 +4736,67 @@ function renderGrammar() {
     <div class="pager">${k > 0 ? `<button type="button" class="btn" data-gram="${GRAMMAR[k - 1].id}">← ${esc(GRAMMAR[k - 1].title)}</button>` : '<span></span>'}${k < GRAMMAR.length - 1 ? `<button type="button" class="btn" data-gram="${GRAMMAR[k + 1].id}">${esc(GRAMMAR[k + 1].title)} →</button>` : ''}</div>`;
   { const fu = G.fav ? favUnitsOf(g.drill).filter(u => isFav(u.key)) : []; mountWork($('#g-work'), fu.length ? synSubset(g.drill, fu, 'syn:gfav:' + g.id) : g.drill); }
   window.scrollTo({ top: 0 });
+}
+
+/* ----- grammar on one page (GSUM in data.js): Grammar → Summary, the link under each unit in Learn, print ----- */
+const gsumUnits = () => Object.keys(typeof GSUM === 'undefined' ? {} : GSUM).map(Number).sort((a, b) => a - b);
+// the level that teaches a rule, by name and number as the Learn map shows it now
+function gsumLevel(id) { const lv = LEVELS.find(l => l.id === id); if (!lv) return null; const k = LEVELS.filter(l => l.unit === lv.unit).indexOf(lv); return { lv, label: `Unit ${lv.unit} · ${k + 1} · ${lv.title}` }; }
+function gsumHtml() {
+  const us = gsumUnits(); if (!us.length) return '<p class="empty">Coming soon.</p>';
+  if (!us.includes(G.su)) G.su = us.includes(lCurUnit()) ? lCurUnit() : us[us.length - 1];
+  const d = GSUM[G.su];
+  const pts = d.points.map(p => { const L = p.lv && gsumLevel(p.lv), gr = p.g && GRAMMAR.find(g => g.id === p.g);
+    return `<section class="gs-pt"><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><div class="exs">${p.ex.map(([h, py, e]) => `<div class="ex"><div class="ex-hz">${esc(h)} ${sayBtn(h, 'sm')}</div><div class="py-line">${colorPy(py)}</div><div class="ex-en">${esc(e)}</div></div>`).join('')}</div>
+      <p class="gs-links small">${L ? `<button type="button" class="link" data-gslv="${L.lv.id}">Learn: ${esc(L.label)}</button>` : ''}${gr ? `<button type="button" class="link" data-gram="${gr.id}">Drill: ${esc(gr.title)}</button>` : ''}</p></section>`; }).join('');
+  const watch = d.watch.length ? `<section class="gs-watch"><h3>Watch out</h3>${d.watch.map(([no, yes, why]) => `<div class="gs-w"><span class="gs-no">✗ ${esc(no)}</span><span class="gs-yes">✓ ${esc(yes)}</span><span class="muted small">${esc(why)}</span></div>`).join('')}</section>` : '';
+  return `<div class="frow"><span class="flabel">Unit</span><div class="seg" role="group" aria-label="Unit">${us.map(u => `<button type="button" aria-pressed="${u === G.su}" data-gsu="${u}">Unit ${u}</button>`).join('')}</div><button type="button" class="btn sm" data-gsprint>Print</button></div>
+    <h2 class="gs-h">Unit ${G.su} · ${esc(LUNITS[G.su] || '')}</h2>${pts}${watch}`;
+}
+function gsumPrint() {
+  const d = GSUM[G.su]; if (!d) return;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panda Chinese · Unit ${G.su} grammar</title>
+<style>${'\x40'}page{size:A4;margin:14mm}body{margin:0;padding:16px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1B1A17;background:#fff}.bar{margin:0 0 14px}.bar button{font:600 15px system-ui;padding:9px 18px;border:1.5px solid #1B1A17;background:#1B1A17;color:#fff;border-radius:6px;cursor:pointer}${'\x40'}media print{.bar{display:none}body{padding:0}}
+h1{font-size:20px;margin:0 0 12px}h2{font-size:15px;margin:0 0 2px}.pt{break-inside:avoid;padding:8px 0;border-bottom:1px solid #E4DCCB}.pt p{margin:0 0 4px}.ex{margin:2px 0 0 12px}.hz{font:600 17px "Noto Serif SC","Songti SC","SimSun",serif}.py{color:#5E584C}.w{break-inside:avoid;padding:4px 0}.no{color:#A8281C;margin-right:14px}.yes{color:#2E6B3F;margin-right:14px}.foot{font-size:11px;color:#8A8270;margin-top:14px}</style></head><body>
+<div class="bar"><button type="button" onclick="window.print()">Print or save as PDF</button></div>
+<h1>Unit ${G.su} · ${esc(LUNITS[G.su] || '')}: grammar on one page</h1>
+${d.points.map(p => `<div class="pt"><h2>${esc(p.t)}</h2><p>${esc(p.x)}</p>${p.ex.map(([h, py, e]) => `<div class="ex"><span class="hz">${esc(h)}</span> <span class="py">${esc(py)}</span> · ${esc(e)}</div>`).join('')}</div>`).join('')}
+${d.watch.length ? `<h2 style="margin-top:14px">Watch out</h2>${d.watch.map(([no, yes, why]) => `<div class="w"><span class="no">✗ <span class="hz">${esc(no)}</span></span><span class="yes">✓ <span class="hz">${esc(yes)}</span></span>${esc(why)}</div>`).join('')}` : ''}
+<p class="foot">panda-chinese.github.io · Contemporary Chinese 1</p></body></html>`;
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  if (!window.open(url, '_blank')) toast('Your browser blocked the new tab.');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.gmode) { G.mode = d.gmode; G.id = null; return renderGrammar(); }
+  if (d.gsu) { G.su = +d.gsu; return renderGrammar(); }
+  if (d.gsprint !== undefined) return gsumPrint();
+  if (d.gsum) { G.mode = 'sum'; G.id = null; G.su = +d.gsum; setFocus(false); if (view === 'grammar') { renderGrammar(); window.scrollTo({ top: 0 }); } else navTo('grammar'); return; }
+  if (d.gslv) { const lv = LEVELS.find(l => l.id === d.gslv); if (!lv) return; if (view !== 'learn') { navTo('learn'); setTimeout(() => lOpen(lv.id), 150); } else { lPath(); lOpen(lv.id); } return; }
+});
+
+/* ----- your last results (1.2.0): Practice test and Quick challenge results are kept in S.res (newest first, at most 30);
+   the Mock exam uses its own history. Computers (from 1100 px): a column on the right of the start page; phones: the last three below. ----- */
+function resAdd(kind, o) { S.res = S.res || {}; const a = Array.isArray(S.res[kind]) ? S.res[kind] : []; a.unshift({ t: Date.now(), ...o }); S.res[kind] = a.slice(0, 30); save(); }
+function resList(kind) {
+  if (kind === 'mock') return (MK.hist || []).filter(h => h && h.max).map(h => ({ t: h.t || 0, when: h.when, pct: Math.round(100 * (h.got || 0) / h.max), got: h.got || 0, max: h.max }));
+  return ((S.res || {})[kind] || []).filter(r => r && r.max);
+}
+const resDate = r => r.t ? new Date(r.t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : (r.when || '').split(' ')[0];
+function resPanelHtml(kind) {
+  const L = resList(kind);
+  if (!L.length) return `<h2 class="cap">Your last results</h2><p class="small muted">Your results will show here after your first ${kind === 'qc' ? 'challenge' : kind === 'mock' ? 'mock exam' : 'test'}.</p>`;
+  const last = L.slice(0, 10).reverse(), avg = Math.round(L.slice(0, 5).reduce((a, r) => a + r.pct, 0) / Math.min(5, L.length));
+  const bars = last.length > 1 ? `<div class="res-chart" role="img" aria-label="Your last ${last.length} results, oldest first: ${last.map(r => r.pct + '%').join(', ')}">${last.map(r => `<span class="res-b ${r.pct >= 90 ? 'hi' : r.pct >= 60 ? 'mid' : 'lo'}" style="height:${Math.max(4, r.pct)}%" title="${esc(resDate(r))}: ${r.pct}%"></span>`).join('')}</div>` : '';
+  return `<h2 class="cap">Your last results</h2>${bars}<p class="small muted res-avg">Average of the last ${Math.min(5, L.length)}: <b>${avg}%</b></p>
+    <ol class="res-list">${L.slice(0, 5).map(r => `<li><span>${esc(resDate(r))}</span><b>${r.pct}%</b><span class="muted small">${r.got} / ${r.max}${r.units ? ' · ' + esc(r.units) : ''}</span></li>`).join('')}</ol>`;
+}
+// puts the panel next to (computers) or under (phones) what the page already shows
+function resSide(kind) {
+  const w = document.createElement('div'), l = document.createElement('div');
+  w.className = 'res-wrap res-' + kind + (resList(kind).length ? '' : ' res-none'); l.className = 'res-main';
+  while (main.firstChild) l.appendChild(main.firstChild);
+  w.appendChild(l); w.insertAdjacentHTML('beforeend', `<aside class="res-side">${resPanelHtml(kind)}</aside>`); main.appendChild(w);
 }
 
 /* ================= Test tab ================= */
@@ -4710,6 +4827,7 @@ function renderTest() {
         <div class="frow"><span class="flabel">Feedback</span><div class="seg"><button type="button" aria-pressed="${T.mode === 'each'}" data-tmode="each">After each question</button><button type="button" aria-pressed="${T.mode === 'exam'}" data-tmode="exam">At the end, like the exam</button></div></div>
         ${T.units.has(0) && !T.book ? '<p class="note">Unit 0 questions come from the books, so turn on “Questions from the books” to include them.</p>' : ''}
       </div>`;
+    resSide('test');
     return;
   }
   if (T.phase === 'run') return renderRun();
@@ -4753,6 +4871,7 @@ function renderResults() {
   let got = 0, max = 0;
   $$('.tq').forEach((el, n) => { if (T.results[n] === undefined) { let g = 0, m = 0; $$('.item', el).forEach(li => { const r = evalLi(li); g += r.got; m += r.max; }); T.results[n] = { got: g, max: m }; } el.hidden = false; el.classList.add('locked'); got += T.results[n].got; max += T.results[n].max; el.classList.toggle('q-wrong', T.results[n].got < T.results[n].max); });
   const pct = max ? Math.round((got / max) * 100) : 0;
+  if (T.savedFor !== T.qs) { T.savedFor = T.qs; if (max) resAdd('test', { pct, got, max, n: T.qs.length, units: unitsText(T.units, [0, 1, 2, 3, 4, 5]) }); }
   sfx(pct >= 90 ? 'done' : 'end');
   $('#t-count').textContent = ''; $('#t-bar').style.width = '100%';
   $('#t-run').insertAdjacentHTML('afterbegin', `<div class="t-result"><div class="t-score">${pct}%</div><div><b>${got} of ${max}</b> points. Every question is listed below with the correct answers.</div><label class="small"><input type="checkbox" id="t-onlywrong"> Show only questions with mistakes</label></div>`);
@@ -5053,6 +5172,7 @@ function mkMenu() {
       <p class="onscreen">With a timer, the test is submitted automatically when the time runs out.</p></div></div>
     ${Object.keys(S.favs || {}).some(k => k.startsWith('m:')) ? `<p><button type="button" class="btn" data-mkfavs>Practise your saved mock questions (${Object.keys(S.favs).filter(k => k.startsWith('m:')).length})</button></p>` : ''}
     ${MK.hist.length ? `<div class="mk-hist"><h2>Your mock exams on this device</h2><table>${MK.hist.slice(0, 10).map(h => `<tr><td>${esc(h.when)}</td><td>${h.got} / ${h.max || 100}${h.pending ? ` <span class="muted small">(${h.pending} pts not graded)</span>` : ''}</td></tr>`).join('')}</table></div>` : ''}`;
+  resSide('mock');
 }
 function renderMock(keepScroll) {
   if (!MK.test) return mkMenu();
@@ -5419,7 +5539,7 @@ function lpHeroFix() {
   let mx = hgt(hero);
   const cap = $('.cap', probe), t = $('.hero-t', probe), s = $('.hero-s', probe), b = $('[data-lstart]', probe);
   for (const u of lUnits()) {
-    const lvs = LEVELS.filter(l => l.unit === u), nx = lvs.find(l => !prog[l.id]), h = nx || rec || lvs[lvs.length - 1];
+    const lvs = LEVELS.filter(l => l.unit === u), nx = lvs.find(l => !prog[l.id] && !lSkipped(l)), h = nx || rec || lvs[lvs.length - 1];
     const c = nx ? `${LEVELS.indexOf(h) ? 'Next lesson' : 'Start here'} · level ${lvs.indexOf(h) + 1} of ${lvs.length}` : rec ? `Unit ${u} complete · next lesson in Unit ${rec.unit}` : 'All levels done';
     if (cap) cap.innerHTML = c.split(' · ').map(x => `<span class="nw">${esc(x)}</span>`).join(' · ');
     if (t) t.textContent = h.title;
@@ -5544,6 +5664,7 @@ function renderQC() {
       <div class="frow"><span class="flabel">Include</span>${chip('Book exercises', QC.src.book, 'data-qcsrc="book"')}${chip('Words', QC.src.words, 'data-qcsrc="words"')}${chip('Grammar drills', QC.src.gram, 'data-qcsrc="gram"')}${chip('Writing characters', QC.src.write, 'data-qcsrc="write"')}</div>
       <div class="frow"><span class="flabel">Time</span><div class="seg">${[5, 10, 15, 20].map(m => `<button type="button" aria-pressed="${!valid && QC.min === m}" data-qcmin="${m}">${m} min</button>`).join('')}</div><label class="qc-custom">or <input class="in" id="qc-custom" type="number" min="1" max="60" inputmode="numeric" value="${esc(QC.custom)}" placeholder="custom" aria-label="Custom time in minutes"> min</label></div>
     </div>`;
+  resSide('qc');
 }
 const qcIsOpen = t => t.kind === 'set' && t.set.items.every(it => (it.type || t.set.type) === 'open');
 function qcTaskHtml(task, n) {
@@ -5609,6 +5730,7 @@ function qcFinish() {
   const rs = QC.res.filter(Boolean); let got = 0, max = 0, right = 0, counted = 0, sub = 0;
   rs.forEach(r => { got += r.got; max += r.max; if (r.max) { counted++; if (r.got === r.max) right++; } else sub++; });
   const pct = max ? Math.round(100 * got / max) : 100;
+  if (QC.savedFor !== QC.t0) { QC.savedFor = QC.t0; if (max) resAdd('qc', { pct, got, max, units: unitsText(QC.units, [0, 1, 2, 3, 4, 5]) }); }
   sfx(pct >= 90 ? 'done' : 'end');
   const band = pct < 60 ? 'facepalm' : pct < 70 ? 'awkward' : pct < 80 ? 'notbad' : pct < 90 ? 'happy' : 'ecstatic';
   const MSG = { facepalm: 'Oof. That one hurt. Have another go at the tricky ones.', awkward: 'Heh… a pass, but only just.', notbad: 'Not bad! A bit more practice and it’s solid.', happy: 'Great work, you really know this!', ecstatic: 'OUTSTANDING! Almost perfect. 太棒了！' };
@@ -6384,7 +6506,7 @@ LEVELS.push(
       DRQ('为')
     ] },
   // 1.2.0: extra Unit 3 levels from the class materials (not from the textbook). noRun: never in Panda Run, so old challenges keep their walls.
-  { id: 'u3-16', unit: 3, noRun: true, book: 'Class materials', icon: '只', title: 'Measure words: 只 and 种', desc: 'Count animals with 只 and kinds of things with 种.',
+  { id: 'u3-16', unit: 3, noRun: true, isNew: true, book: 'Class materials', icon: '只', title: 'Measure words: 只 and 种', desc: 'Count animals with 只 and kinds of things with 种.',
     cards: [
       { k: 'intro', html: 'This level comes from the <b>class materials</b>. The words 只 (zhī), 种, 狗 and 水果 are <b>extra words</b>, not in the Unit 3 vocabulary of the textbook.' },
       { k: 'words', list: WL(['狗', 'gǒu', 'dog'], ['一只狗', 'yì zhī gǒu', 'one dog (只 zhī: measure word for animals)'], ['种', 'zhǒng', 'kind, type'], ['水果', 'shuǐguǒ', 'fruit']) },
@@ -6404,7 +6526,7 @@ LEVELS.push(
       PYQ('狗', 'gǒu'),
       LSQ('我有一只狗。', ['I have a dog.', 'I have a child.', 'I have a friend.'])
     ] },
-  { id: 'u3-17', unit: 3, noRun: true, book: 'Class materials', icon: '几', title: '几 or 多少?', desc: 'Ask “how many” the right way, and say “not have” with 没有, never 不有.',
+  { id: 'u3-17', unit: 3, noRun: true, isNew: true, book: 'Class materials', icon: '几', title: '几 or 多少?', desc: 'Ask “how many” the right way, and say “not have” with 没有, never 不有.',
     cards: [
       { k: 'rule', title: '几: a small number', html: '<b>几</b> expects a <b>small number</b> (usually under ten), and it always needs a measure word.', ex: [['你有几个孩子？', 'Nǐ yǒu jǐ gè háizi?', 'How many children do you have?'], ['你家有几口人？', 'Nǐ jiā yǒu jǐ kǒu rén?', 'How many people are there in your family?']] },
       { k: 'rule', title: '多少: any number', html: '<b>多少</b> works for <b>any number</b>, big or small. The measure word is often left out.', ex: [['你们学校有多少学生？', 'Nǐmen xuéxiào yǒu duōshao xuésheng?', 'How many students are there at your school?'], ['加拿大有多少人？', 'Jiānádà yǒu duōshao rén?', 'How many people are there in Canada?']] },
@@ -6421,7 +6543,7 @@ LEVELS.push(
       MTQ(['几', 'how many (a small number)'], ['多少', 'how many (any number)'], ['没有', 'not have'], ['两', 'two (before a measure word)']),
       LSQ('你们学校有多少学生？', ['How many students are there at your school?', 'How many teachers are there at your school?', 'Is your school big?'])
     ] },
-  { id: 'u3-18', unit: 3, noRun: true, book: 'Class materials', icon: '的', title: 'With or without 的', desc: 'Leave out 的 for family, friends and groups: 我妈妈, 我们学校. Keep it for things: 我的名字.',
+  { id: 'u3-18', unit: 3, noRun: true, isNew: true, book: 'Class materials', icon: '的', title: 'With or without 的', desc: 'Leave out 的 for family, friends and groups: 我妈妈, 我们学校. Keep it for things: 我的名字.',
     cards: [
       { k: 'rule', title: '的 shows whose it is', html: '<b>的</b> works like ’s in English: 老师的名字 is the teacher’s name.', ex: [['老师的名字', 'lǎoshī de míngzi', 'the teacher’s name'], ['这是我的电话号码。', 'Zhè shì wǒ de diànhuà hàomǎ.', 'This is my phone number.']] },
       { k: 'rule', title: 'Close people and groups: no 的', html: 'For <b>family</b>, <b>close friends</b> and <b>groups you belong to</b>, 的 is usually left out.', ex: [['我妈妈', 'wǒ māma', 'my mum'], ['我朋友', 'wǒ péngyou', 'my friend'], ['我家', 'wǒ jiā', 'my family, my home'], ['我们学校', 'wǒmen xuéxiào', 'our school']] },
@@ -6436,7 +6558,7 @@ LEVELS.push(
       TLQ('Build: <b>What is your teacher’s name?</b>', ['你们', '老师', '叫', '什么', '名字', '的'], '你们老师叫什么名字'),
       LSQ('这是我的电话号码。', ['This is my phone number.', 'This is my email.', 'What is your phone number?'])
     ] },
-  { id: 'u3-19', unit: 3, noRun: true, book: 'Class materials', icon: '或', title: '还是 or 或者', desc: 'Two words for “or”: 还是 in questions, 或者 in statements.',
+  { id: 'u3-19', unit: 3, noRun: true, isNew: true, book: 'Class materials', icon: '或', title: '还是 or 或者', desc: 'Two words for “or”: 还是 in questions, 或者 in statements.',
     cards: [
       { k: 'intro', html: 'You know <b>还是</b> from Unit 1. <b>或者</b> comes later in the textbook (Unit 4): here is a first look, from the class materials.' },
       { k: 'words', list: WL('还是', ['或者', 'huòzhě', 'or (in statements)']) },
@@ -6453,7 +6575,7 @@ LEVELS.push(
       PYQ('或者', 'huòzhě'),
       LSQ('你是中国人还是加拿大人？', ['Are you Chinese or Canadian?', 'Are you Chinese?', 'Is he Chinese or Canadian?'])
     ] },
-  { id: 'u3-20', unit: 3, noRun: true, book: 'Class materials', icon: '介', title: 'Introduce yourself: 自我介绍', desc: 'Put everything together: your name, country, age, family and where you study.',
+  { id: 'u3-20', unit: 3, noRun: true, isNew: true, book: 'Class materials', icon: '介', title: 'Introduce yourself: 自我介绍', desc: 'Put everything together: your name, country, age, family and where you study.',
     cards: [
       { k: 'intro', html: '<b>自我介绍</b> (zìwǒ jièshào, introducing yourself) is an <b>extra word</b> from the class materials. Everything else here you already know from earlier units.' },
       { k: 'rule', title: 'A short self-introduction', html: 'Start with a greeting and your name, then say where you are from, your age, your family and where you study. End with 很高兴认识你们！', ex: [['你们好！我叫马丁。', 'Nǐmen hǎo! Wǒ jiào Mǎdīng.', 'Hello everyone! My name is Martin.'], ['我是澳大利亚人，我二十岁。', 'Wǒ shì Àodàlìyàrén, wǒ èrshí suì.', 'I’m Australian and I’m twenty.'], ['我家有四口人：爸爸、妈妈、哥哥和我。', 'Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ.', 'There are four people in my family: my dad, my mum, my elder brother and me.'], ['我在东方学院学习中文。', 'Wǒ zài Dōngfāng Xuéyuàn xuéxí Zhōngwén.', 'I study Chinese at Eastern College.'], ['很高兴认识你们！', 'Hěn gāoxìng rènshi nǐmen!', 'Nice to meet you all!']] }
@@ -7020,9 +7142,23 @@ function ziMasterQ(c, prevKind) {
   for (const k of ks) { const q = ziQ(c, k, pool, lv.unit); if (q && q.o.length >= 3 && new Set(q.o).size === q.o.length) return { ...q, kind: k, ziMaster: true }; }
   return null;
 }
+// Characters with a second reading taught in the app (1.2.0). The word cards, strength and favourites stay keyed by the
+// character (its main reading); the windows show the other reading, and quiz options never offer it as a "wrong" answer.
+const POLY = { '只': [['zhī', 'measure word for animals', '一只狗', 'yì zhī gǒu']] };
+const polyHtml = c => (POLY[c] || []).map(([p, m, ex, exp]) => `<div class="poly small">Also read <b>${colorPy(p)}</b>: ${esc(m)}${ex ? ` · <span class="hzf">${esc(ex)}</span> ${esc(exp)} ${sayBtn(ex, 'sm')}` : ''}</div>`).join('');
+// "How do you read 只?" builds wrong options from the other tones: one of them (zhī) is also right, so it is swapped for another tone
+function polyFix(q) {
+  if (!q || q.t !== 'mc' || !q.zi || !POLY[q.zi] || !/How do you read/.test(q.q || '')) return q;
+  const alt = POLY[q.zi].map(x => x[0].normalize('NFC')), right = q.o[q.c || 0];
+  if (!q.o.some((o, i) => i !== (q.c || 0) && alt.includes(String(o).normalize('NFC')))) return q;
+  const base = String(right).normalize('NFD').replace(/[̀́̄̌]/g, '').normalize('NFC');
+  const spare = [1, 2, 3, 4, 5].map(t => t === 5 ? base : numToMarks(base + t).normalize('NFC')).filter(v => !q.o.map(o => String(o).normalize('NFC')).includes(v) && !alt.includes(v));
+  const o = q.o.map((x, i) => i !== (q.c || 0) && alt.includes(String(x).normalize('NFC')) ? spare.shift() : x).filter(x => x !== undefined);
+  return { ...q, o };
+}
 function ziDetail(c) {
   const I = ziInfo(c), h = ZI_HINT[c], ws = ziWords(c, 99).slice(0, 6);
-  return `<div class="zi-dh"><button type="button" class="zi-db hzf" data-say="${esc(c)}" aria-label="Hear ${esc(c)}">${esc(c)}</button><div><div class="zi-dp">${colorPy(I.p)} ${sayBtn(c)}</div><div>${esc(I.m)}</div>${h ? `<div class="small muted">${esc(h)}</div>` : ''}</div></div>
+  return `<div class="zi-dh"><button type="button" class="zi-db hzf" data-say="${esc(c)}" aria-label="Hear ${esc(c)}">${esc(c)}</button><div><div class="zi-dp">${colorPy(I.p)} ${sayBtn(c)}</div><div>${esc(I.m)}</div>${polyHtml(c)}${h ? `<div class="small muted">${esc(h)}</div>` : ''}</div></div>
     ${ws.length ? `<div class="zi-dw">${ws.map(v => `<button type="button" class="zi-w" data-say="${esc(v.h)}"><span class="hzf">${esc(v.h)}</span> <span class="small">${colorPy(v.p)}</span> <span class="small muted">${esc(v.e)}</span></button>`).join('')}</div>` : ''}`;
 }
 // a thin bar: known (ink), getting there (grey), weak (red), not practised (line)
@@ -7063,7 +7199,9 @@ document.addEventListener('click', e => {
 
 /* ----- state ----- */
 const LN = { unit: null, phase: 'path', lv: null, ci: 0, queue: [], total: 0, doneN: 0, first: {}, sel: null, answered: false, tiles: [], m: null, writer: null, result: null };
-const lRec = () => LEVELS.find(lv => !(S.learn && S.learn[lv.id])) || null;
+// a level added later (isNew) that you have already gone past: it gets a "New" badge, but the next lesson stays where you are
+const lSkipped = lv => !!(lv && lv.isNew && !(S.learn || {})[lv.id] && LEVELS.slice(LEVELS.indexOf(lv) + 1).some(l => (S.learn || {})[l.id]));
+const lRec = () => LEVELS.find(lv => !(S.learn && S.learn[lv.id]) && !lSkipped(lv)) || null;
 const lNeedsAudio = q => q.t === 'tone' || q.t === 'listen';
 function renderLearn() {
   if (LN.phase === 'cards' && LN.lv) return lCards();
@@ -7090,7 +7228,7 @@ function streakHtml() {
   return `<button type="button" class="streak${st.doneToday ? ' done' : ''}" data-view="learn" title="Daily practice: ${st.streak} day${st.streak === 1 ? '' : 's'} in a row${st.doneToday ? '' : '. Not done yet today'}"><b data-cnt="streak">${st.streak}</b><span>day${st.streak === 1 ? '' : 's'}<em> in a row</em></span></button>`;
 }
 // one unit: which level is next, and the "Next lesson" card for it
-function lUnitNext(u) { const prog = S.learn || {}, lvs = LEVELS.filter(l => l.unit === u), next = lvs.find(l => !prog[l.id]) || null; return { lvs, next, h: next || lRec() || lvs[lvs.length - 1] }; }
+function lUnitNext(u) { const prog = S.learn || {}, lvs = LEVELS.filter(l => l.unit === u), next = lvs.find(l => !prog[l.id] && !lSkipped(l)) || null; return { lvs, next, h: next || lRec() || lvs[lvs.length - 1] }; }
 function lHeroInner(u) {
   const prog = S.learn || {}, { lvs, next, h } = lUnitNext(u), rec = lRec();
   const cap = next ? `${LEVELS.indexOf(h) ? 'Next lesson' : 'Start here'} · level ${lvs.indexOf(h) + 1} of ${lvs.length}` : rec ? `Unit ${u} complete · next lesson in Unit ${rec.unit}` : 'All levels done';
@@ -7113,10 +7251,11 @@ function lSlide(u, cur) {
     const row = Math.floor(k / 5), col = row % 2 ? 4 - k % 5 : k % 5;
     const pos = cute ? `grid-row:${row + 1};grid-column:${col + 1};` : '', ud = cute ? (col % 2 ? ' dn' : ' up') : '';
     const fr = LN.justDone === lv.id && st ? ' fresh' : '', nf = LN.justDone && cls === 'next' ? ' nfresh' : '';
-    return `<button type="button" class="tl ${cls}${lv.zi ? ' zi' : ''}${ud}${fr}${nf}" style="animation-delay:${k * 22}ms;${pos}" data-lopen="${lv.id}" aria-label="Level ${k + 1}: ${esc(lv.title)}${st ? `, done, ${stars} of 3 stars` : lv === h ? ', next up' : ''}">${cute && cls === 'next' ? `<span class="tl-pd" aria-hidden="true">${pandaSvg('yay', '', '', true)}</span>` : ''}<span class="hzf" aria-hidden="true">${esc(lv.icon)}${lv.zi ? '<span class="tl-zb">字</span>' : ''}<span class="tl-nc">${k + 1}</span></span><span class="tl-st" aria-hidden="true">${st ? st3(stars) : ''}</span><b><span class="tl-no">${k + 1}</span>${esc(lv.title)}</b><small>${st ? st3(stars) + 'Done' : lv === h ? 'Next up' : lv.zi ? 'Characters' : lv.checkpoint ? 'Checkpoint' : 'New'}</small><i class="tl-s" aria-hidden="true"><span class="tl-no">${k + 1}</span>${esc(lvShort(lv))}</i></button>`;
+    return `<button type="button" class="tl ${cls}${lv.zi ? ' zi' : ''}${ud}${fr}${nf}" style="animation-delay:${k * 22}ms;${pos}" data-lopen="${lv.id}" aria-label="Level ${k + 1}: ${esc(lv.title)}${st ? `, done, ${stars} of 3 stars` : lv === h ? ', next up' : ''}">${cute && cls === 'next' ? `<span class="tl-pd" aria-hidden="true">${pandaSvg('yay', '', '', true)}</span>` : ''}<span class="hzf" aria-hidden="true">${esc(lv.icon)}${lv.zi ? '<span class="tl-zb">字</span>' : ''}<span class="tl-nc">${k + 1}</span></span>${lSkipped(lv) ? '<span class="tl-new">New</span>' : ''}<span class="tl-st" aria-hidden="true">${st ? st3(stars) : ''}</span><b><span class="tl-no">${k + 1}</span>${esc(lv.title)}</b><small>${st ? st3(stars) + 'Done' : lv === h ? 'Next up' : lv.zi ? 'Characters' : lv.checkpoint ? 'Checkpoint' : 'New'}</small><i class="tl-s" aria-hidden="true"><span class="tl-no">${k + 1}</span>${esc(lvShort(lv))}</i></button>`;
   }).join('');
-  const cp = lvs.find(l => l.checkpoint), dn = lvs.filter(l => prog[l.id]).length;
-  const end = (cp && dn < lvs.length - 1 ? `<button type="button" class="link" data-lknow="${u}">Already know Unit ${u}? Take the checkpoint</button>` : '') + (dn === lvs.length ? `<button type="button" class="link" data-share="diploma" data-unit="${u}">Your Unit ${u} diploma</button>` : '')
+  const cp = lvs.find(l => l.checkpoint), dn = lvs.filter(l => prog[l.id] || lSkipped(l)).length;
+  const gs = gsumUnits().includes(u) ? `<button type="button" class="link" data-gsum="${u}">Unit ${u} grammar on one page</button>` : '';
+  const end = gs + (cp && dn < lvs.length - 1 ? `<button type="button" class="link" data-lknow="${u}">Already know Unit ${u}? Take the checkpoint</button>` : '') + (dn === lvs.length ? `<button type="button" class="link" data-share="diploma" data-unit="${u}">Your Unit ${u} diploma</button>` : '')
     + (nextU !== undefined ? `<button type="button" class="link" data-lunit="${nextU}">Unit ${nextU} →</button>` : '<span>More units are coming. <span class="hzf">敬请期待</span> jìng qǐng qīdài: stay tuned!</span>');
   return `<div class="lp-slide" data-u="${u}"${cur ? '' : ' inert'}><div class="lp-gh"><div class="cap">Unit ${u} · ${esc(LUNITS[u] || '')}</div><span class="lp-stars" title="Stars in this unit"><span aria-hidden="true">★</span> ${unitStars(u)}<span class="muted"> / ${lvs.length * 3}</span><span class="sr-only"> stars</span></span></div>
     <div class="grid"${cur ? ' id="lp-grid"' : ''}>${tiles}</div><p class="lp-end">${end}</p></div>`;
@@ -7329,6 +7468,20 @@ function lStart(id, made) {
 }
 
 /* ----- quiz ----- */
+// Chinese inside an English question ("Fill in: 我家有三___狗。") is shown bigger: only the display changes, never the question itself
+function lHzRuns(el) {
+  if (!el) return;
+  const re = /[\u3400-\u9fff\u3000-\u303f\uff01-\uff1f＿_]*[\u3400-\u9fff][\u3400-\u9fff\u3000-\u303f\uff01-\uff1f＿_]*/g, nodes = [];
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (!n.parentElement.closest('.big-in, .hzf, .hz-run, button')) nodes.push(n);
+  nodes.forEach(n => {
+    const t = n.nodeValue; re.lastIndex = 0; if (!re.test(t)) return; re.lastIndex = 0;
+    const frag = document.createDocumentFragment(); let i = 0, m;
+    while ((m = re.exec(t))) { if (m.index > i) frag.appendChild(document.createTextNode(t.slice(i, m.index))); const sp = document.createElement('span'); sp.className = 'hz-run'; sp.textContent = m[0]; frag.appendChild(sp); i = m.index + m[0].length; }
+    if (i < t.length) frag.appendChild(document.createTextNode(t.slice(i)));
+    n.parentNode.replaceChild(frag, n);
+  });
+}
 function lBuildQuiz(lv) {
   const i = LEVELS.indexOf(lv), prev = LEVELS.slice(0, i).filter(x => !lv.checkpoint || x.unit === lv.unit).flatMap(x => x.quiz);
   let items;
@@ -7337,6 +7490,7 @@ function lBuildQuiz(lv) {
   else if (lv.checkpoint) { const nd = shuffle(prev.filter(q => q.t !== 'draw')).slice(0, 11), dr = shuffle(prev.filter(q => q.t === 'draw')).slice(0, 1); items = shuffle([...nd, ...dr]); }
   else items = [...lv.quiz, ...shuffle(prev.filter(q => q.t !== 'draw' && q.t !== 'match')).slice(0, 2).map(q => ({ ...q, review: true }))];
   if (noListenOn() || !canListen()) items = items.filter(q => !lNeedsAudio(q));
+  items = items.map(polyFix);
   const draws = items.filter(q => q.t === 'draw'), rest = shuffle(items.filter(q => q.t !== 'draw'));
   return [...rest, ...draws].map((q, k) => {
     const o = { ...q, uid: k };
@@ -7394,6 +7548,7 @@ function lQuiz() {
   main.innerHTML = `${lnTop(lSegs())}
     <div class="ln-body"><div class="ln-wrap" id="ln-q">${it.q}${it.a}</div></div>
     <div class="ln-foot" id="ln-foot"><div class="ln-foot-in"><div class="ln-act" id="ln-act">${left}${right}</div><div class="ln-fb" id="ln-fb" hidden></div></div></div>`;
+  lHzRuns($('#ln-q .ln-qt:not(.zh)'));
   if (lNeedsAudio(q)) setTimeout(() => { if (LN.queue[0] === q && !LN.answered) speak(q.say); }, 350);
   if (q.t === 'py') { const f = $('#ln-in'); if (f && window.matchMedia('(pointer: fine)').matches) f.focus(); }
   if (q.t === 'draw') lMountDraw(q);
@@ -7620,7 +7775,7 @@ function openWord(h) {
   m.innerHTML = `<div class="modal-box wm-modal" role="dialog" aria-modal="true" aria-label="${esc(h)}">
     <button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
     <div class="wm-head"><span class="wm-hz hzf">${esc(h)}</span>${sayBtn(h)}${favBtn(wordFav(v))}</div>
-    <div class="big-py">${colorPy(v.p)}</div><div class="mean">${esc(v.e)}</div>
+    <div class="big-py">${colorPy(v.p)}</div><div class="mean">${esc(v.e)}</div>${polyHtml(h)}
     ${wlWordHtml(h)}
     <div class="wm-boxes">${chars.map((c, i) => `<div class="w-box wm-box">${GRID_SVG}<div class="hw" id="wm${i}"></div></div>`).join('')}</div>
     ${typeof HanziWriter === 'undefined' ? '<p class="hw-missing">The stroke-order library couldn’t load. Check your connection.</p>' : ''}
@@ -7799,7 +7954,7 @@ function renderNav() {
 }
 /* ----- patch notes and welcome ----- */
 const NOTES = [
-  { v: '1.2.0', date: '1 December 2026', items: ['Some words are now spoken by a real teacher, Zhang Xinyue. Thank you, 老师!', 'New Unit 3 levels from the class materials.', 'Small fixes.'] },
+  { v: '1.2.0', date: '1 December 2026', items: ['Some words are now spoken by a real teacher, Zhang Xinyue. Thank you, 老师!', 'New Unit 3 levels from the class materials.', 'Grammar on one page, with the usual mistakes.', 'Your last results in Practice test, Quick challenge and Mock exam.', 'Small fixes.'] },
   { v: '1.1.0', date: '23 November 2026', items: ['Sync your progress across devices: sign in with Google next to your name on Learn, or in Settings.', 'New Settings with search and My account.', 'Level numbers and stars on the Learn map.', 'Your own word lists, dictation on paper, and Favourites in Words.', 'See how well you know each word; your weakest words come back.', 'Small fixes.'] },
   { v: '1.0.0', date: '17 November 2026', items: ['New look: three styles (Classic, Bamboo green, Sweet pink), light or dark.', 'A new Learn page and tabs.', 'New units: family, maps and books, shopping.', 'My mistakes, search, diplomas and practice sheets.', 'Install the app on your phone. It works without internet.', 'Small fixes.'] },
   { v: '0.8.0', date: '16 November 2026', items: ['New game: Panda Run in the Games tab. Challenge your friends!', 'Daily practice with a streak on the Learn page.', 'Dark mode and sound effects.', 'New Words tab and quick settings.', 'Small fixes.'] },
@@ -9980,6 +10135,8 @@ const SY_RULES = {
   lmiss: (b, l, r, lN) => syMap(b, l, r, (bb, x, y) => syPick(bb, x, y, lN), true),
   how: (b, l, r) => ({ ...(r || {}), ...(l || {}) }),
   msgSeen: (b, l, r) => syUnion(l, r),
+  // your last results (1.2.0): every result from both copies once (by time), newest first, at most 30 of each kind
+  res: (b, l, r) => { const o = {}; new Set([...Object.keys(l || {}), ...Object.keys(r || {})]).forEach(k => { const m = new Map(); [...((l || {})[k] || []), ...((r || {})[k] || [])].forEach(x => { if (x && x.t) m.set(x.t, x); }); o[k] = [...m.values()].sort((x, y) => y.t - x.t).slice(0, 30); }); return o; },
   since: (b, l, r) => { const a = [l, r].filter(x => +x > 0).map(Number); return a.length ? Math.min(...a) : l; },
   settings: (b, l, r, lN) => syMap(b, l, r, (bb, x, y) => syPick(bb, x, y, lN)),
   daily: (b, l, r) => { l = l || {}; r = r || {}; b = b || {}; return { ...r, ...l, days: [...new Set([...(l.days || []), ...(r.days || [])])].sort().slice(-120), best: syMax(l.best, r.best), total: syCnt(b.total, l.total, r.total) }; },
