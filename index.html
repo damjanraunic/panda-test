@@ -703,8 +703,8 @@ button.gm-card:hover{border-color:var(--jade)}
 .zi-modes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .zi-uh{font-size:15px;margin:14px 0 6px}
 .u-fold{border-bottom:1px solid var(--line)}.u-fold>summary{display:flex;align-items:center;gap:10px;padding:14px 2px;cursor:pointer;font-weight:700;font-size:16px;list-style:none}.u-fold>summary::-webkit-details-marker{display:none}.u-fold>summary::after{content:'▸';margin-left:auto;color:var(--muted);transition:transform .2s}.u-fold[open]>summary::after{transform:rotate(90deg)}.u-fold>.cat:first-of-type,.u-fold>summary+.cat{margin-top:4px}.u-fold>.cat:last-child{margin-bottom:14px}
-.gs-h{margin:18px 0 4px}.gs-pt{padding:14px 0;border-bottom:1px solid var(--line)}.gs-pt h3{margin:0 0 4px;font-size:17px}.gs-pt>p{margin:0 0 8px}.gs-pt .exs{margin:0}.gs-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0}
-.gs-watch{margin:18px 0 6px;padding:14px 16px;border:2px solid var(--red);border-radius:12px}.gs-watch h3{margin:0 0 8px;color:var(--red)}.gs-w{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}.gs-w:first-of-type{border-top:0}.gs-no,.gs-yes{font-family:var(--hz),var(--ui);font-size:17px}.gs-no{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}.gs-yes{color:var(--jade)}.gs-w .small{flex-basis:100%}
+.gs-h{margin:20px 0 6px;font-size:26px;line-height:1.2}.gs-pt{padding:16px 0;border-bottom:1px solid var(--line)}.gs-pt h3{margin:0 0 6px;font-size:21px;font-weight:800;line-height:1.25}.gs-pt>p{margin:0 0 8px}.gs-pt .exs{margin:0}.gs-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0}
+.gs-watch{margin:18px 0 6px;padding:14px 16px;border:2px solid var(--red);border-radius:12px}.gs-watch h3{margin:0 0 8px;color:var(--red);font-size:21px;font-weight:800}.gs-w{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}.gs-w:first-of-type{border-top:0}.gs-no,.gs-yes{font-family:var(--hz),var(--ui);font-size:17px}.gs-no{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}.gs-yes{color:var(--jade)}.gs-w .small{flex-basis:100%}
 .tl{position:relative}.tl-new{position:absolute;top:-6px;left:-6px;z-index:2;background:var(--red);color:var(--onred);font:700 10px/1 var(--ui);letter-spacing:.5px;text-transform:uppercase;padding:4px 6px;border-radius:999px;pointer-events:none}
 .res-side{margin-top:26px;border-top:2px solid var(--rule);padding-top:12px}.res-chart{display:flex;align-items:flex-end;gap:4px;height:64px;margin:8px 0 6px}.res-b{flex:1;max-width:22px;border-radius:3px 3px 0 0;background:var(--line-2)}.res-b.hi{background:var(--jade)}.res-b.mid{background:var(--muted)}.res-b.lo{background:var(--red)}
 .res-list{list-style:none;margin:6px 0 0;padding:0}.res-list li{display:grid;grid-template-columns:5.5em 3.2em 1fr;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}.res-avg{margin:0}
@@ -3811,6 +3811,114 @@ const MK_P1 = [...P1_ORIG, ...P1_NEW], MK_P2 = [...P2_ORIG, ...P2_NEW], MK_P3 = 
    One short line and one or two examples for each rule; "Watch out" lists the usual mistakes.
    lv: the Learn level that teaches it, g: the grammar drill (names and numbers are looked up when shown). ----- */
 const GSUM = {
+  0: {
+    points: [
+      { t: 'Tones and the neutral tone', x: 'Every syllable has a tone, and a different tone makes a different word. A few syllables are short and light: the neutral tone, with no mark.', ex: [['马', 'mǎ', 'horse (3rd tone)'], ['妈妈', 'māma', 'mum (the second syllable is neutral)']], lv: 'u0-1' },
+      { t: 'Where the tone mark goes', x: 'On a or e if there is one; in ou on the o; otherwise on the last vowel. Can’t type marks? Write numbers: ma1 = mā.', ex: [['好', 'hǎo', 'on the a'], ['写', 'xiě', 'on the e']], lv: 'u0-1' },
+      { t: 'New sounds: zh ch sh r · j q x · z c s', x: 'zh ch sh r: the tongue curls back. j q x: the tongue lies flat, lips in a smile. z c s: like “dz”, “ts” and “s”.', ex: [['知', 'zhī', 'tongue curled back'], ['七', 'qī', 'tongue flat']], lv: 'u0-2' },
+      { t: 'Spelling: y, w and ü', x: 'With no initial, i is written yi, u is wu and ü is yu. After j, q, x and y, ü loses its dots; after n and l they stay.', ex: [['一', 'yī', 'one'], ['绿', 'lǜ', 'green: the dots stay after l']], lv: 'u0-2' },
+      { t: 'Two 3rd tones in a row', x: 'The first one is said as a 2nd tone, but the book still writes a 3rd tone.', ex: [['你好', 'nǐ hǎo', 'said “ní hǎo”']], lv: 'u0-3' },
+      { t: '不: bù or bú', x: '不 is bù, but before a 4th tone it is bú. The book writes it as it is said.', ex: [['不是', 'bú shì', 'is not'], ['不好', 'bù hǎo', 'not good']], lv: 'u0-3', g: 'g-bu' },
+      { t: 'Numbers', x: 'Bigger numbers are built from the small ones: 十一 is 10 + 1, 二十 is 2 × 10.', ex: [['十一', 'shíyī', '11'], ['二十五', 'èrshíwǔ', '25']], lv: 'u0-4' },
+      { t: 'Phone numbers', x: 'Phone numbers are read digit by digit.', ex: [['五六四二', 'wǔ liù sì èr', '5642']], lv: 'u0-4' },
+      { t: 'Stroke order', x: 'Top to bottom, left to right. Horizontal before vertical, left-falling before right-falling. Outside first, close the box last. Middle before the sides.', ex: [['三', 'sān', 'top to bottom'], ['十', 'shí', 'horizontal first']], lv: 'u0-5' },
+      { t: 'Characters made of characters', x: 'Many characters are built from smaller ones: one part may give the meaning, another the sound.', ex: [['明', 'míng', '日 sun + 月 moon = bright'], ['林', 'lín', '木 tree + 木 tree = woods']], lv: 'u0-6' }
+    ],
+    watch: [
+      ['haǒ', 'hǎo', 'The tone mark goes on a or e first.'],
+      ['ní hǎo (written)', 'nǐ hǎo', 'Said ní hǎo, but written with two 3rd tones.'],
+      ['bù shì', 'bú shì', '不 is bú before a 4th tone.'],
+      ['jü · qü · xü', 'ju · qu · xu', 'After j, q, x and y, ü is written u.'],
+      ['nu (for 女)', 'nǚ', 'After n and l the dots of ü stay.']
+    ]
+  },
+  1: {
+    points: [
+      { t: 'Subject + verb + object', x: 'Like English. The verb never changes: 是 is “am / is / are” for everyone.', ex: [['我是老师。', 'Wǒ shì lǎoshī.', 'I am a teacher.'], ['他是老师。', 'Tā shì lǎoshī.', 'He is a teacher.']], lv: 'u1-2', g: 'g-svo' },
+      { t: '不 before the verb', x: '不 goes right before the verb. Before a 4th tone it is read bú.', ex: [['我不是中国人。', 'Wǒ bú shì Zhōngguórén.', 'I am not Chinese.'], ['她不说中文。', 'Tā bù shuō Zhōngwén.', 'She doesn’t speak Chinese.']], lv: 'u1-2', g: 'g-bu' },
+      { t: 'Questions with 吗', x: 'Add 吗 to the end of a statement to make a yes/no question. The word order stays the same.', ex: [['你是中国人吗？', 'Nǐ shì Zhōngguórén ma?', 'Are you Chinese?']], lv: 'u1-3', g: 'g-q' },
+      { t: 'Question words stay in place', x: 'Put the question word exactly where the answer will go.', ex: [['你叫什么名字？', 'Nǐ jiào shénme míngzi?', 'What’s your name?'], ['你是哪国人？', 'Nǐ shì nǎ guó rén?', 'What’s your nationality?']], lv: 'u1-4', g: 'g-q' },
+      { t: '…呢？ And you?', x: '呢 after a word asks the same question back.', ex: [['我是中国人。你呢？', 'Wǒ shì Zhōngguórén. Nǐ ne?', 'I’m Chinese. And you?']], lv: 'u1-4', g: 'g-q' },
+      { t: 'Adverbs before the verb: 也, 都, 只', x: 'Adverbs always stand before the verb, never after it.', ex: [['他也是美国人。', 'Tā yě shì Měiguórén.', 'He is American too.'], ['他只说中文。', 'Tā zhǐ shuō Zhōngwén.', 'He only speaks Chinese.']], lv: 'u1-6', g: 'g-adv' },
+      { t: '也 → 都 → 不', x: 'When adverbs meet, the order is 也, 都, 不. 都不 means “none”, 不都 means “not all”.', ex: [['我们都不是中国人。', 'Wǒmen dōu bú shì Zhōngguórén.', 'None of us is Chinese.']], lv: 'u1-6', g: 'g-adv' },
+      { t: 'X不X questions', x: 'Verb + 不 + verb asks yes or no. It never takes 吗.', ex: [['你是不是中国人？', 'Nǐ shì bu shì Zhōngguórén?', 'Are you Chinese?']], lv: 'u1-9', g: 'g-q' },
+      { t: '还是: A or B?', x: 'In a question “A or B?”, “or” is 还是. No 吗.', ex: [['你说英语还是法语？', 'Nǐ shuō Yīngyǔ háishi Fǎyǔ?', 'Do you speak English or French?']], lv: 'u1-9', g: 'g-q' },
+      { t: 'Names and 您贵姓', x: 'The surname comes first. Ask politely with 您贵姓; answer with 我姓…, never with 贵.', ex: [['您贵姓？', 'Nín guìxìng?', 'What is your surname? (polite)'], ['我姓张，叫张林。', 'Wǒ xìng Zhāng, jiào Zhāng Lín.', 'My surname is Zhang, my name is Zhang Lin.']], lv: 'u1-7', g: 'g-names' }
+    ],
+    watch: [
+      ['我是不中国人。', '我不是中国人。', '不 goes before the verb.'],
+      ['他是也美国人。', '他也是美国人。', '也, 都 and 只 go before the verb.'],
+      ['你是不是中国人吗？', '你是不是中国人？', 'X不X never takes 吗.'],
+      ['你是什么名字？', '你叫什么名字？', 'Ask a name with 叫.'],
+      ['我贵姓张。', '我姓张。', '贵 is only for the other person.'],
+      ['我们不都是中国人。 (for “none of us”)', '我们都不是中国人。', '都不 = none; 不都 = not all.']
+    ]
+  },
+  2: {
+    points: [
+      { t: '在 + place + verb', x: '在 + place stands before the verb, never after it.', ex: [['我在英国学习。', 'Wǒ zài Yīngguó xuéxí.', 'I study in the UK.'], ['你在哪儿工作？', 'Nǐ zài nǎr gōngzuò?', 'Where do you work?']], lv: 'u2-1', g: 'g-zai' },
+      { t: 'Places: big to small', x: 'Addresses and places go from the biggest to the smallest, the opposite of English.', ex: [['英国东方学院中文系', 'Yīngguó Dōngfāng Xuéyuàn Zhōngwénxì', 'Chinese Department, Eastern College, UK']], lv: 'u2-8', g: 'g-zai' },
+      { t: 'Subject + 很 + adjective', x: 'Adjectives need no 是. In a plain statement put 很 before the adjective; here 很 hardly means “very”.', ex: [['我很高兴。', 'Wǒ hěn gāoxìng.', 'I’m glad.'], ['东方学院很大，也很漂亮。', 'Dōngfāng Xuéyuàn hěn dà, yě hěn piàoliang.', 'Eastern College is big and beautiful.']], lv: 'u2-9', g: 'g-adj' },
+      { t: 'Possession with 的', x: '的 links the owner and what is owned: 我的 = my, mine.', ex: [['你的中文很好。', 'Nǐ de Zhōngwén hěn hǎo.', 'Your Chinese is good.'], ['这是我的女朋友。', 'Zhè shì wǒ de nǚpéngyou.', 'This is my girlfriend.']], lv: 'u2-3', g: 'g-de' },
+      { t: '给 + person + verb', x: '给 (to, for) brings in the person who gets the action. It goes before the verb.', ex: [['你可以给我打电话。', 'Nǐ kěyǐ gěi wǒ dǎ diànhuà.', 'You can call me.']], lv: 'u2-4', g: 'g-gei' },
+      { t: '可以: may, can', x: '可以 goes before the verb. The X不X form is 可（以）不可以.', ex: [['我可以给你发电子邮件吗？', 'Wǒ kěyǐ gěi nǐ fā diànzǐ yóujiàn ma?', 'May I email you?']], lv: 'u2-5', g: 'g-qing' },
+      { t: '请 comes first', x: '请 (please) always stands first, before the verb.', ex: [['请进！请坐！请喝茶！', 'Qǐng jìn! Qǐng zuò! Qǐng hē chá!', 'Come in! Sit down! Have some tea!']], lv: 'u2-6', g: 'g-qing' },
+      { t: '这 and 那', x: '这 is “this”, 那 is “that”.', ex: [['这是我的中国朋友。', 'Zhè shì wǒ de Zhōngguó péngyou.', 'This is my Chinese friend.']], lv: 'u2-7' },
+      { t: '喜欢 + noun or verb', x: '喜欢 can take a thing or an activity.', ex: [['我很喜欢东方学院。', 'Wǒ hěn xǐhuan Dōngfāng Xuéyuàn.', 'I like Eastern College very much.'], ['我喜欢学习中文。', 'Wǒ xǐhuan xuéxí Zhōngwén.', 'I like studying Chinese.']], lv: 'u2-10' },
+      { t: '真 and leaving out the subject', x: '真 (really) adds feeling. In speech the subject is often left out when it is clear.', ex: [['你的中文真好！', 'Nǐ de Zhōngwén zhēn hǎo!', 'Your Chinese is really good!'], ['很好。很大，也很漂亮。', 'Hěn hǎo. Hěn dà, yě hěn piàoliang.', 'Very good. Big, and beautiful too.']], g: 'g-omit' }
+    ],
+    watch: [
+      ['我学习在东方学院。', '我在东方学院学习。', '在 + place goes before the verb.'],
+      ['东方学院是很大。', '东方学院很大。', 'No 是 before an adjective.'],
+      ['我们的大学大。 (just “is big”)', '我们的大学很大。', 'Without 很 it sounds like a comparison.'],
+      ['我可以打电话你吗？', '我可以给你打电话吗？', '给 + person goes before the verb.'],
+      ['进请！', '请进！', '请 comes first.']
+    ]
+  },
+  4: {
+    points: [
+      { t: 'Measure words: 本, 张, 支', x: 'Books take 本, flat things like maps take 张, pens take 支; many other things take 个.', ex: [['一本书', 'yì běn shū', 'a book'], ['一张地图', 'yì zhāng dìtú', 'a map'], ['一支笔', 'yì zhī bǐ', 'a pen']], lv: 'u4-5', g: 'g-mw2' },
+      { t: '这 / 那 / 哪 + number + measure word + noun', x: 'With 一 the number is usually left out: 这本书. The noun can go too when it is clear.', ex: [['这两本书', 'zhè liǎng běn shū', 'these two books'], ['你喜欢哪本？', 'Nǐ xǐhuan nǎ běn?', 'Which one do you like?']], lv: 'u4-6', g: 'g-mw2' },
+      { t: '…的 without a noun', x: 'When it is clear what you mean, the noun after 的 can go: 英文的 = the English one, 谁的 = whose.', ex: [['这张地图是英文的。', 'Zhè zhāng dìtú shì Yīngwén de.', 'This map is in English.'], ['这本书是谁的？', 'Zhè běn shū shì shéi de?', 'Whose book is this?']], lv: 'u4-7', g: 'g-de2' },
+      { t: 'Verb + 一下; 行吗？', x: 'Verb + 一下 is doing something once, quickly, and sounds softer. 行吗？ asks for permission; the answer can be just 行.', ex: [['我看一下，行吗？', 'Wǒ kàn yíxià, xíng ma?', 'May I have a look?'], ['行。', 'Xíng.', 'OK.']], lv: 'u4-2', g: 'g-yixia' },
+      { t: '干什么 and 去…玩儿', x: '干什么 asks “what for”. 去 + place + 玩儿 is going somewhere for fun.', ex: [['你要中国地图干什么？', 'Nǐ yào Zhōngguó dìtú gàn shénme?', 'What do you want a map of China for?'], ['我想去中国玩儿。', 'Wǒ xiǎng qù Zhōngguó wánr.', 'I want to go to China for a holiday.']], lv: 'u4-3' },
+      { t: '比较 and 有意思', x: '比较 (rather) goes before an adjective, like 很. 有意思 means “interesting”.', ex: [['龙山比较小。', 'Lóngshān bǐjiào xiǎo.', 'Dragon Hill is rather small.'], ['这本书很有意思。', 'Zhè běn shū hěn yǒu yìsi.', 'This book is very interesting.']], lv: 'u4-4' },
+      { t: '能不能…？ for permission', x: '能 asks for permission like 可以. The usual “yes” is 可以.', ex: [['我能不能用一下你的词典？', 'Wǒ néng bu néng yòng yíxià nǐ de cídiǎn?', 'May I use your dictionary for a moment?'], ['当然可以。', 'Dāngrán kěyǐ.', 'Of course.']], lv: 'u4-8', g: 'g-neng' },
+      { t: '吧 for a guess', x: '吧 at the end shows you are guessing, not sure.', ex: [['这大概是老师的书吧。', 'Zhè dàgài shì lǎoshī de shū ba.', 'This is probably the teacher’s book.']], lv: 'u4-7', g: 'g-neng' },
+      { t: 'The basic patterns again', x: 'No 是 before an adjective, and the “not” of 有 is 没有.', ex: [['这本词典很有用。', 'Zhè běn cídiǎn hěn yǒuyòng.', 'This dictionary is very useful.'], ['那儿没有龙。', 'Nàr méiyǒu lóng.', 'There are no dragons there.']], g: 'g-pat' }
+    ],
+    watch: [
+      ['这书', '这本书', 'After 这 / 那 / 哪 comes a measure word.'],
+      ['两词典', '两本词典', 'Number + measure word + noun.'],
+      ['这个地图', '这张地图', 'Maps and paper take 张.'],
+      ['这张地图是英文。', '这张地图是英文的。', '“The English one” needs 的.'],
+      ['那儿不有龙。', '那儿没有龙。', 'The “not” of 有 is 没有.'],
+      ['这本词典是很有用。', '这本词典很有用。', 'No 是 before an adjective.']
+    ]
+  },
+  5: {
+    points: [
+      { t: '会 or 能', x: '会 is for a skill you have learned. 能 is for being able to, or being allowed to.', ex: [['我会说一点儿中文。', 'Wǒ huì shuō yìdiǎnr Zhōngwén.', 'I can speak a little Chinese.'], ['你能不能吃辣的？', 'Nǐ néng bu néng chī là de?', 'Can you eat spicy food?']], lv: 'u5-1', g: 'g-hui' },
+      { t: 'Buying: number + measure word + noun', x: 'Pairs take 双, clothes like T-shirts take 件.', ex: [['我想买一双袜子。', 'Wǒ xiǎng mǎi yì shuāng wàzi.', 'I want to buy a pair of socks.'], ['一件T恤', 'yí jiàn T-xù', 'a T-shirt']], lv: 'u5-2' },
+      { t: 'Prices: 多少钱 and 块', x: 'Ask with 多少钱. The answer needs no verb: thing + number + 块. In writing 块 is 元.', ex: [['这两双袜子多少钱？', 'Zhè liǎng shuāng wàzi duōshao qián?', 'How much are these two pairs of socks?'], ['这本书二十块。', 'Zhè běn shū èrshí kuài.', 'This book is 20 kuai.']], lv: 'u5-3', g: 'g-tai' },
+      { t: '太…了 and 不太…', x: '太 + adjective + 了 is “too …!”. 不太 + adjective is “not very”.', ex: [['太贵了！', 'Tài guì le!', 'Too expensive!'], ['这件不太大。', 'Zhè jiàn bú tài dà.', 'This one isn’t too big.']], lv: 'u5-4', g: 'g-tai' },
+      { t: 'Adjective + (一)点儿', x: 'Adjective + 点儿 asks for “a bit more …”.', ex: [['能不能便宜点儿？', 'Néng bu néng piányi diǎnr?', 'Could it be a bit cheaper?']], lv: 'u5-4', g: 'g-tai' },
+      { t: 'Having a try: 试一试, 试一下', x: 'A doubled verb (A一A, or ABAB for two syllables) or verb + 一下 is a short try, and sounds softer.', ex: [['您试一试这件T恤吧。', 'Nín shì yi shì zhè jiàn T-xù ba.', 'Try this T-shirt on.'], ['我能试一下吗？', 'Wǒ néng shì yíxià ma?', 'May I try it?']], lv: 'u5-5', g: 'g-redup' },
+      { t: '吧: a guess or a suggestion', x: '吧 asks to confirm what you think, or makes a suggestion.', ex: [['手机付钱，可以吧？', 'Shǒujī fù qián, kěyǐ ba?', 'I can pay by phone, can’t I?'], ['来一个红烧牛肉吧。', 'Lái yí gè hóngshāo niúròu ba.', 'Let’s have a braised beef.']], lv: 'u5-5', g: 'g-ba' },
+      { t: 'Ordering: 来一…', x: 'In a restaurant, order with 来 + number + measure word + dish.', ex: [['来一碗米饭。', 'Lái yì wǎn mǐfàn.', 'A bowl of rice, please.'], ['来一盘水饺。', 'Lái yì pán shuǐjiǎo.', 'A plate of dumplings, please.']], lv: 'u5-6' },
+      { t: '最 and describing words with 的', x: '最 is “the most”. Describing words stand before the noun; longer ones, or ones with an adverb, take 的.', ex: [['我最喜欢吃辣的。', 'Wǒ zuì xǐhuan chī là de.', 'I like spicy food best.'], ['这是一本非常有意思的书。', 'Zhè shì yì běn fēicháng yǒu yìsi de shū.', 'This is a very interesting book.']], lv: 'u5-7', g: 'g-attr' },
+      { t: '和, 也 and 还', x: '和 joins nouns only. 也 joins two similar things; 还 adds something more.', ex: [['我想买一件T恤，还想买两双袜子。', 'Wǒ xiǎng mǎi yí jiàn T-xù, hái xiǎng mǎi liǎng shuāng wàzi.', 'I want to buy a T-shirt, and two pairs of socks as well.']], lv: 'u5-10', g: 'g-hehai' },
+      { t: 'Paying: 一共, 现金还是刷卡', x: '一共 is “altogether”. You may be asked: cash or card?', ex: [['一共多少钱？', 'Yígòng duōshao qián?', 'How much is it altogether?'], ['现金还是刷卡？', 'Xiànjīn háishi shuākǎ?', 'Cash or card?']], lv: 'u5-9' }
+    ],
+    watch: [
+      ['我能说中文。 (a skill you learned)', '我会说中文。', 'A learned skill takes 会.'],
+      ['这双袜子很便宜和很漂亮。', '这双袜子很便宜，也很漂亮。', '和 joins nouns, not sentences.'],
+      ['这本书是二十块。', '这本书二十块。', 'No verb with a price.'],
+      ['认识一认识', '认识认识', 'Two-syllable verbs double as ABAB.'],
+      ['很大公司', '很大的公司', 'An adjective with an adverb needs 的.'],
+      ['最好吃菜', '最好吃的菜', 'A longer describing word needs 的.']
+    ]
+  },
   3: {
     points: [
       { t: 'Where are you from? 什么地方人', x: 'Ask where in a country someone is from with 什么地方人. Answer with the place + 人.', ex: [['你是什么地方人？', 'Nǐ shì shénme dìfang rén?', 'Where are you from?'], ['我是广东人。', 'Wǒ shì Guǎngdōng rén.', 'I’m from Guangdong.']], lv: 'u3-1' },
