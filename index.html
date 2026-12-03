@@ -1945,9 +1945,6 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
   :root:not([data-style="cute"]) .subtab[aria-current="page"]::after{content:"";position:absolute;left:8%;right:8%;bottom:-4px;height:7px;background:var(--red);-webkit-mask:var(--brush) 0 0/100% 100% no-repeat;mask:var(--brush) 0 0/100% 100% no-repeat}
 }
 :root:not([data-style="cute"]) .qc-hero .view-title{position:relative;margin-bottom:18px}:root:not([data-style="cute"]) .qc-hero .view-title::after{position:absolute;left:0;top:100%;width:132px}
-/* U7: Classic light: faint rice-paper grain and fibres behind everything */
-:root:not([data-style="cute"]):not([data-theme="dark"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .32  0 0 0 0 .2  0 0 0 1.6 -.75'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23f)' opacity='.12'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .18  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)' opacity='.22'/%3E%3C/svg%3E");background-attachment:fixed}
-@media (prefers-color-scheme:dark){:root[data-theme="auto"]:not([data-style="cute"]) body{background-image:none}}
 /* U9 Bamboo green: a bamboo stalk beside the next-lesson card, a sprig on the cards, leaves in the background */
 :root[data-style="cute"]:not([data-tone="pink"]){--seg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 64'%3E%3Crect x='3' y='3' width='10' height='58' rx='2'/%3E%3Crect x='1.5' y='0' width='13' height='3.4' rx='1.7'/%3E%3Crect x='5' y='10' width='1.6' height='40' rx='.8' fill-opacity='.0'/%3E%3C/svg%3E");--sprig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -16 44 34'%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='rotate(-14)'/%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(2 2) rotate(22) scale(.82)'/%3E%3Cpath d='M-1 1L6 -1' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");--leaves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(8 22) rotate(-30)'/%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(8 24) rotate(8) scale(.9)'/%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(9 26) rotate(40) scale(.7)'/%3E%3C/svg%3E")}
 :root[data-style="cute"]:not([data-tone="pink"]):not([data-theme="dark"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='320'%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(30 60) rotate(-25) scale(1.1)' fill='%232F7D4F' fill-opacity='.07'/%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(200 40) rotate(30) scale(0.9)' fill='%232F7D4F' fill-opacity='.07'/%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(120 170) rotate(-60) scale(1)' fill='%232F7D4F' fill-opacity='.07'/%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(250 230) rotate(15) scale(1.2)' fill='%232F7D4F' fill-opacity='.07'/%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(40 250) rotate(50) scale(0.8)' fill='%232F7D4F' fill-opacity='.07'/%3E%3Cpath d='M0 0C9-7 22-9 36-8C25-3 12 1 0 0Z' transform='translate(170 290) rotate(-10) scale(0.9)' fill='%232F7D4F' fill-opacity='.07'/%3E%3C/svg%3E")}
@@ -1960,8 +1957,8 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 @media (max-width:420px){:root[data-style="cute"]:not([data-tone="pink"]) .hero::after{right:-6px}}
 /* U9 Sweet pink: lace under the next-lesson card, a heart on the cards, a sparkle by 你好, bubbles in the background */
 [data-tone="pink"]{--heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.2s-7.6-4.6-9.3-9.4C1.5 7.4 3.6 4.4 7 4.4c2.1 0 3.7 1.2 5 3.1 1.3-1.9 2.9-3.1 5-3.1 3.4 0 5.5 3 4.3 6.4-1.7 4.8-9.3 9.4-9.3 9.4z'/%3E%3C/svg%3E")}
-[data-tone="pink"]:not([data-theme="dark"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='330'%3E%3Ccircle cx='60' cy='70' r='14' fill='none' stroke='%23F7B6D0' stroke-width='1.6'/%3E%3Ccircle cx='55.1' cy='65.1' r='2.5' fill='%23F7B6D0'/%3E%3Ccircle cx='230' cy='40' r='8' fill='none' stroke='%23F7B6D0' stroke-width='1.6'/%3E%3Ccircle cx='227.2' cy='37.2' r='1.4' fill='%23F7B6D0'/%3E%3Ccircle cx='170' cy='190' r='18' fill='none' stroke='%23F7B6D0' stroke-width='1.6'/%3E%3Ccircle cx='163.7' cy='183.7' r='3.2' fill='%23F7B6D0'/%3E%3Ccircle cx='40' cy='260' r='9' fill='none' stroke='%23F7B6D0' stroke-width='1.6'/%3E%3Ccircle cx='36.9' cy='256.9' r='1.6' fill='%23F7B6D0'/%3E%3Ccircle cx='270' cy='280' r='12' fill='none' stroke='%23F7B6D0' stroke-width='1.6'/%3E%3Ccircle cx='265.8' cy='275.8' r='2.2' fill='%23F7B6D0'/%3E%3C/svg%3E"),radial-gradient(var(--dot) 1.7px,transparent 2.1px);background-size:320px 330px,22px 22px}
-[data-tone="pink"][data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='330'%3E%3Ccircle cx='60' cy='70' r='14' fill='none' stroke='%236D3A5C' stroke-width='1.6'/%3E%3Ccircle cx='55.1' cy='65.1' r='2.5' fill='%236D3A5C'/%3E%3Ccircle cx='230' cy='40' r='8' fill='none' stroke='%236D3A5C' stroke-width='1.6'/%3E%3Ccircle cx='227.2' cy='37.2' r='1.4' fill='%236D3A5C'/%3E%3Ccircle cx='170' cy='190' r='18' fill='none' stroke='%236D3A5C' stroke-width='1.6'/%3E%3Ccircle cx='163.7' cy='183.7' r='3.2' fill='%236D3A5C'/%3E%3Ccircle cx='40' cy='260' r='9' fill='none' stroke='%236D3A5C' stroke-width='1.6'/%3E%3Ccircle cx='36.9' cy='256.9' r='1.6' fill='%236D3A5C'/%3E%3Ccircle cx='270' cy='280' r='12' fill='none' stroke='%236D3A5C' stroke-width='1.6'/%3E%3Ccircle cx='265.8' cy='275.8' r='2.2' fill='%236D3A5C'/%3E%3C/svg%3E"),radial-gradient(var(--dot) 1.7px,transparent 2.1px);background-size:320px 330px,22px 22px}
+[data-tone="pink"]:not([data-theme="dark"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='330'%3E%3Cpath d='M60 63C61.26 68.74 61.26 68.74 67 70C61.26 71.26 61.26 71.26 60 77C58.74 71.26 58.74 71.26 53 70C58.74 68.74 58.74 68.74 60 63Z' fill='%23F3A6C4'/%3E%3Cpath d='M230 35.5C230.81 39.19 230.81 39.19 234.5 40C230.81 40.81 230.81 40.81 230 44.5C229.19 40.81 229.19 40.81 225.5 40C229.19 39.19 229.19 39.19 230 35.5Z' fill='%23F3A6C4'/%3E%3Cpath d='M170 182C171.44 188.56 171.44 188.56 178 190C171.44 191.44 171.44 191.44 170 198C168.56 191.44 168.56 191.44 162 190C168.56 188.56 168.56 188.56 170 182Z' fill='%23F3A6C4'/%3E%3Cpath d='M40 256C40.72 259.28 40.72 259.28 44 260C40.72 260.72 40.72 260.72 40 264C39.28 260.72 39.28 260.72 36 260C39.28 259.28 39.28 259.28 40 256Z' fill='%23F3A6C4'/%3E%3Cpath d='M270 274C271.08 278.92 271.08 278.92 276 280C271.08 281.08 271.08 281.08 270 286C268.92 281.08 268.92 281.08 264 280C268.92 278.92 268.92 278.92 270 274Z' fill='%23F3A6C4'/%3E%3Cpath d='M120 296.5C120.63 299.37 120.63 299.37 123.5 300C120.63 300.63 120.63 300.63 120 303.5C119.37 300.63 119.37 300.63 116.5 300C119.37 299.37 119.37 299.37 120 296.5Z' fill='%23F3A6C4'/%3E%3C/svg%3E"),radial-gradient(var(--dot) 1.7px,transparent 2.1px);background-size:320px 330px,22px 22px}
+[data-tone="pink"][data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='330'%3E%3Cpath d='M60 63C61.26 68.74 61.26 68.74 67 70C61.26 71.26 61.26 71.26 60 77C58.74 71.26 58.74 71.26 53 70C58.74 68.74 58.74 68.74 60 63Z' fill='%238A4A74'/%3E%3Cpath d='M230 35.5C230.81 39.19 230.81 39.19 234.5 40C230.81 40.81 230.81 40.81 230 44.5C229.19 40.81 229.19 40.81 225.5 40C229.19 39.19 229.19 39.19 230 35.5Z' fill='%238A4A74'/%3E%3Cpath d='M170 182C171.44 188.56 171.44 188.56 178 190C171.44 191.44 171.44 191.44 170 198C168.56 191.44 168.56 191.44 162 190C168.56 188.56 168.56 188.56 170 182Z' fill='%238A4A74'/%3E%3Cpath d='M40 256C40.72 259.28 40.72 259.28 44 260C40.72 260.72 40.72 260.72 40 264C39.28 260.72 39.28 260.72 36 260C39.28 259.28 39.28 259.28 40 256Z' fill='%238A4A74'/%3E%3Cpath d='M270 274C271.08 278.92 271.08 278.92 276 280C271.08 281.08 271.08 281.08 270 286C268.92 281.08 268.92 281.08 264 280C268.92 278.92 268.92 278.92 270 274Z' fill='%238A4A74'/%3E%3Cpath d='M120 296.5C120.63 299.37 120.63 299.37 123.5 300C120.63 300.63 120.63 300.63 120 303.5C119.37 300.63 119.37 300.63 116.5 300C119.37 299.37 119.37 299.37 120 296.5Z' fill='%238A4A74'/%3E%3C/svg%3E"),radial-gradient(var(--dot) 1.7px,transparent 2.1px);background-size:320px 330px,22px 22px}
 [data-tone="pink"] .hero::after{display:block;content:"";position:absolute;left:18px;right:18px;top:auto;bottom:-14px;width:auto;height:12px;transform:none;background:radial-gradient(circle at 7px 0,var(--surface) 5.2px,var(--stitch) 5.6px 6.8px,transparent 7.2px) 0 0/14px 12px repeat-x;pointer-events:none;z-index:0}
 [data-tone="pink"] .box{position:relative}
 [data-tone="pink"] .box::after{content:"";position:absolute;top:12px;right:14px;width:18px;height:18px;background:var(--pri);opacity:.55;-webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat;transform:rotate(12deg);pointer-events:none}
@@ -1974,6 +1971,25 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
   main.yd-on>.yd{display:flex;flex-direction:column;gap:16px;position:absolute;top:0;right:0;width:calc(max(320px,24vw) - 40px)}
   .yd-h{font-size:13px;font-weight:600;color:var(--muted);margin:6px 0 -4px;letter-spacing:0}
 }
+[data-style="cute"] .lp-car .grid.lpv-flow{row-gap:34px}
+.tl .tl-part{position:absolute;left:50%;top:-22px;transform:translateX(-50%);z-index:3;white-space:nowrap;font:700 11px/1 var(--ui);padding:4px 8px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line-2);color:var(--ink);pointer-events:none}
+[data-style="cute"] .lpv-flow .tl:has(.tl-part) .tl-new{top:auto;bottom:calc(100% - 62px)}
+[data-style="cute"] .lpv-flow .tl:first-child .tl-part{top:-14px}
+[data-style="cute"] .lp-car .grid.lpv-flow{padding-top:10px}
+/* phones: the top bar comes back when you scroll up (long pages only) */
+.hbar{display:none}
+@media (max-width:760px){
+  body.hb-on:not(.hb-sess) .mtop{position:sticky;top:0;z-index:40;background:var(--paper);transform:translateY(-110%);transition:transform .22s ease}
+  body.hb-on:not(.hb-sess) .subtabs{position:sticky;top:52px;z-index:39;background:var(--paper);transform:translateY(calc(-100% - 60px));transition:transform .22s ease}
+  body.hb-on.hb-show:not(.hb-sess) :is(.mtop,.subtabs){transform:none}
+  body.hb-on.hb-show:not(.hb-sess) .subtabs{box-shadow:0 1px 0 var(--line)}
+  body.hb-sess .hbar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;top:0;z-index:40;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top));background:var(--paper);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .22s ease}
+  body.hb-sess.hb-on.hb-show .hbar{transform:none}
+  .hbar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hbar .hb-find{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1.5px solid var(--line-2);border-radius:12px;background:var(--paper);color:var(--ink)}
+  .hb-find svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){:is(.mtop,.subtabs,.hbar){transition:none!important}}
 </style>
 </head>
 <body>
@@ -7521,24 +7537,29 @@ function lGroups(lvs) {
 }
 function lSlide(u, cur) {
   const prog = S.learn || {}, cute = isCute(), { lvs, h } = lUnitNext(u), us = lUnits(), nextU = us[us.indexOf(u) + 1];
-  const grp = lGroups(lvs); let gRow = 0, tRow = -1, tCol = 5, gPrev;
+  const grp = lGroups(lvs), mode = cute ? 'flow' : 'row'; let gRow = 0, tRow = -1, tCol = 5, gPrev;   // parts of the book: Classic a sign and a new row; on the rails a small tag on the part's first level, the rows run on
   const tiles = lvs.map((lv, k) => {
     const st = prog[lv.id], stars = st ? st.stars : 0, cls = st ? 'done' : lv === h ? 'next' : '';
     // Cute bamboo: rows of five like a railway; every second row runs back (only the picture: the order for keys and screen readers stays)
     let sign = '';
-    if (grp[k] && grp[k] !== gPrev) { gPrev = grp[k]; gRow++; tCol = 5; sign = `<div class="lp-part"${cute ? ` style="grid-row:${gRow}"` : ''}><span>${esc(grp[k])}</span></div>`; }
+    let tag = '';
+    if (grp[k] && grp[k] !== gPrev) {
+      gPrev = grp[k];
+      if (mode === 'flow') tag = `<span class="tl-part">${esc(grp[k])}</span>`;
+      else { gRow++; tCol = 5; sign = `<div class="lp-part"${cute ? ` style="grid-row:${gRow}"` : ''}><span>${esc(grp[k])}</span></div>`; }
+    }
     if (tCol >= 5) { tCol = 0; tRow++; gRow++; }
     const col = tRow % 2 ? 4 - tCol : tCol; tCol++;
     const pos = cute ? `grid-row:${gRow};grid-column:${col + 1};` : '', ud = cute ? (col % 2 ? ' dn' : ' up') : '';
     const fr = LN.justDone === lv.id && st ? ' fresh' : '', nf = LN.justDone && cls === 'next' ? ' nfresh' : '';
-    return sign + `<button type="button" class="tl ${cls}${lv.zi ? ' zi' : ''}${ud}${fr}${nf}" style="animation-delay:${k * 22}ms;${pos}" data-lopen="${lv.id}">${cute && cls === 'next' ? `<span class="tl-pd" aria-hidden="true">${pandaSvg('yay', '', '', true)}</span>` : ''}<span class="hzf" aria-hidden="true">${esc(lv.icon)}${lv.zi ? '<span class="tl-zb">字</span>' : ''}<span class="tl-nc">${k + 1}</span>${fr ? '<span class="tl-seal">好</span>' : ''}</span>${lSkipped(lv) ? '<span class="tl-new">New</span>' : ''}<span class="tl-st" aria-hidden="true">${st ? st3(stars) : ''}</span><b><span class="tl-no">${k + 1}<span class="sr-only"> </span></span>${esc(lv.title)}</b><small>${st ? `<span aria-hidden="true">${st3(stars)}</span>Done<span class="sr-only">, ${stars} of 3 stars</span>` : lv === h ? 'Next up' : lv.zi ? 'Characters' : lv.checkpoint ? 'Checkpoint' : 'New'}</small><i class="tl-s" aria-hidden="true"><span class="tl-no">${k + 1}</span>${esc(lvShort(lv))}</i></button>`;
+    return sign + `<button type="button" class="tl ${cls}${lv.zi ? ' zi' : ''}${ud}${fr}${nf}" style="animation-delay:${k * 22}ms;${pos}" data-lopen="${lv.id}">${tag}${cute && cls === 'next' ? `<span class="tl-pd" aria-hidden="true">${pandaSvg('yay', '', '', true)}</span>` : ''}<span class="hzf" aria-hidden="true">${esc(lv.icon)}${lv.zi ? '<span class="tl-zb">字</span>' : ''}<span class="tl-nc">${k + 1}</span>${fr ? '<span class="tl-seal">好</span>' : ''}</span>${lSkipped(lv) ? '<span class="tl-new">New</span>' : ''}<span class="tl-st" aria-hidden="true">${st ? st3(stars) : ''}</span><b><span class="tl-no">${k + 1}<span class="sr-only"> </span></span>${esc(lv.title)}</b><small>${st ? `<span aria-hidden="true">${st3(stars)}</span>Done<span class="sr-only">, ${stars} of 3 stars</span>` : lv === h ? 'Next up' : lv.zi ? 'Characters' : lv.checkpoint ? 'Checkpoint' : 'New'}</small><i class="tl-s" aria-hidden="true"><span class="tl-no">${k + 1}</span>${esc(lvShort(lv))}</i></button>`;
   }).join('');
   const cp = lvs.find(l => l.checkpoint), dn = lvs.filter(l => prog[l.id] || lSkipped(l)).length;
   const gs = gsumUnits().includes(u) ? `<button type="button" class="link" data-gsum="${u}">Unit ${u} grammar on one page</button>` : '';
   const end = gs + (cp && dn < lvs.length - 1 ? `<button type="button" class="link" data-lknow="${u}">Already know Unit ${u}? Take the checkpoint</button>` : '') + (dn === lvs.length ? `<button type="button" class="link" data-share="diploma" data-unit="${u}">Your Unit ${u} diploma</button>` : '')
     + (nextU !== undefined ? `<button type="button" class="link" data-lunit="${nextU}">Unit ${nextU}</button>` : '<span>More units are coming. <span class="hzf">敬请期待</span> jìng qǐng qīdài: stay tuned!</span>');
   return `<div class="lp-slide" data-u="${u}"${cur ? '' : ' inert'}><div class="lp-gh"><div class="cap">Unit ${u} · ${esc(LUNITS[u] || '')}</div><span class="lp-stars" title="Stars in this unit"><span aria-hidden="true">★</span> ${unitStars(u)}<span class="muted"> / ${lvs.length * 3}</span><span class="sr-only"> stars</span></span></div>
-    <div class="grid"${cur ? ' id="lp-grid"' : ''}>${tiles}</div>${lSumHtml(u, lvs, dn)}<p class="lp-end">${end}</p></div>`;
+    <div class="grid lpv-${mode}"${cur ? ' id="lp-grid"' : ''}>${tiles}</div>${lSumHtml(u, lvs, dn)}<p class="lp-end">${end}</p></div>`;
 }
 /* ----- the strip of units: the browser itself scrolls it sideways (with the finger, momentum and snapping), so it
    follows the finger at once and fast flicks go through several units. When it stops, the unit is saved and the
@@ -7568,10 +7589,10 @@ function lCarFit() {
 function lLazySize() {
   const lz = $$('.lp-slide.lp-lazy'), drawn = $$('.lp-slide:not(.lp-lazy)').filter(x => $('.grid .tl', x)); if (!drawn.length || !lz.length) return;
   const g0 = $('.grid', drawn[0]), gap = parseFloat(getComputedStyle(g0).rowGap) || 0;
-  const cols = isCute() ? 5 : Math.max(1, getComputedStyle(g0).gridTemplateColumns.split(' ').filter(Boolean).length);
+  const cute = isCute(), cols = cute ? 5 : Math.max(1, getComputedStyle(g0).gridTemplateColumns.split(' ').filter(Boolean).length);
   // rows of tiles and part signs in a unit: every part starts a new row
   const rowsOf = u => { const lvs = LEVELS.filter(l => l.unit === u), gr = lGroups(lvs); let t = 0, p = 0, inRow = cols, last;
-    lvs.forEach((l, k) => { if (gr[k] && gr[k] !== last) { last = gr[k]; p++; inRow = cols; } if (inRow >= cols) { t++; inRow = 0; } inRow++; }); return { t, p }; };
+    lvs.forEach((l, k) => { if (gr[k] && gr[k] !== last && !cute) { last = gr[k]; p++; inRow = cols; } if (inRow >= cols) { t++; inRow = 0; } inRow++; }); return { t, p }; };
   // from the units already drawn: the height of a row of tiles, of a sign and of the rest (title, links)
   let T = 0, P = 0, gridH = 0, rest = 0, signH = 0;
   drawn.forEach(x => { const g = $('.grid', x), r = rowsOf(+x.dataset.u); T += r.t; P += r.p; gridH += g.offsetHeight + gap; rest += x.offsetHeight - g.offsetHeight; });
@@ -9230,6 +9251,35 @@ function ydFix() {
   const y = $('.yd', main); main.style.minHeight = y && y.offsetHeight ? (y.offsetHeight + 24) + 'px' : '';
 }
 new MutationObserver(() => ydFix()).observe(main, { childList: true });
+// Phones: on long pages the top bar (the app bar and subtabs, or the bar of an open list such as the Word list)
+// slides away while you scroll down and comes back as soon as you scroll up a little. In a list with a search box
+// the bar also has a search button that takes you back up to the box.
+const HB = { y: 0, acc: 0, mq: matchMedia('(max-width:760px)') };
+const hbInput = () => $('input[type="search"], #c-search, input[placeholder^="Search"]', main);
+function hbReset() { HB.acc = 0; document.body.classList.remove('hb-on', 'hb-show'); }
+function hbBar(head) {   // the floating copy of an open list's bar: back, title, search
+  let bar = $('#hbar'); if (!bar) { document.body.insertAdjacentHTML('beforeend', '<div id="hbar" class="hbar" aria-hidden="true"></div>'); bar = $('#hbar'); }
+  const back = $('button', head), t = $('b, h1, h2', head);
+  bar.innerHTML = (back ? back.outerHTML : '') + `<b>${esc(t ? t.textContent : '')}</b>` + (hbInput() ? '<button type="button" class="hb-find" aria-label="Search this list"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>' : '');
+}
+function hbScroll() {
+  const b = document.body, y = window.scrollY, dy = y - HB.y; HB.y = y;
+  const head = $('.sess-head', main), mtop = $('#mtop'), hasTop = mtop && getComputedStyle(mtop).display !== 'none';
+  if (!HB.mq.matches || (!head && !hasTop) || b.classList.contains('lesson') || document.documentElement.scrollHeight < innerHeight * 2.2 || y < 180) return hbReset();
+  if (!b.classList.contains('hb-on')) { b.classList.toggle('hb-sess', !!head); if (head) hbBar(head); b.classList.add('hb-on'); }
+  if (dy * HB.acc < 0) HB.acc = 0;
+  HB.acc += dy;
+  const show = HB.acc < -28 ? true : HB.acc > 28 ? false : null;
+  if (show !== null) { b.classList.toggle('hb-show', show); const bar = $('#hbar'); if (bar) bar.setAttribute('aria-hidden', String(!(show && head))); }
+}
+window.addEventListener('scroll', hbScroll, { passive: true });
+window.addEventListener('hashchange', hbReset);
+new MutationObserver(() => { if (!$('.sess-head', main)) document.body.classList.remove('hb-sess'); }).observe(main, { childList: true });
+document.addEventListener('click', e => {
+  const f = e.target.closest('#hbar .hb-find'); if (!f) return;
+  const inp = hbInput(); if (!inp) return;
+  hbReset(); window.scrollTo(0, 0); inp.focus(); if (inp.select) inp.select();
+});
 try { if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) gcEvent('open-installed'); } catch (e) { /* fine */ }
 
 document.addEventListener('click', e => {
