@@ -2,13 +2,15 @@
 // Opening the app: the saved copy opens at once, and the newest version is checked for at the same time.
 // If there is a new one, the page is told ("downloading", then "ready"), so it can show it and switch.
 // Emergency: replace this file with sw-off.js (renamed to sw.js) to switch all of this off for everyone.
+// 1.3.0: the stroke data is a file of its own (strokes-<hash>.json): kept like the page, fetched together with a new
+// version, old ones removed; other pages of the site (privacy.html) open as themselves.
 const CORE = 'pc-core-1', AUDIO = 'pc-audio-1', KEEP = [CORE, AUDIO];
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const SHARED = /^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/;
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CORE).then(c => c.addAll(SHELL)).catch(() => {}));
+  e.waitUntil(caches.open(CORE).then(c => c.addAll(SHELL).then(() => c.match('./')).then(r => r && r.blob()).then(b => b && saveStrokes(c, b, self.registration.scope))).catch(() => {}));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
@@ -46,10 +48,20 @@ async function checkNew(url, key) {
     const rd = r.body && r.body.getReader ? r.body.getReader() : null;
     if (rd) for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; const pc = total ? Math.floor(got * 100 / total) : 0; if (pc >= last + 5) { last = pc; tell({ st: 'downloading', p: Math.min(99, pc) }); } }
     const body = rd ? new Blob(parts) : await r.blob();
+    // the stroke data the new version needs, before it is called ready (so it also works offline)
+    await saveStrokes(c, body, url);
     await c.put(key, new Response(body, { status: 200, headers: r.headers }));
     await tell({ st: 'ready' });
   } catch (e) { tell({ st: 'offline' }); }
 }
+// the stroke data a version of the page needs (named in the page), saved, and the files of older versions removed
+async function saveStrokes(c, body, base) {
+  const sn = ((await body.slice(0, 800000).text()).match(/const STROKES_URL = '(strokes-[0-9a-f]+\.json)'/) || [])[1]; if (!sn) return;
+  const su = new URL(sn, base).href;
+  if (!(await c.match(su))) { const sr = await fetch(su, { cache: 'no-cache' }); if (!sr.ok) throw new Error('strokes ' + sr.status); await c.put(su, sr); }
+  await dropStrokes(c, su);
+}
+async function dropStrokes(c, keepUrl) { for (const k of await c.keys()) if (/\/strokes-[0-9a-f]+\.json$/.test(k.url) && k.url !== keepUrl) await c.delete(k); }
 self.addEventListener('message', e => { if (e.data && e.data.pc === 'status' && e.source) e.source.postMessage({ pc: 'upd', ...UPD }); });
 
 self.addEventListener('fetch', e => {
@@ -57,7 +69,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (u.origin === location.origin) {
     const p = u.pathname, scope = new URL(self.registration.scope).pathname;
-    if (req.mode === 'navigate' || p === scope || p === scope + 'index.html') {
+    if (p === scope || p === scope + 'index.html') {
       // the saved copy at once, and a check for a newer one; the very first time straight from the internet
       e.respondWith(caches.match(scope).then(r => {
         if (!r) return fresh(u.origin + p, scope, 10000);
@@ -67,6 +79,8 @@ self.addEventListener('fetch', e => {
       }));
       return;
     }
+    // the stroke data: named by its content, so the saved copy is always right
+    if (/\/strokes-[0-9a-f]+\.json$/.test(p)) return e.respondWith(caches.open(CORE).then(c => c.match(u.origin + p).then(r => r || fetch(req).then(n => { if (n.ok) c.put(u.origin + p, n.clone()); return n; }))));
     if (p.endsWith('/audio/index.json')) return e.respondWith(fresh(u.origin + p, p, 3000));
     if (/\/audio\/[^/]+\.mp3$/.test(p)) return e.respondWith(caches.open(AUDIO).then(c => c.match(u.origin + p).then(r => r || fetch(req).then(n => { if (n.ok) c.put(u.origin + p, n.clone()); return n; }))));
     // the manifest and the icons: online first too, so a new name or icon reaches everyone (saved copy without internet)
