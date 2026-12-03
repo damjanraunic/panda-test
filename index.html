@@ -1996,6 +1996,28 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
   [data-style="cute"] .hbar .hb-st span{color:var(--coin,#D9A21B)}
   .hbar .um{position:static}.hbar .um-menu{left:12px;right:12px;width:auto;max-width:none;top:calc(100% - 2px)}
 }
+/* lessons on a computer: bigger, and the check bar and the answer right under the question (not at the bottom of the screen) */
+@media (min-width:1100px) and (min-height:640px){
+  body.lesson .ln-body{flex:0 1 auto}
+  body.lesson .ln-wrap{min-height:0;padding-top:clamp(28px,9vh,96px);padding-bottom:12px}
+  body.lesson .ln-foot{border-top:0;background:transparent!important}
+  body.lesson .ln-foot-in{max-width:1040px;margin:12px auto 0;padding:16px 24px;border-radius:16px;border:1.5px solid var(--line);min-height:84px}
+  body.lesson .ln-foot.ok .ln-foot-in{background:var(--ok-soft);border-color:transparent}
+  body.lesson .ln-foot.bad .ln-foot-in{background:var(--bad-soft);border-color:transparent}
+  body.lesson .ln-qt{font-size:32px}
+  body.lesson .ln-qt .big-in{font-size:56px}
+  body.lesson .ln-qt.zh{font-size:64px}
+  body.lesson .ln-opts{max-width:580px;gap:14px}
+  body.lesson .ln-opt{font-size:24px;padding:18px 20px}
+  body.lesson .ln-opt.hzf{font-size:32px}
+  body.lesson .ln-tile{font-size:32px;min-height:64px;padding:8px 20px}
+  body.lesson .ln-as input.in{font-size:26px;min-height:62px}
+  body.lesson .ln-as .pyprev{font-size:26px}
+  body.lesson .ln-fbt{font-size:19px}
+  body.lesson .ln-fbt b{font-size:22px}
+  body.lesson .ln-foot .btn{min-height:56px;font-size:18px;padding:0 30px}
+  body.lesson .ln-keys{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -2006,7 +2028,7 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
     <header class="mtop" id="mtop"></header>
     <nav class="subtabs" id="subtabs" aria-label="Pages" hidden></nav>
     <main id="main"></main>
-    <footer><span id="voice-note"></span><span id="sy-foot">Progress is saved in this browser only.</span><button type="button" class="link" data-report>Found a mistake?</button><button type="button" class="link" data-notes>v1.3.0</button><button type="button" class="link" data-about>About</button></footer>
+    <footer><span id="voice-note"></span><span id="sy-foot">Progress is saved in this browser only.</span><button type="button" class="link" data-report>Found a mistake?</button><button type="button" class="link" data-notes>v1.3.1</button><button type="button" class="link" data-about>About</button></footer>
   </div>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
@@ -7950,7 +7972,7 @@ function lCheck() {
   lResult(ok, ans, q.x || '');
 }
 function lResult(ok, ans, note) {
-  const q = LN.queue[0]; if (!q || LN.answered) return; LN.answered = true;
+  const q = LN.queue[0]; if (!q || LN.answered) return; LN.answered = true; LN.last = q;   // Play again after Check still plays this question
   (LN.hist = LN.hist || []).push(!!ok);
   // a run of right answers in a row: from 5 a small badge, and every right answer sounds a little higher (up to 7 steps)
   let run = 0; for (let i = LN.hist.length - 1; i >= 0 && LN.hist[i]; i--) run++;
@@ -8039,7 +8061,7 @@ document.addEventListener('click', e => {
   if (d.lpath !== undefined || d.lexit !== undefined) return lExit();
   if (d.lnext !== undefined) { if (LN.ci < LN.lv.cards.length - 1) { LN.ci++; lCards(); } else lStartQuiz(); return; }
   if (d.lprev !== undefined) { LN.ci = Math.max(0, LN.ci - 1); lCards(); return; }
-  if (d.lplay !== undefined) { const q = LN.queue[0]; if (q) speak(q.say); return; }
+  if (d.lplay !== undefined) { const q = LN.answered && LN.last ? LN.last : LN.queue[0]; if (q && q.say) speak(q.say); return; }
   if (d.lopt !== undefined) { if (LN.answered) return; LN.sel = +d.lopt; $$('.ln-opt').forEach(b => b.classList.toggle('sel', b === t)); const c = $('[data-lcheck]'); if (c) c.disabled = false; pandaLook(t); return; }
   if (d.lidk !== undefined) return lIdk();
   if (d.lknow !== undefined) { const u = +d.lknow, cp = LEVELS.find(l => l.unit === u && l.checkpoint); if (!cp) return; closeModal(); LN.placement = u; LN.justDone = null; LN.lv = cp; LN.ci = 0; setFocus(true); return lStartQuiz(); }
@@ -8188,7 +8210,7 @@ function zhTag(root) {
 new MutationObserver(ms => { for (const r of ms) for (const n of r.addedNodes) zhTag(n); }).observe(document.body, { childList: true, subtree: true });
 
 /* ================= navigation, course, version ================= */
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.3.1';
 const pandaSm = () => pandaSvg('idle', 'tab-panda', '', true);
 // A Shaolin monk in a classic staff pose: bald head, robe with wide sleeves, sash, prayer beads, leg wraps.
 // Drawn as one silhouette; the details are cut out with a mask so it stays readable at any opacity.
@@ -8326,6 +8348,7 @@ function renderNav() {
 }
 /* ----- patch notes and welcome ----- */
 const NOTES = [
+  { v: '1.3.1', date: '3 December 2026', items: ['Lessons on a computer are bigger, with the check right under the question.', 'Small fixes.'] },
   { v: '1.3.0', date: '3 December 2026', items: ['Levels on the map are grouped by the part of the book they come from (Text 3.1, Text 3.2…), with a link to that unit’s book exercises.', 'New sounds, and a small reward for right answers in a row.', 'Favourites are now a heart.', 'A fresh look: a new font and red brush strokes in Classic, more bamboo in Bamboo green, more sweetness in Sweet pink.', 'On a computer, your day (daily practice, characters, Panda Run) is next to the lists.', 'The app opens faster. A new page explains what the app keeps and where.', 'Small fixes.'] },
   { v: '1.2.0', date: '1 December 2026', items: ['Some words are now spoken by a real teacher, Zhang Xinyue. Thank you, 老师!', 'New Unit 3 levels from the class materials.', 'Grammar on one page, with the usual mistakes.', 'Your last results in Practice test, Quick challenge and Mock exam.', 'Small fixes.'] },
   { v: '1.1.0', date: '23 November 2026', items: ['Sync your progress across devices: sign in with Google next to your name on Learn, or in Settings.', 'New Settings with search and My account.', 'Level numbers and stars on the Learn map.', 'Your own word lists, dictation on paper, and Favourites in Words.', 'See how well you know each word; your weakest words come back.', 'Small fixes.'] },
@@ -8460,7 +8483,6 @@ function tutSteps() {
     { desk: true, el: () => [$('#side [data-favs]'), $('#side [data-help]'), vis('.msg-btn')], title: 'More buttons', text: tutList('<b>' + HEART + '</b> Favourites: words and tasks you saved', '<b>?</b> Info: help for every page', '<b>Bell</b>: news about the app') },
     { el: () => vis('[data-qs]'), click: true, before: () => { closeModal(); window.scrollTo({ top: 0 }); }, title: 'Settings', text: 'Now tap <b>Settings</b>.' },
     { el: () => { const r = $('#modal .qs-box [data-rate]'); return [$('#modal .qs-box .qs-row'), r && r.closest('.qs-line')]; }, before: tutQuick, wait: () => !!$('#modal .qs-box'), title: 'Quick settings', text: tutList('<b>Listening</b> on or off', '<b>Voice speed</b>', 'More further down') },
-    { before: tutSet, el: () => $('#modal .bk-panel'), scroll: true, title: 'Backup', text: 'Your progress is saved <b>only on this device</b>. Save a backup now and then.' },
     { el: () => $('#lp-hero'), before: () => { closeModal(); tutNav('learn'); window.scrollTo({ top: 0 }); }, final: true, title: 'Where to start? You choose!',
       text: fresh ? tutList('<b>New to Chinese?</b> Start right here.', '<b>Know some already?</b> Pick any unit at the top.') + 'Good luck!'
         : `The panda suggests <b>“${esc(rec ? rec.title : '')}”</b>, but every unit and lesson is open. Good luck!` }
@@ -10148,18 +10170,19 @@ function installHtml(kind) {
   if (kind === 'ios') return `<ol class="wl-steps">${isIOSSafari() ? '' : '<li>Open this page in <b>Safari</b>.</li>'}<li>Tap <b>Share</b> <span aria-hidden="true">⬆︎</span>.</li><li>Tap <b>Add to Home Screen</b>.</li></ol>
     <p>It opens like an app and works without internet. <b>Why?</b> ${SAFARI_WHY}</p>
     <p class="small">Your progress doesn’t move to the Home Screen app by itself: tap <b>Save backup</b> first, then load it in the app (Settings → Backup).</p>`;
-  return `<div class="in-pc">${qrSvg()}<div><p>On your phone, open <b>${APP_URL.replace(/^https:\/\/|\/$/g, '')}</b> (or scan this code) and add it to your home screen. It works like an app, even without internet.</p>
-    <p>On this computer you don’t need to install anything; it works in the browser.</p></div></div>
+  return `<p>Panda Chinese works in the browser, and you can also install it as an app: on this computer it opens in its own window, and on your phone from the home screen. It works without internet either way.</p>
+    <div class="in-pc">${qrSvg()}<div><p><b>On this computer:</b> ${PWA.prompt ? 'tap <b>Install</b> below.' : 'in Chrome or Edge, click the install icon at the right of the address bar, or open the menu and choose <b>Install Panda Chinese</b>.'} Or simply keep using it in the browser.</p>
+    <p><b>On your phone:</b> open <b>${APP_URL.replace(/^https:\/\/|\/$/g, '')}</b> (or scan this code) and add it to your home screen.</p></div></div>
     ${isMacSafari ? `<p class="small"><b>Using Safari?</b> ${SAFARI_WHY.replace('From the Home Screen it stays.', 'Use Chrome, Edge or Firefox, or in Safari: File → Add to Dock.')}</p>` : ''}
     <p class="small muted">To have the same progress on your phone and here, sign in with Google in Settings › My account.</p>`;
 }
 function openInstall() {
   const kind = pwaKind(), m = $('#modal');
-  const title = { app: 'Panda Chinese app', android: 'Install Panda Chinese', ios: 'Add Panda Chinese to your Home Screen', pc: 'Panda Chinese on your phone' }[kind];
+  const title = { app: 'Panda Chinese app', android: 'Install Panda Chinese', ios: 'Add Panda Chinese to your Home Screen', pc: 'Install Panda Chinese' }[kind];
   const ok = '<button type="button" class="btn primary" data-modalclose>OK</button>';
   const btns = kind === 'android' ? (PWA.prompt ? '<button type="button" class="btn primary" data-installgo>Install</button><button type="button" class="btn" data-modalclose>Not now</button>' : ok)
     : kind === 'ios' ? '<button type="button" class="btn" data-bksave>Save backup</button>' + ok
-      : kind === 'pc' ? ok + (PWA.prompt ? '<button type="button" class="btn" data-installgo>Install here too</button>' : '') : ok;
+      : kind === 'pc' ? (PWA.prompt ? '<button type="button" class="btn primary" data-installgo>Install</button><button type="button" class="btn" data-modalclose>Use it in the browser</button>' : ok) : ok;
   m.classList.remove('sheet');
   m.innerHTML = `<div class="modal-box help-box nt-box in-box" role="dialog" aria-modal="true" aria-labelledby="in-h">
     <button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
@@ -10924,6 +10947,8 @@ document.addEventListener('click', e => {
   if (t.dataset.lpsy === 'acct') return openSettings('account');
   if (SY && SY.status === 'signing') return;   // already on its way
   if (t.dataset.syask !== undefined) closeModal();
+  // sign-in not loaded yet: a window opened after the wait would be blocked, so go to Google directly
+  if (t.dataset.syask !== undefined && !SY.fb && !syDirect()) { if (navigator.onLine === false) return toast('You’re offline. Connect to the internet to sign in.'); return syGoogle(false); }
   sySignIn().then(() => { syRender(); if (SY.msg && !$('#sy-st')) toast(SY.msg); });   // on Learn there is no account card to show the error
 });
 // once: "your progress on all your devices" (after the install window, or in its place; never in a lesson, the tour or over a window)
@@ -10940,9 +10965,11 @@ function openSyncAsk() {
     <button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
     <div class="nt-hero">${pandaSvg('yay', 'nt-panda')}<div><div class="cap red">New</div><h1 class="view-title" id="sya-h">Your progress on all your devices</h1></div></div>
     <p>Sign in with Google and your levels, stars, words and settings sync between your phone and your computer. If you change phones, nothing is lost.</p>
+    <p>Without signing in, your progress is saved only in this browser on this device.</p>
     <p class="small muted">Only for syncing: your progress in this app is saved in the EU (Frankfurt), and your Google name and email are kept by Google sign-in, also in the USA. You can also sign in later, in Settings › My account.</p>
     <div class="card-actions"><button type="button" class="btn primary" data-syask>Sign in with Google</button><button type="button" class="btn" data-modalclose>Not now</button></div></div>`;
   m.hidden = false; document.body.classList.add('modal-open');
+  syFb().catch(() => {});   // load sign-in now, so the tap on the button can still open Google's window
 }
 
 /* ================= Words (1.1.0): how well you know each word, your own word lists, dictation on paper ================= */
