@@ -1990,6 +1990,12 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
   .hb-find svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){:is(.mtop,.subtabs,.hbar){transition:none!important}}
+@media (max-width:760px){
+  .hbar.hb-l{justify-content:space-between}
+  .hbar .hb-st{font-size:15px;color:var(--muted);white-space:nowrap}.hbar .hb-st span{color:var(--red)}.hbar .hb-st b{color:var(--ink)}
+  [data-style="cute"] .hbar .hb-st span{color:var(--coin,#D9A21B)}
+  .hbar .um{position:static}.hbar .um-menu{left:12px;right:12px;width:auto;max-width:none;top:calc(100% - 2px)}
+}
 </style>
 </head>
 <body>
@@ -9257,24 +9263,31 @@ new MutationObserver(() => ydFix()).observe(main, { childList: true });
 const HB = { y: 0, acc: 0, mq: matchMedia('(max-width:760px)') };
 const hbInput = () => $('input[type="search"], #c-search, input[placeholder^="Search"]', main);
 function hbReset() { HB.acc = 0; document.body.classList.remove('hb-on', 'hb-show'); }
-function hbBar(head) {   // the floating copy of an open list's bar: back, title, search
+function hbBar(head) {   // the floating bar: on Learn the unit menu, stars and buttons; in an open list back, title, search
   let bar = $('#hbar'); if (!bar) { document.body.insertAdjacentHTML('beforeend', '<div id="hbar" class="hbar" aria-hidden="true"></div>'); bar = $('#hbar'); }
+  if (head.classList.contains('lp-top')) {
+    const u = lCurUnit(), lvs = LEVELS.filter(l => l.unit === u), got = lvs.reduce((a, l) => a + (((S.learn || {})[l.id] || {}).stars || 0), 0), tr = $('.lp-tr', head);
+    bar.innerHTML = `<span class="hb-st"><span aria-hidden="true">★</span> <b>${got}</b> / ${lvs.length * 3}</span><div class="lp-tr">${tr ? tr.innerHTML : ''}</div>`;
+    bar.classList.add('hb-l'); return;
+  }
+  bar.classList.remove('hb-l');
   const back = $('button', head), t = $('b, h1, h2', head);
   bar.innerHTML = (back ? back.outerHTML : '') + `<b>${esc(t ? t.textContent : '')}</b>` + (hbInput() ? '<button type="button" class="hb-find" aria-label="Search this list"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>' : '');
 }
 function hbScroll() {
   const b = document.body, y = window.scrollY, dy = y - HB.y; HB.y = y;
-  const head = $('.sess-head', main), mtop = $('#mtop'), hasTop = mtop && getComputedStyle(mtop).display !== 'none';
+  const head = $('.sess-head', main) || (view === 'learn' ? $('.lp-top', main) : null), mtop = $('#mtop'), hasTop = mtop && getComputedStyle(mtop).display !== 'none';
   if (!HB.mq.matches || (!head && !hasTop) || b.classList.contains('lesson') || document.documentElement.scrollHeight < innerHeight * 2.2 || y < 180) return hbReset();
   if (!b.classList.contains('hb-on')) { b.classList.toggle('hb-sess', !!head); if (head) hbBar(head); b.classList.add('hb-on'); }
   if (dy * HB.acc < 0) HB.acc = 0;
   HB.acc += dy;
   const show = HB.acc < -28 ? true : HB.acc > 28 ? false : null;
+  if (show && !b.classList.contains('hb-show') && head) hbBar(head);   // fresh each time it comes back (the unit may have changed)
   if (show !== null) { b.classList.toggle('hb-show', show); const bar = $('#hbar'); if (bar) bar.setAttribute('aria-hidden', String(!(show && head))); }
 }
 window.addEventListener('scroll', hbScroll, { passive: true });
 window.addEventListener('hashchange', hbReset);
-new MutationObserver(() => { if (!$('.sess-head', main)) document.body.classList.remove('hb-sess'); }).observe(main, { childList: true });
+new MutationObserver(() => { if (!$('.sess-head', main) && view !== 'learn') document.body.classList.remove('hb-sess'); }).observe(main, { childList: true });
 document.addEventListener('click', e => {
   const f = e.target.closest('#hbar .hb-find'); if (!f) return;
   const inp = hbInput(); if (!inp) return;
