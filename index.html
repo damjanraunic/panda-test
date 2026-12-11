@@ -2046,11 +2046,11 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .bs-game{position:relative;max-width:620px;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .bs-hud{display:flex;align-items:center;gap:10px;margin:0 0 8px;min-height:40px}
 .bs-hud>b{font-size:18px;flex:1}
-.bs-lives i{font-style:normal;color:var(--line);font-size:18px;letter-spacing:2px}.bs-lives i.on{color:var(--red)}
+.bs-lives{display:flex;align-items:center;gap:2px;font-size:24px;line-height:1}.bs-lives i{font-style:normal;color:var(--line)}.bs-lives i.on{color:#E2453C}.bs-lives .bs-cnt{font-size:16px}
 .bs-cnt{font-weight:700;color:var(--muted)}
 .bs-streak{font-size:14px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--redbg);color:var(--redink);opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
 .bs-streak.on{opacity:1;transform:none}
-.bs-sc{font:800 22px/1 var(--ui);min-width:52px;text-align:right}
+.bs-sc{margin-left:auto}
 .bs-stall{position:relative;height:clamp(236px,40vh,340px);border:1.5px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:linear-gradient(var(--paper2),var(--paper) 75%);contain:layout paint}
 .bs-awn{position:absolute;left:0;right:0;top:0;height:30px;background:repeating-linear-gradient(90deg,var(--red) 0 26px,#F3EEE3 26px 52px);z-index:3}
 .bs-awn::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:radial-gradient(circle at 13px 0,var(--red) 12px,transparent 13px) 0 0/52px 12px repeat-x,radial-gradient(circle at 39px 0,#F3EEE3 12px,transparent 13px) 0 0/52px 12px repeat-x}
@@ -9995,6 +9995,14 @@ function runKey(e) {
   if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { e.preventDefault(); return runCommit(); }
   if ((k === 'r' || k === 'R') && R.phase === 'run' && R.wall && R.wall.q.say && canHear()) { e.preventDefault(); speak(R.wall.q.say); }
 }
+// the back button (or the back swipe on a phone) during a game: the first one pauses, a second one while paused ends the game
+function gmBack() {
+  const R = GM.run;
+  if (R && GM.screen === 'run' && !R.over) { if (!R.paused) runPause(true); else { R.lives = 0; R.over = false; R.paused = false; runEnd(); } return true; }
+  const G = BS.g;
+  if (G && GM.screen === 'shop' && !G.over) { if (!G.paused) shPause(true); else { G.over = true; G.paused = false; shEnd(); } return true; }
+  return false;
+}
 function runPause(on) {
   const R = GM.run; if (!R || R.over) return;
   R.paused = !!on; const p = $('#pr-paused'); if (p) p.hidden = !R.paused;
@@ -10483,7 +10491,7 @@ function shopMount() {
   const G = BS.g; if (!G) return renderGames();
   setFocus(true);
   main.innerHTML = `<div class="bs-game" id="bs-game">
-    <div class="bs-hud"><button type="button" class="icon-btn bs-pause" data-sh="pause" aria-label="Pause">⏸</button><b>Bun Shop</b><span class="bs-lives" id="bs-lives"></span><span class="bs-streak" id="bs-streak"></span><span class="bs-sc" id="bs-sc"></span></div>
+    <div class="bs-hud"><span class="bs-lives" id="bs-lives"></span><span class="bs-streak" id="bs-streak"></span><span class="pr-score bs-sc" id="bs-sc"></span><button type="button" class="icon-btn pr-pause bs-pause" data-sh="pause" aria-label="Pause">⏸</button></div>
     <div class="bs-stall${G.mode === 'calm' ? ' calm' : ''}" id="bs-stall"><div class="bs-awn"></div><div class="bs-count"></div><div class="bs-chef" id="bs-chef">${pandaSvg('idle', 'bs-panda', 'bs-panda', true)}</div>${BS_STEAM}</div>
     <p class="bs-ord" id="bs-ord" aria-live="polite"></p>
     <div class="bs-shelves" id="bs-shelves"></div>
@@ -12170,6 +12178,7 @@ function nbSync() {
   }, 40);
 }
 function nbSessExit() {
+  if (view === 'games' && gmBack()) return;   // 1.4.0: back in a running game pauses it (back again while paused ends it)
   const lesson = document.body.classList.contains('lesson');
   const b = vis(lesson ? '[data-lexit], [data-lpath]' : NB_BACK);
   if (b) b.click(); else { setFocus(false); setLesson(false); go(); }
