@@ -2028,6 +2028,14 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .pr-mz b{font-size:26px;font-weight:700}.pr-mz i{font-style:normal;font-weight:600;font-size:15px}.pr-mz small{font-size:12px;color:var(--muted)}
 .pr-missed .card-actions{margin-top:4px}
 /* 1.4.0: Bun Shop */
+.gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:6px}
+.gm-big{display:flex;flex-direction:column;border:1.5px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.gm-big>.gm-art{width:100%;height:clamp(120px,20vh,180px);border-radius:0;display:block;background:#EAE3D3;border-bottom:1.5px solid var(--line-2)}
+@media (max-width:600px){.gm-big{flex-direction:row}.gm-big>.gm-art{width:112px;height:auto;flex:none;border-bottom:0;border-right:1.5px solid var(--line-2)}.gm-bt{padding:12px 14px;gap:6px}.gm-bt h2{font-size:19px}.gm-bt p{font-size:14px}.gm-grid{gap:12px}}
+.gm-bt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gm-bt h2{margin:0;font-size:22px;line-height:1.2}
+.gm-bt p{margin:0;color:var(--muted)}
+.gm-bt .dp-act{margin-top:auto;padding-top:4px;display:flex;gap:8px;flex-wrap:wrap}
 .gm-list button.gm-card{background:var(--surface);color:var(--ink);width:100%}
 .bs-game{position:relative;max-width:620px;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .bs-hud{display:flex;align-items:center;gap:10px;margin:0 0 8px;min-height:40px}
@@ -9773,15 +9781,16 @@ function renderGames() {
   const b = gmRec().best || {}, top = RUN_DIFFS.filter(d => b[d.id]).map(d => `${d.label} ${b[d.id]}`);
   main.innerHTML = `${pageHead('Games')}
     ${GM.chErr ? `<p class="gm-err">${esc(GM.chErr)}</p>` : ''}
-    <section class="hero gm-hero">${pandaSvg('yay', 'bob')}<div class="hero-tx">
-      <div class="cap red">${top.length ? `Best score · ${esc(top.join(' · '))}` : 'A game with your characters'}</div><div class="hero-t">Panda Run</div>
-      <div class="hero-s">Run through the right wall. Characters, sounds and sentences. Every right answer helps a little with your characters.</div>
-      <div class="dp-act"><button type="button" class="btn primary big" data-gm="setup">Play</button>${gmBestAny() ? '<button type="button" class="btn" data-gm="chbest">Challenge a friend with your best score</button>' : ''}</div></div></section>
-    <div class="gm-list">
-      <button type="button" class="gm-card" data-gm="shopset">${shopCardArt()}<span class="gm-ct"><b>Bun Shop</b><span>Customers order a character, a sound or a meaning. Serve them the other two before they lose patience.</span>${shRec().best.rush ? `<em>Best score ${shRec().best.rush}</em>` : ''}</span></button>
+    <div class="gm-grid">
+      <section class="gm-big">${gmArt(runCardArt())}<div class="gm-bt"><h2>Panda Run</h2><p>Run through the right wall: characters, sounds and sentences.</p>${top.length ? `<div class="cap red">Best · ${esc(top.join(' · '))}</div>` : ''}
+        <div class="dp-act"><button type="button" class="btn primary" data-gm="setup">Play</button>${gmBestAny() ? '<button type="button" class="btn" data-gm="chbest">Challenge a friend</button>' : ''}</div></div></section>
+      <section class="gm-big">${gmArt(shopCardArt())}<div class="gm-bt"><h2>Bun Shop</h2><p>Customers order a character, a sound or a meaning. Serve them the other two.</p>${shRec().best.rush ? `<div class="cap red">Best · ${shRec().best.rush}</div>` : ''}
+        <div class="dp-act"><button type="button" class="btn primary" data-gm="shopset">Play</button></div></div></section>
     </div>`;
   GM.chErr = '';
 }
+// 1.4.0: both games as equal cards (picture on top on a computer, on the left on a phone)
+const gmArt = svg => svg;
 function gmRecordsHtml() {
   const rows = RUN_DIFFS.map(d => ({ d, b: (gmRec().best || {})[d.id], ok: !!gmBestSrc(d.id) })).filter(r => r.b);
   if (!rows.length) return '';
