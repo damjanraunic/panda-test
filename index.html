@@ -2034,10 +2034,11 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .gm-two .gm-mini>.gm-art{width:100%;height:62px;border-radius:0;background:#EAE3D3;margin:0 0 4px;border-bottom:1.5px solid var(--line-2)}
 .gm-mini b{font-size:15px;padding:0 9px;line-height:1.25}.gm-mini small{font-size:12px;color:var(--muted);line-height:1.3;padding:0 9px}
 .gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:6px}
-.gm-big{display:flex;flex-direction:column;border:1.5px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.gm-big{cursor:pointer;display:flex;flex-direction:column;border:1.5px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
 .gm-big>.gm-art{width:100%;height:clamp(120px,20vh,180px);border-radius:0;display:block;background:#EAE3D3;border-bottom:1.5px solid var(--line-2)}
 @media (max-width:600px){.gm-big{flex-direction:row}.gm-big>.gm-art{width:112px;height:auto;flex:none;border-bottom:0;border-right:1.5px solid var(--line-2)}.gm-bt{padding:12px 14px;gap:6px}.gm-bt h2{font-size:19px}.gm-bt p{font-size:14px}.gm-grid{gap:12px}}
 .gm-bt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+@media (hover:hover){.gm-big:hover{border-color:var(--ink)}}
 .gm-bt h2{margin:0;font-size:22px;line-height:1.2}
 .gm-bt p{margin:0;color:var(--muted)}
 .gm-bt .dp-act{margin-top:auto;padding-top:4px;display:flex;gap:8px;flex-wrap:wrap}
@@ -9794,9 +9795,9 @@ function renderGames() {
   main.innerHTML = `${pageHead('Games')}
     ${GM.chErr ? `<p class="gm-err">${esc(GM.chErr)}</p>` : ''}
     <div class="gm-grid">
-      <section class="gm-big">${gmArt(runCardArt())}<div class="gm-bt"><h2>Panda Run</h2><p>Run through the right wall: characters, sounds and sentences.</p>${top.length ? `<div class="cap red">Best · ${esc(top.join(' · '))}</div>` : ''}
+      <section class="gm-big" data-gmcard="setup">${gmArt(runCardArt())}<div class="gm-bt"><h2>Panda Run</h2><p>Run through the right wall: characters, sounds and sentences.</p>${top.length ? `<div class="cap red">Best · ${esc(top.join(' · '))}</div>` : ''}
         <div class="dp-act"><button type="button" class="btn primary" data-gm="setup">Play</button>${gmBestAny() ? '<button type="button" class="btn" data-gm="chbest">Challenge a friend</button>' : ''}</div></div></section>
-      <section class="gm-big">${gmArt(shopCardArt())}<div class="gm-bt"><h2>Bun Shop</h2><p>Customers order a character, a sound or a meaning. Serve them the other two.</p>${shRec().best.rush ? `<div class="cap red">Best · ${shRec().best.rush}</div>` : ''}
+      <section class="gm-big" data-gmcard="shopset">${gmArt(shopCardArt())}<div class="gm-bt"><h2>Bun Shop</h2><p>Customers order a character, a sound or a meaning. Serve them the other two.</p>${shRec().best.rush ? `<div class="cap red">Best · ${shRec().best.rush}</div>` : ''}
         <div class="dp-act"><button type="button" class="btn primary" data-gm="shopset">Play</button>${shBestSrc() ? '<button type="button" class="btn" data-sh="chbest">Challenge a friend</button>' : ''}</div></div></section>
     </div>`;
   GM.chErr = '';
@@ -10247,6 +10248,11 @@ function runPancake(ctx, G, R) {
 }
 
 /* ----- buttons ----- */
+// 1.4.0: a tap anywhere on a game's card (but its buttons) is the same as Play
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-gmcard]'); if (!c || e.target.closest('button, a')) return;
+  const b = c.querySelector(`[data-gm="${c.dataset.gmcard}"]`); if (b) b.click();
+});
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   const g = t.dataset.gm, d = t.dataset;
