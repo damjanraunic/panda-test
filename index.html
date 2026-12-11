@@ -10427,7 +10427,7 @@ function shopSetup() {
 }
 // The customers of a game come from its words and a seed only (never from the player's progress), so a challenge link
 // rebuilds exactly the same customers: the same words, orders and cards in the same order. A game uses at most 40 words.
-const BS_CV = 1, BS_MAXW = 40;
+const BS_CV = 1, BS_MAXW = 40;   // the sound shelf is always the top one (1.4.0)
 function shUni(words) {
   const maxU = Math.max(0, ...words.map(v => v.unit || 0)), uni = shAll().filter(v => (v.unit || 0) <= maxU);
   words.forEach(v => { if (!uni.some(x => x.h === v.h)) uni.push(v); });
@@ -10441,7 +10441,7 @@ function shBuild(words, seed, show, n = 120) {
       if (!deck.length) deck = shuffle(words);
       const v = deck.pop();
       if (words.length > 3 && out.slice(-3).some(x => x.v.h === v.h)) { deck.unshift(v); continue; }
-      const kind = ['hz', 'snd', 'en'][Math.floor(rng() * 3)], sh = { hz: ['snd', 'en'], snd: ['hz', 'en'], en: ['hz', 'snd'] }[kind];
+      const kind = ['hz', 'snd', 'en'][Math.floor(rng() * 3)], sh = { hz: ['snd', 'en'], snd: ['hz', 'en'], en: ['snd', 'hz'] }[kind];
       const a = shOpts(v, sh[0], uni, show), b = a && shOpts(v, sh[1], uni, show);
       if (!a || !b) continue;
       out.push({ v, kind, sh, opts: [a, b], ani: Math.floor(rng() * 4), d: 0.9 + rng() * 1.3 });
