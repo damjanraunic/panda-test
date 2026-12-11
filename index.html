@@ -2028,6 +2028,11 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .pr-mz b{font-size:26px;font-weight:700}.pr-mz i{font-style:normal;font-weight:600;font-size:15px}.pr-mz small{font-size:12px;color:var(--muted)}
 .pr-missed .card-actions{margin-top:4px}
 /* 1.4.0: Bun Shop */
+.gm-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.gm-mini{display:flex;flex-direction:column;align-items:stretch;gap:2px;border:1.5px solid var(--line-2);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0 0 8px;font:inherit;text-align:left;cursor:pointer;overflow:hidden;min-width:0}
+.gm-mini:hover{border-color:var(--ink)}
+.gm-two .gm-mini>.gm-art{width:100%;height:62px;border-radius:0;background:#EAE3D3;margin:0 0 4px;border-bottom:1.5px solid var(--line-2)}
+.gm-mini b{font-size:15px;padding:0 9px;line-height:1.25}.gm-mini small{font-size:12px;color:var(--muted);line-height:1.3;padding:0 9px}
 .gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:6px}
 .gm-big{display:flex;flex-direction:column;border:1.5px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
 .gm-big>.gm-art{width:100%;height:clamp(120px,20vh,180px);border-radius:0;display:block;background:#EAE3D3;border-bottom:1.5px solid var(--line-2)}
@@ -2109,6 +2114,14 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .bs-chip .hzf{font-size:26px;font-weight:700}.bs-chip .hzf.n2{font-size:22px}.bs-chip .hzf.n3{font-size:17px}
 .bs-chip svg{width:26px;height:26px}
 .bs-chip.on{border:2px solid var(--red);box-shadow:0 0 0 3px var(--redbg)}
+.bs-chip.playing{border:2px solid var(--ok);background:var(--ok-soft);color:var(--ok);animation:bsPlay .7s ease-in-out infinite alternate}
+.bs-chip.playing.on{border-color:var(--red)}
+@keyframes bsPlay{from{box-shadow:0 0 0 0 var(--ok-soft)}to{box-shadow:0 0 0 6px var(--ok-soft)}}
+.bs-chip.playing svg{transform:scale(1.15)}
+.bs-sh-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px;margin:0 0 4px}
+.bs-sh-h .ng-sub{margin:0!important}
+.bs-all{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:600 13px/1 var(--ui);padding:5px 10px;border-radius:999px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.bs-chip.playing{animation:none}}
 .bs-chip.bad{border-color:var(--bad);background:var(--bad-soft);opacity:.55;text-decoration:line-through}
 .bs-chip.good{border:2px solid var(--ok);background:var(--ok-soft)}
 .bs-paused{z-index:6;border-radius:var(--r)}
@@ -5881,7 +5894,7 @@ function openHelp() {
       <li><b>Practice</b>: <b>Quick challenge</b>, a short mixed round with the panda; <b>Grammar</b>, every grammar point with a drill; <b>Book exercises</b>, the exercises from your textbooks.</li>
       <li><b>Words</b>: flashcards and quizzes for the vocabulary; <b>Characters</b>, how well you know each character, with practice for your weakest ones; <b>Writing</b>, stroke order and writing characters; <b>Favourites</b>, everything you saved with the heart.</li>
       <li><b>Tests</b>: <b>Practice test</b>, harder questions in exam style; <b>Mock exam</b>, a full 50-question exam.</li>
-      <li><b>Games</b>: <b>Panda Run</b>, run through the wall with the right answer. More games are on their way.</li>
+      <li><b>Games</b>: <b>Panda Run</b>, run through the wall with the right answer, and <b>Bun Shop</b>, serve each customer the sound, meaning or characters of the word they order.</li>
       <li><b>Settings</b>: search for any setting, <b>My account</b> (your name and Sync), Favourites, Backup, Messages, the most used switches and all other settings.</li>
     </ul>
     <h2>Favourites</h2>
@@ -7874,7 +7887,6 @@ function lPath(into) {
   const doneN = LEVELS.filter(l => prog[l.id]).length, starsN = LEVELS.reduce((s, l) => s + ((prog[l.id] || {}).stars || 0), 0);
   const all = us.flatMap(x => ZI_UNIT[x] || []), known = all.filter(ziKnown).length, weakN = all.filter(c => ziBand(c) === 1).length, seenZi = all.some(c => ziLevel(c) >= 0);
   const n = userName();
-  const b = gmRec().best || {}, top = RUN_DIFFS.filter(d => b[d.id]).sort((x, y) => b[y.id] - b[x.id])[0];
   const cute = isCute();
   (into || main).innerHTML = `<div class="lp-top"><div class="lp-hi"><div class="cap">Contemporary Chinese 1</div><h1><span class="hzf">你好</span>${n ? '<span class="lp-c">, </span>' : ''}${n ? `<span class="lp-nm">${esc(n)}</span>` : ''}${syBadge()}</h1></div>
       <div class="lp-tr">${lTopRight(u)}</div></div>
@@ -7893,7 +7905,7 @@ function lPath(into) {
         <p class="box-s">${doneN} level${doneN === 1 ? '' : 's'} done · ${starsN} star${starsN === 1 ? '' : 's'}</p>
         ${weakN && seenZi ? `<button type="button" class="link" data-zistart="10">Practise ${weakN === 1 ? 'your weak character' : `your ${weakN} weak characters`}</button>` : seenZi ? '<button type="button" class="link" data-zistart="10">Practise my weakest characters</button>' : ''}
         <button type="button" class="link" data-zimine>See all characters</button><button type="button" class="link" data-share="learn">Share my progress</button></section>
-      <section class="box run-box"><div class="cap">Panda Run</div><p class="box-t">${top ? `Best score ${b[top.id]}` : 'Run through the right wall'}</p><p class="box-s">${top ? esc(top.label) : 'A game with your characters.'}</p><button type="button" class="btn" data-railrun>Play</button></section>
+      ${gmBoxHtml()}
     </div></div>`;
   if (into) return;
   lLazySize(); lCarInit(); lSumFit(); lLazyLater();
@@ -9517,10 +9529,9 @@ window.addEventListener('hashchange', go);
 const YD_VIEWS = ['grammar', 'exercises', 'mistakes', 'favourites', 'mychars', 'characters', 'writing', 'games'];
 function ydHtml() {
   const us = lUnits(), all = us.flatMap(x => ZI_UNIT[x] || []), known = all.filter(ziKnown).length;
-  const b = gmRec().best || {}, top = RUN_DIFFS.filter(d => b[d.id]).sort((x, y) => b[y.id] - b[x.id])[0];
   return `<aside class="yd" aria-label="Your day"><h2 class="yd-h">Your day</h2>${dailyCardHtml()}
     <section class="box"><div class="cap">Your characters</div><div><b class="bn">${known}</b> <span class="box-s">of ${all.length} known</span></div>${ziBar(all)}<button type="button" class="link" data-zimine>See all characters</button></section>
-    <section class="box run-box"><div class="cap">Panda Run</div><p class="box-t">${top ? `Best score ${b[top.id]}` : 'Run through the right wall'}</p><p class="box-s">${top ? esc(top.label) : 'A game with your characters.'}</p><button type="button" class="btn" data-railrun>Play</button></section></aside>`;
+    ${gmBoxHtml()}</aside>`;
 }
 function ydFix() {
   const want = YD_VIEWS.includes(view) && !document.body.classList.contains('lesson') && !main.querySelector('.sess-head, .crumbs, .w-sess, .gm-stage, canvas, .bs-game'), has = $('.yd', main);
@@ -9751,6 +9762,7 @@ function chEncode(o) { return b64e(JSON.stringify(o)); }
 function chDecode(code) {
   try {
     const o = JSON.parse(b64d(code));
+    if (o && o.v === 1 && o.g === 'shop') return shDecode(o);   // a Bun Shop challenge (1.4.0)
     if (!o || o.v !== 1 || o.g !== 'run') return null;
     const z = [...new Set([...String(o.z || '')].filter(c => c in ZI_OF))].slice(0, 200);
     if (z.length < 3) return null;
@@ -9771,7 +9783,7 @@ function renderGames() {
   if (inc) { GM.ch = inc; GM.screen = 'challenge'; history.replaceState(null, '', '#games'); }
   else if (/[?&]c=/.test(location.hash)) { GM.chErr = 'This challenge link doesn’t work. Ask your friend to send it again.'; GM.ch = null; GM.screen = 'menu'; history.replaceState(null, '', '#games'); }
   setFocus(false);
-  if (GM.screen === 'challenge' && GM.ch) return gmChallengeCard();
+  if (GM.screen === 'challenge' && GM.ch) return GM.ch.g === 'shop' ? shChallengeCard() : gmChallengeCard();
   if (GM.screen === 'over' && GM.last) return runOver();
   if (GM.screen === 'setup') return runSetup();
   if (GM.screen === 'shopset') return shopSetup();
@@ -9785,9 +9797,15 @@ function renderGames() {
       <section class="gm-big">${gmArt(runCardArt())}<div class="gm-bt"><h2>Panda Run</h2><p>Run through the right wall: characters, sounds and sentences.</p>${top.length ? `<div class="cap red">Best · ${esc(top.join(' · '))}</div>` : ''}
         <div class="dp-act"><button type="button" class="btn primary" data-gm="setup">Play</button>${gmBestAny() ? '<button type="button" class="btn" data-gm="chbest">Challenge a friend</button>' : ''}</div></div></section>
       <section class="gm-big">${gmArt(shopCardArt())}<div class="gm-bt"><h2>Bun Shop</h2><p>Customers order a character, a sound or a meaning. Serve them the other two.</p>${shRec().best.rush ? `<div class="cap red">Best · ${shRec().best.rush}</div>` : ''}
-        <div class="dp-act"><button type="button" class="btn primary" data-gm="shopset">Play</button></div></div></section>
+        <div class="dp-act"><button type="button" class="btn primary" data-gm="shopset">Play</button>${shBestSrc() ? '<button type="button" class="btn" data-sh="chbest">Challenge a friend</button>' : ''}</div></div></section>
     </div>`;
   GM.chErr = '';
+}
+// 1.4.0: the Games box on Learn (phones, at the bottom) and in "Your day" (computer): both games side by side, in the space Panda Run had alone
+function gmBoxHtml() {
+  const b = gmRec().best || {}, rb = Math.max(0, ...RUN_DIFFS.map(d => b[d.id] || 0)), sb = shRec().best.rush || 0;
+  const one = (attr, art, name, sub) => `<button type="button" class="gm-mini" ${attr}>${art}<b>${name}</b><small>${sub}</small></button>`;
+  return `<section class="box run-box gm-box"><div class="cap">Games</div><div class="gm-two">${one('data-railrun', runCardArt(), 'Panda Run', rb ? `Best score ${rb}` : 'Run through the right wall')}${one('data-railshop', shopCardArt(), 'Bun Shop', sb ? `Best score ${sb}` : 'Serve the customers')}</div></section>`;
 }
 // 1.4.0: both games as equal cards (picture on top on a computer, on the left on a phone)
 const gmArt = svg => svg;
@@ -10250,19 +10268,20 @@ document.addEventListener('click', e => {
   if (g === 'share' || g === 'sendback') return gmShare(g === 'sendback');
   if (g === 'chbest') { const src = d.gmd ? gmBestSrc(d.gmd) : gmBestAny(); if (src) gmShare(false, src); return; }
   if (g === 'copylink') { const i = $('#gm-link'); if (i) { i.select(); try { navigator.clipboard.writeText(i.value).then(() => toast('Link copied.'), () => document.execCommand('copy')); } catch (er) { document.execCommand('copy'); toast('Link copied.'); } } return; }
-  if (g === 'sharelink') { const i = $('#gm-link'); if (i && navigator.share) navigator.share({ title: 'Panda Run challenge', text: $('#gm-msg') ? $('#gm-msg').textContent : '', url: i.value }).catch(() => {}); return; }
+  if (g === 'sharelink') { const i = $('#gm-link'); if (i && navigator.share) navigator.share({ title: GM.share && GM.share.shop ? 'Bun Shop challenge' : 'Panda Run challenge', text: $('#gm-msg') ? $('#gm-msg').textContent : '', url: i.value }).catch(() => {}); return; }
 });
 document.addEventListener('input', e => { if (e.target.id === 'gm-name') { setName(e.target.value); gmLinkUpdate(); } });
 // the challenge window: the link carries the walls, the score to beat and, when sending back, the friend's result
 // src: { d (difficulty), chars, seed, listen, score, ch (the challenge this run answered, if any) }
-function gmShare(back, src) {
+function gmShare(back, src, shop) {
   src = src || GM.last; if (!src) return;
-  GM.share = { back, src, seed: back ? newSeed() : src.seed };
+  GM.share = { back, src, shop: !!shop, seed: back ? newSeed() : src.seed };
+  const thing = shop ? 'customers' : 'walls', what = shop ? 'words' : 'characters';
   const m = $('#modal');
   m.innerHTML = `<div class="modal-box help-box gm-sh" role="dialog" aria-modal="true" aria-label="Challenge a friend">
     <button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
     <h1 class="view-title">${back ? 'Send back a challenge' : 'Challenge a friend'}</h1>
-    <p>${back ? 'Your friend gets new walls with the same characters and sees both of your scores.' : 'Your friend gets exactly the same walls and tries to beat your score.'} When they finish, they can send a challenge back to you.</p>
+    <p>${back ? `Your friend gets new ${thing} with the same ${what} and sees both of your scores.` : `Your friend gets exactly the same ${thing} and tries to beat your score.`} When they finish, they can send a challenge back to you.</p>
     <label class="set-line"><span>Your name</span>${nameInput('gm-name', 'Your name')}</label>
     <p class="gm-msg" id="gm-msg"></p>
     <input class="in gm-link" id="gm-link" readonly>
@@ -10273,6 +10292,7 @@ function gmShare(back, src) {
 }
 function gmLinkUpdate() {
   const sh = GM.share, i = $('#gm-link'); if (!sh || !i) return; const L = sh.src;
+  if (sh.shop) return shLinkUpdate();
   const name = cleanName(userName()) || 'A friend';
   const o = { v: 1, g: 'run', d: L.d.id, s: sh.seed, z: L.chars.join(''), l: L.listen ? 1 : 0, n: name, p: L.score };
   if ((L.cv || 1) > 1) o.cv = L.cv;
@@ -10399,12 +10419,42 @@ function shopSetup() {
         <p><b>On a computer:</b> keys 1–4 for the top shelf, 5–8 for the bottom one, Tab for the other customer, R to hear the sound again, Esc to pause.</p>`, 'How to play')}
     </div>`;
 }
-function shStart() {
-  const pool = shPool(BS.sel); if (pool.length < BS_MIN) { toast('Choose at least three words.'); return; }
-  const maxU = Math.max(0, ...pool.map(v => v.unit || 0)), uni = shAll().filter(v => (v.unit || 0) <= maxU);
-  pool.forEach(v => { if (!uni.some(x => x.h === v.h)) uni.push(v); });
-  const rush = BS.mode === 'rush';
-  BS.g = { mode: BS.mode, show: canHear() ? BS.show : 'py', sel: BS.sel, pool, uni, deck: [], cust: [], act: 0, n: 0, next: [0.5, rush ? 2.8 : 0], spawned: 0, served: 0, mist: 0, score: 0, streak: 0, bestStreak: 0,
+// The customers of a game come from its words and a seed only (never from the player's progress), so a challenge link
+// rebuilds exactly the same customers: the same words, orders and cards in the same order. A game uses at most 40 words.
+const BS_CV = 1, BS_MAXW = 40;
+function shUni(words) {
+  const maxU = Math.max(0, ...words.map(v => v.unit || 0)), uni = shAll().filter(v => (v.unit || 0) <= maxU);
+  words.forEach(v => { if (!uni.some(x => x.h === v.h)) uni.push(v); });
+  return uni;
+}
+function shBuild(words, seed, show, n = 120) {
+  const rng = mulberry(seed), orig = Math.random; Math.random = rng;
+  try {
+    const uni = shUni(words), out = []; let deck = [], guard = 0;
+    while (out.length < n && guard++ < n * 6) {
+      if (!deck.length) deck = shuffle(words);
+      const v = deck.pop();
+      if (words.length > 3 && out.slice(-3).some(x => x.v.h === v.h)) { deck.unshift(v); continue; }
+      const kind = ['hz', 'snd', 'en'][Math.floor(rng() * 3)], sh = { hz: ['snd', 'en'], snd: ['hz', 'en'], en: ['hz', 'snd'] }[kind];
+      const a = shOpts(v, sh[0], uni, show), b = a && shOpts(v, sh[1], uni, show);
+      if (!a || !b) continue;
+      out.push({ v, kind, sh, opts: [a, b], ani: Math.floor(rng() * 4), d: 0.9 + rng() * 1.3 });
+    }
+    return out;
+  } finally { Math.random = orig; }
+}
+// o: { words, seed, show, mode, ch } (a challenge), or nothing for a new game from the setup
+function shStart(o) {
+  let words, seed = o && o.seed || newSeed();
+  if (o && o.words) words = o.words;
+  else {
+    const pool = shPool(BS.sel); if (pool.length < BS_MIN) { toast('Choose at least three words.'); return; }
+    words = pool.length > BS_MAXW ? shuffle(pool).slice(0, BS_MAXW) : pool;
+  }
+  const mode = o && o.mode || BS.mode, show = canHear() ? (o && o.show || BS.show) : 'py', rush = mode === 'rush';
+  const specs = shBuild(words, seed, show);
+  if (specs.length < 3) { toast('Not enough words for a game yet.'); return; }
+  BS.g = { mode, show, sel: BS.sel, words, seed, specs, si: 0, ch: o && o.ch || null, cust: [], act: 0, n: 0, next: [0.5, rush ? 2.8 : 0], spawned: 0, served: 0, mist: 0, score: 0, streak: 0, bestStreak: 0,
     lives: BS_LIVES, missed: [], helped: {}, clock: 0, t: performance.now(), paused: false, over: false, t0: Date.now() };
   GM.screen = 'shop'; shopMount();
 }
@@ -10465,25 +10515,18 @@ function shCustEl(c, enter) {
   if (c.barEl) c.barEl.style.transform = `scaleX(${Math.max(0, c.pat / c.patMax)})`;
 }
 function shArrive(slot) {
-  const G = BS.g; let v = null, opts = null, guard = 0;
-  const kind = ['hz', 'snd', 'en'][Math.floor(Math.random() * 3)], sh = { hz: ['snd', 'en'], snd: ['hz', 'en'], en: ['hz', 'snd'] }[kind];
-  while (!opts && guard++ < 30) {
-    if (!G.deck.length) G.deck = shuffle(G.pool);
-    const x = G.deck.pop();
-    if (G.cust.some(c => c.v.h === x.h) || (G.prevH === x.h && G.pool.length > 2)) continue;
-    const a = shOpts(x, sh[0], G.uni, G.show), b = a && shOpts(x, sh[1], G.uni, G.show);
-    if (a && b) { v = x; opts = [a, b]; }
-  }
-  if (!opts) { G.next[slot] = G.clock + 1; return; }
-  G.prevH = v.h; G.spawned++;
-  const rush = G.mode === 'rush', patMax = rush ? Math.max(BS_PAT_MIN, BS_PAT0 * Math.pow(BS_PAT_STEP, G.served)) * (kind === 'snd' && G.show === 'snd' ? 1.15 : 1) : 1;
-  const c = { id: ++G.n, v, kind, sh, opts, sel: [-1, -1], bad: [-1, -1], pat: patMax, patMax, slot, ani: (G.n + Math.floor(Math.random() * 4)) % 4, tries: 0, state: 'wait' };
+  const G = BS.g;
+  if (G.si >= G.specs.length) G.specs = G.specs.concat(shBuild(G.words, G.seed + G.specs.length, G.show));
+  const sp = G.specs[G.si++], { v, kind, sh, opts } = sp;
+  G.spawned++;
+  const rush = G.mode === 'rush', patMax = rush ? Math.max(BS_PAT_MIN, BS_PAT0 * Math.pow(BS_PAT_STEP, G.served)) * (G.show !== 'snd' ? 1 : kind === 'snd' ? 1.15 : 1.3) : 1;
+  const c = { id: ++G.n, v, kind, sh, opts, sel: [-1, -1], bad: [-1, -1], pat: patMax, patMax, slot, ani: sp.ani, d: sp.d, tries: 0, state: 'wait' };
   // a different animal from the one already waiting
   if (G.cust.some(o => o.ani === c.ani)) c.ani = (c.ani + 1) % 4;
   G.cust.push(c);
   if (!shAct()) G.act = c.id;
   shCustEl(c, true); shHud();
-  if (G.act === c.id) { shShelves(); shAutoSay(c, 450); }
+  if (G.act === c.id) { shShelves(); shAutoSay(c, 450); shAutoSeq(c, 600); }
 }
 function shAutoSay(c, delay) {
   const G = BS.g;
@@ -10491,10 +10534,46 @@ function shAutoSay(c, delay) {
 }
 function shSetAct(id) {
   const G = BS.g, c = G.cust.find(x => x.id === id && x.state === 'wait'); if (!c) return;
-  if (G.act === id) { if (c.kind === 'snd' && G.show === 'snd') { stopAudio(); speak(c.v.h); } return; }
+  if (G.act === id) { if (c.kind === 'snd' && G.show === 'snd') { stopAudio(); G.seq = null; G.play = null; speak(c.v.h); } return; }
+  stopAudio(); G.seq = null; G.play = null;
   G.act = id; clearTimeout(G.serveT);
   G.cust.forEach(x => x.el && x.el.classList.toggle('on', x.id === id));
-  shShelves(); shAutoSay(c, 120);
+  shShelves(); shAutoSay(c, 120); shAutoSeq(c, 200);
+}
+/* ----- the sound shelf (Sound only). When it appears, its four sounds play one after another, and the card that is
+   playing lights up, so you can tap it as soon as you hear the right one. "Play all" plays them again.
+   A tap on a card while they all play stops them and only chooses the card; otherwise a tap plays the card and chooses it.
+   Anything you tap while one card plays stops that sound and starts the new one at once. ----- */
+const shSndK = c => BS.g.show === 'snd' ? c.sh.indexOf('snd') : -1;
+function shMark(c, k, i) {
+  const G = BS.g; G.play = i >= 0 ? { id: c.id, k, i } : null;
+  $$('#bs-shelves .bs-chip.playing').forEach(b => b.classList.remove('playing'));
+  if (i >= 0 && G.act === c.id) { const b = $(`#bs-shelves [data-shs="${k}:${i}"]`); if (b) b.classList.add('playing'); }
+}
+function shPlayOne(c, k, i) {
+  const G = BS.g; stopAudio(); G.seq = null; c.heard = true; const tok = seqTok;
+  shMark(c, k, i);
+  return sayOne(c.opts[k].o[i].h, tok).then(() => { const on = tok === seqTok; if (on && BS.g === G && G.play && G.play.id === c.id && G.play.i === i) shMark(c, k, -1); return on; });
+}
+async function shPlayAll(c) {
+  const G = BS.g, k = shSndK(c); if (!G || k < 0 || !canHear() || c.state !== 'wait') return;
+  stopAudio(); const tok = seqTok; G.seq = { id: c.id, tok };
+  for (let i = 0; i < c.opts[k].o.length; i++) {
+    if (tok !== seqTok || BS.g !== G || G.act !== c.id || c.state !== 'wait' || G.paused) break;
+    if (c.bad[k] === i) continue;
+    shMark(c, k, i);
+    await sayOne(c.opts[k].o[i].h, tok);
+    if (tok !== seqTok) break;
+    shMark(c, k, -1);
+    await new Promise(r => setTimeout(r, 260));
+  }
+  if (BS.g !== G) return;
+  const mine = G.seq && G.seq.tok === tok; if (mine) { G.seq = null; shMark(c, k, -1); }
+  if (!c.heard) { c.heard = true; if (G.act === c.id && c.state === 'wait') shShelves(); }
+}
+function shAutoSeq(c, delay) {
+  const G = BS.g; if (shSndK(c) < 0 || c.heard || !canHear()) return;
+  setTimeout(() => { if (BS.g === G && !G.paused && !G.over && G.act === c.id && c.state === 'wait' && !c.heard && !G.seq) shPlayAll(c); }, delay);
 }
 const BS_LBL = { hz: 'Characters', snd: 'Sound', en: 'Meaning' };
 function shShelves(note) {
@@ -10509,7 +10588,8 @@ function shShelves(note) {
   const who = BS_NAME[c.ani], v = c.v;
   const want = c.kind === 'hz' ? `<span class="hzf">${esc(v.h)}</span>` : c.kind === 'en' ? `“${esc(shMean(v))}”` : G.show === 'py' ? `<b>${esc(v.p)}</b>` : 'this sound';
   if (ord) ord.innerHTML = note || `${who} wants ${want}.${c.kind === 'snd' && G.show === 'snd' ? ` <span class="muted">Tap ${who.toLowerCase()} to hear it again.</span>` : ''}`;
-  box.innerHTML = c.sh.map((f, k) => `<div class="bs-shelf"><span class="ng-sub">${lbl(f)}</span><div class="bs-chips f-${f}${f === 'snd' && G.show === 'py' ? ' f-py' : ''}">${c.opts[k].o.map((x, i) => `<button type="button" class="bs-chip${c.sel[k] === i ? ' on' : ''}${c.bad[k] === i ? ' bad' : ''}${c.ok ? (i === c.opts[k].ci ? ' good' : '') : ''}" data-shs="${k}:${i}"${c.bad[k] === i ? ' disabled' : ''} aria-label="${f === 'snd' && G.show === 'snd' ? `Sound ${i + 1}` : esc(f === 'hz' ? x.h : f === 'snd' ? x.p : shMean(x))}">${shChip(x, f)}</button>`).join('')}</div></div>`).join('');
+  const pl = G.play && G.play.id === c.id ? G.play : null, sk = shSndK(c);
+  box.innerHTML = c.sh.map((f, k) => `<div class="bs-shelf"><div class="bs-sh-h"><span class="ng-sub">${lbl(f)}</span>${k === sk && c.heard ? '<button type="button" class="bs-all" data-shall>▶ Play all</button>' : ''}</div><div class="bs-chips f-${f}${f === 'snd' && G.show === 'py' ? ' f-py' : ''}">${c.opts[k].o.map((x, i) => `<button type="button" class="bs-chip${c.sel[k] === i ? ' on' : ''}${pl && pl.k === k && pl.i === i ? ' playing' : ''}${c.bad[k] === i ? ' bad' : ''}${c.ok ? (i === c.opts[k].ci ? ' good' : '') : ''}" data-shs="${k}:${i}"${c.bad[k] === i ? ' disabled' : ''} aria-label="${f === 'snd' && G.show === 'snd' ? `Sound ${i + 1}` : esc(f === 'hz' ? x.h : f === 'snd' ? x.p : shMean(x))}">${shChip(x, f)}</button>`).join('')}</div></div>`).join('');
 }
 function shChip(x, f) {
   if (f === 'hz') return `<span class="hzf n${Math.min(3, [...x.h].length)}">${esc(x.h)}</span>`;
@@ -10519,23 +10599,30 @@ function shChip(x, f) {
 function shPick(k, i) {
   const G = BS.g, c = shAct(); if (!G || G.paused || G.over || !c || c.ok) return;
   const f = c.sh[k], x = c.opts[k].o[i]; if (!x || c.bad[k] === i) return;
-  if (f === 'snd' && G.show === 'snd') { stopAudio(); speak(x.h); }
+  let played = null;
+  if (f === 'snd' && G.show === 'snd') {
+    if (G.seq && G.seq.id === c.id) { stopAudio(); G.seq = null; c.heard = true; shMark(c, k, -1); }   // all were playing: stop and only choose
+    else played = shPlayOne(c, k, i);
+  }
   c.sel[k] = i; shShelves();
-  clearTimeout(G.serveT);
-  // both shelves chosen: serve (after a sound card, first let it play)
-  if (c.sel[0] >= 0 && c.sel[1] >= 0) G.serveT = setTimeout(() => shServe(c), f === 'snd' && G.show === 'snd' ? 1000 : 220);
+  clearTimeout(G.serveT); const n = c.pickN = (c.pickN || 0) + 1;
+  // both shelves chosen: serve (after a sound card you tapped, first let it play to the end)
+  if (c.sel[0] >= 0 && c.sel[1] >= 0) {
+    if (played) played.then(on => { if (on && c.pickN === n && BS.g === G) G.serveT = setTimeout(() => shServe(c), 150); });
+    else G.serveT = setTimeout(() => shServe(c), 220);
+  }
 }
 function shTrio(v) { return `<span class="hzf">${esc(v.h)}</span> ${colorPy(v.p)} · ${esc(shMean(v))}`; }
 function shServe(c) {
   const G = BS.g; if (!G || G.paused || G.over || c.state !== 'wait' || G.act !== c.id) return;
   const ok = c.sel[0] === c.opts[0].ci && c.sel[1] === c.opts[1].ci;
+  if (G.seq || G.play) { stopAudio(); G.seq = null; G.play = null; }
   if (ok) {
     G.served++; G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak);
     const pts = Math.round((100 + (G.mode === 'rush' ? Math.round(60 * Math.max(0, c.pat) / c.patMax) : 0) + (c.tries ? 0 : 20)) * (1 + Math.min(G.streak - 1, 10) * 0.1));
     G.score += pts;
     sfx('ok', 0, 2 ** (Math.min(G.streak - 1, 7) / 12)); if (G.streak % 5 === 0) sfx('star', 0.22);
     shBun(c); shPts(c, `+${G.mode === 'rush' ? pts : '包'}`); shChef('yay');
-    if (canHear()) setTimeout(() => { if (BS.g === G && !G.paused) { stopAudio(); speak(c.v.h); } }, 300);
     shHelp(c.v);
     shLeave(c, 'ok', `<span class="bs-good">✓</span> ${shTrio(c.v)}`);
   } else {
@@ -10558,7 +10645,7 @@ function shLeave(c, how, note) {
   if (c.el) { const m = c.el.querySelector('.bs-bub'); if (m && how === 'ok') m.innerHTML = '<span class="hzf bs-hz n2">谢谢！</span>'; c.el.classList.remove('in', 'on', 'nope'); c.el.classList.add('out-' + how); }
   const el = c.el; setTimeout(() => { if (el) el.remove(); }, 900);
   G.cust = G.cust.filter(x => x !== c);
-  G.next[c.slot] = G.clock + (G.mode === 'rush' ? 0.9 + Math.random() * 1.3 : 1.1);
+  const nx0 = G.specs[G.si]; G.next[c.slot] = G.clock + (G.mode === 'rush' ? (nx0 ? nx0.d : 1.5) : 1.1);
   if (G.act === c.id) { const nx = G.cust.filter(x => x.state === 'wait').sort((a, b) => a.pat - b.pat)[0]; G.act = nx ? nx.id : 0; if (nx) { nx.el && nx.el.classList.add('on'); shAutoSay(nx, 700); } }
   const keep = note;
   shShelves(keep);
@@ -10626,7 +10713,7 @@ function shKey(e) {
   if (G.paused) return;
   if (/^[1-8]$/.test(k)) { e.preventDefault(); const n = +k - 1; return shPick(n < 4 ? 0 : 1, n % 4); }
   if (k === 'Tab') { e.preventDefault(); const w = G.cust.filter(c => c.state === 'wait'); if (w.length > 1) { const i = w.findIndex(c => c.id === G.act); shSetAct(w[(i + 1) % w.length].id); } return; }
-  if (k === 'r' || k === 'R' || k === ' ') { const c = shAct(); if (c) { e.preventDefault(); const say = c.kind === 'snd' ? c.v.h : null; if (say && canHear()) { stopAudio(); speak(say); } } }
+  if (k === 'r' || k === 'R' || k === ' ') { const c = shAct(); if (!c || !canHear()) return; e.preventDefault(); if (shSndK(c) >= 0) return shPlayAll(c); if (c.kind === 'snd' && G.show === 'snd') { stopAudio(); speak(c.v.h); } }
 }
 /* ----- the end ----- */
 function shEnd() {
@@ -10634,34 +10721,72 @@ function shEnd() {
   shStop(); G.over = true;
   const rec = shRec(); rec.plays = (rec.plays || 0) + 1;
   const prev = rec.best[G.mode] || 0, isBest = G.mode === 'rush' && G.score > prev;
-  if (isBest) rec.best.rush = G.score;
+  if (isBest) { rec.best.rush = G.score; rec.runs = { rush: { s: G.seed, w: G.words.map(v => v.h).join(','), sh: G.show, c: BS_CV, at: Date.now() } }; }
   save(); sfx(isBest && prev ? 'record' : 'end', 0, 1, true); gcEvent('shop-played');
-  const words = G.missed.map(h => G.pool.find(v => v.h === h) || VALL[h]).filter(Boolean);
-  BS.last = { mode: G.mode, score: G.score, best: Math.max(prev, G.score), isBest: isBest && prev > 0, served: G.served, mist: G.mist, bestStreak: G.bestStreak, words, secs: Math.round((Date.now() - G.t0) / 1000) };
+  const words = G.missed.map(h => G.words.find(v => v.h === h) || VALL[h]).filter(Boolean);
+  BS.last = { mode: G.mode, show: G.show, seed: G.seed, wordsAll: G.words, ch: G.ch, score: G.score, best: Math.max(prev, G.score), isBest: isBest && prev > 0, served: G.served, mist: G.mist, bestStreak: G.bestStreak, words, secs: Math.round((Date.now() - G.t0) / 1000) };
   BS.g = null; GM.screen = 'shopover'; setFocus(false); shopOver();
 }
 function shopOver() {
-  const L = BS.last, rush = L.mode === 'rush', stars = L.mist === 0 ? 3 : L.mist <= 2 ? 2 : 1, t = `${Math.floor(L.secs / 60)}:${String(L.secs % 60).padStart(2, '0')}`;
+  const L = BS.last, c = L.ch, rush = L.mode === 'rush', stars = L.mist === 0 ? 3 : L.mist <= 2 ? 2 : 1, t = `${Math.floor(L.secs / 60)}:${String(L.secs % 60).padStart(2, '0')}`;
   main.innerHTML = `<div class="sess-head"><button type="button" class="link" data-gm="menu">← Games</button><b>Bun Shop</b></div>
     <div class="pr-over">${pandaSvg(L.served ? 'yay' : 'idle', 'pr-over-panda bob')}<div>
       <h1 class="view-title">${rush ? (L.isBest ? 'New best score!' : 'The shop is closed') : 'Everyone served!'}</h1>
       ${rush ? `<p class="pr-big">${L.score}</p>` : `<p class="bs-stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></p>`}
       <p class="muted">${L.served} served · ${L.mist} mistake${L.mist === 1 ? '' : 's'}${rush ? ` · best streak ${L.bestStreak} · your best ${L.best}` : ''} · ${t}</p>
+      ${c ? `<p class="pr-vs">${L.score > c.p ? `You beat ${esc(c.n)}! ${L.score} to ${c.p}.` : L.score === c.p ? `A draw with ${esc(c.n)}: ${L.score} each.` : `${esc(c.n)} wins this time: ${c.p} to ${L.score}.`}</p>` : ''}
       ${L.words.length ? `<div class="pr-missed"><b>Words to practise</b><div class="bs-miss">${L.words.map(v => `<div><span class="hzf">${esc(v.h)}</span><em>${colorPy(v.p)}</em><span>${esc(shMean(v))}</span></div>`).join('')}</div></div>` : ''}
-      <div class="card-actions"><button type="button" class="btn primary" data-sh="again">Play again</button>${L.words.length ? '<button type="button" class="btn" data-sh="learn">Practise these in Learn</button>' : ''}<button type="button" class="btn" data-sh="setup">Other words</button><button type="button" class="btn" data-gm="menu">Games</button></div>
+      <div class="card-actions"><button type="button" class="btn primary" data-sh="again">Play again</button>${rush ? `<button type="button" class="btn" data-sh="${c ? 'sendback' : 'share'}">${c ? 'Send back a challenge' : 'Challenge a friend'}</button>` : ''}${L.words.length ? '<button type="button" class="btn" data-sh="learn">Practise these in Learn</button>' : ''}<button type="button" class="btn" data-sh="setup">Other words</button><button type="button" class="btn" data-gm="menu">Games</button></div>
     </div></div>`;
+}
+/* ----- challenges (1.4.0): like Panda Run, everything travels in the link ----- */
+// { v: 1, g: 'shop', s: seed, w: 'word,word,…', sh: 'snd'|'py', c: content version, n: name, p: score, prev: { n, p } }
+function shDecode(o) {
+  const words = [...new Set(String(o.w || '').split(',').map(h => h.trim()).filter(Boolean))].slice(0, BS_MAXW).map(h => VALL[h] || VMAP[h] || ([...h].length === 1 ? shCharWord(h) : null)).filter(shOk);
+  if (words.length < BS_MIN) return null;
+  const prev = o.prev && typeof o.prev === 'object' ? { n: cleanName(o.prev.n) || 'A friend', p: cleanScore(o.prev.p) } : null;
+  return { v: 1, g: 'shop', s: Math.max(1, Math.floor(+o.s || 1)) % 2147483647 || 1, words, sh: o.sh === 'py' ? 'py' : 'snd', c: Math.max(1, Math.floor(+o.c || 1)), n: cleanName(o.n) || 'A friend', p: cleanScore(o.p), prev };
+}
+function shChallengeCard() {
+  const c = GM.ch;
+  main.innerHTML = `<div class="sess-head"><button type="button" class="link" data-gm="menu">← Games</button><b>Bun Shop challenge</b></div>
+    <div class="pr-ch">${pandaSvg('yay', 'pr-ch-panda bob')}<div>
+      ${c.prev ? `<p class="pr-ch-prev">You scored <b>${c.prev.p}</b>. ${esc(c.n)} answered with <b>${c.p}</b>.</p>` : ''}
+      <h1 class="view-title">${esc(c.n)} challenges you!</h1>
+      <p class="lead">Score to beat in Bun Shop: <b>${c.p}</b>. ${c.prev ? `New customers with the same ${c.words.length} words.` : `You get exactly the same customers, with ${c.words.length} words.`}</p>
+      ${c.sh === 'snd' && !canHear() ? '<p class="small muted">Your friend played with sound. With sound off you see the pinyin instead, so some cards are different.</p>' : c.sh === 'py' ? '<p class="small muted">With the pinyin shown.</p>' : '<p class="small muted">With sound only, no pinyin.</p>'}
+      <div class="card-actions"><button type="button" class="btn primary big" data-sh="chstart">Accept the challenge</button><button type="button" class="btn" data-gm="menu">Not now</button></div>
+    </div></div>`;
+}
+// your best Bun Shop game, ready to send as a challenge
+function shBestSrc() {
+  const r = (shRec().runs || {}).rush, b = shRec().best.rush; if (!r || !b) return null;
+  const o = shDecode({ w: r.w, s: r.s, sh: r.sh, c: r.c }); if (!o) return null;
+  return { mode: 'rush', show: o.sh, seed: o.s, wordsAll: o.words, score: b, ch: null };
+}
+function shLinkUpdate() {
+  const sh = GM.share, i = $('#gm-link'), L = sh.src, name = cleanName(userName()) || 'A friend';
+  const o = { v: 1, g: 'shop', s: sh.seed, w: L.wordsAll.map(v => v.h).join(','), sh: L.show, c: BS_CV, n: name, p: L.score };
+  if (sh.back && L.ch) o.prev = { n: L.ch.n, p: L.ch.p };
+  i.value = chLink(o);
+  const msg = $('#gm-msg'); if (msg) msg.textContent = `${name} scored ${L.score} in Bun Shop. Can you beat it?`;
 }
 /* ----- buttons ----- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-sh],[data-shs],[data-shc],[data-shsel],[data-shmode],[data-shshow]'); if (!t) return;
+  const t = e.target.closest('[data-sh],[data-shs],[data-shc],[data-shsel],[data-shmode],[data-shshow],[data-shall]'); if (!t) return;
   const d = t.dataset;
+  if (d.shall !== undefined) { const c = shAct(); if (c && BS.g && !BS.g.paused) shPlayAll(c); return; }
   if (d.shs) { const [k, i] = d.shs.split(':').map(Number); return shPick(k, i); }
   if (d.shc) return shSetAct(+d.shc);
   if (d.shsel) { BS.sel = d.shsel; return shopSetup(); }
   if (d.shmode) { BS.mode = shOpt().m = d.shmode; save(); return shopSetup(); }
   if (d.shshow) { BS.show = shOpt().s = d.shshow; save(); return shopSetup(); }
   const a = d.sh;
-  if (a === 'start' || a === 'again') return shStart();
+  if (a === 'start') return shStart();
+  if (a === 'again') { const L = BS.last; return L && L.ch ? shStart({ words: L.wordsAll, show: L.show, mode: 'rush' }) : shStart(); }
+  if (a === 'chstart' && GM.ch && GM.ch.g === 'shop') { const c = GM.ch; return shStart({ words: c.words, seed: c.s, show: c.sh, mode: 'rush', ch: c }); }
+  if (a === 'share' || a === 'sendback') return BS.last && gmShare(a === 'sendback', BS.last, true);
+  if (a === 'chbest') { const src = shBestSrc(); if (src) gmShare(false, src, true); return; }
   if (a === 'setup') { GM.screen = 'shopset'; return shopSetup(); }
   if (a === 'newlist') return openListEdit(null);
   if (a === 'pause') return shPause(true);
@@ -10829,6 +10954,8 @@ document.addEventListener('click', e => {
   if (h) { openQuick(); return; }
   const r = e.target.closest('[data-railrun]');
   if (r) { GM.screen = 'setup'; GM.run = null; if (location.hash !== '#games') navTo('games'); else renderGames(); }
+  const sh = e.target.closest('[data-railshop]');
+  if (sh) { GM.screen = 'shopset'; if (location.hash !== '#games') navTo('games'); else renderGames(); }
 });
 
 /* ----- installable app (PWA): sw.js keeps the app and the voice on the device ----- */
