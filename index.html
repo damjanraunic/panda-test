@@ -2097,8 +2097,21 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 @keyframes bsPts{from{transform:translate(-50%,10px);opacity:0}25%{opacity:1}to{transform:translate(-50%,-26px);opacity:0}}
 .bs-bun{position:absolute;width:28px;height:21px;border-radius:14px 14px 7px 7px;border:2px solid #1B1A17;background:#FFF9EC;z-index:5;pointer-events:none;will-change:transform}
 .bs-bun::after{content:"";position:absolute;left:8px;top:2px;width:8px;height:5px;border-top:2px solid #1B1A17;border-radius:50%}
-.bs-ord{margin:10px 2px 8px;min-height:2.9em;font-size:15px;line-height:1.45}
+.bs-ord{margin:10px 0 8px;min-height:52px;font-size:15px;line-height:1.45;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:6px 12px;border:1.5px solid transparent;border-radius:var(--r)}
 .bs-ord .hzf{font-size:21px;font-weight:700}
+.bs-ord.tk{border-color:var(--red);border-left-width:5px;background:var(--redbg)}
+.bs-tk-who{font-size:14px;color:var(--redink);font-weight:600}
+.bs-want{font-size:19px;font-weight:700;color:var(--ink)}
+.bs-want .hzf{font-size:28px}
+.bs-tk-say{border:0;background:none;padding:0;color:var(--ink);cursor:pointer;display:inline-grid}.bs-tk-say svg{width:28px;height:28px}
+.bs-tk-hint{font-size:13px;color:var(--muted)}
+/* the customer you are serving stands out; the other one waits dimmed */
+.bs-cust{transition:opacity .2s,filter .2s}
+.bs-cust:not(.on):not([class*="out-"]){opacity:.55;filter:saturate(.6)}
+.bs-cust.on .bs-bub{transform:scale(1.08);transform-origin:50% 100%}
+.bs-cust.on .bs-bub::before{content:"";position:absolute;left:50%;top:-11px;width:0;height:0;border:7px solid transparent;border-top-color:var(--red);transform:translateX(-50%);animation:bsPoint .9s ease-in-out infinite alternate}
+@keyframes bsPoint{to{top:-15px}}
+@media (prefers-reduced-motion:reduce){.bs-cust.on .bs-bub::before{animation:none}}
 .bs-good{color:var(--ok);font-weight:800}.bs-bad{color:var(--bad);font-weight:700}
 .bs-shelves{min-height:164px}
 .bs-shelf{margin:0 0 10px}
@@ -10593,7 +10606,8 @@ function shShelves(note) {
   const lbl = f => f === 'snd' && G.show === 'py' ? 'Pinyin' : BS_LBL[f];
   const who = BS_NAME[c.ani], v = c.v;
   const want = c.kind === 'hz' ? `<span class="hzf">${esc(v.h)}</span>` : c.kind === 'en' ? `“${esc(shMean(v))}”` : G.show === 'py' ? `<b>${esc(v.p)}</b>` : 'this sound';
-  if (ord) ord.innerHTML = note || `${who} wants ${want}.${c.kind === 'snd' && G.show === 'snd' ? ` <span class="muted">Tap ${who.toLowerCase()} to hear it again.</span>` : ''}`;
+  // 1.4.0: the order you are serving now, as a ticket right above the shelves (the other customer waits dimmed)
+  if (ord) { ord.classList.toggle('tk', !note); ord.innerHTML = note || `<span class="bs-tk-who">${who} wants</span><span class="bs-want">${c.kind === 'snd' && G.show === 'snd' ? `<button type="button" class="bs-tk-say" data-shc="${c.id}" aria-label="Hear it again">${ICON}</button>` : want}</span>${c.kind === 'snd' && G.show === 'snd' ? '<span class="bs-tk-hint">Tap to hear it again</span>' : ''}`; }
   const pl = G.play && G.play.id === c.id ? G.play : null, sk = shSndK(c);
   box.innerHTML = c.sh.map((f, k) => `<div class="bs-shelf"><div class="bs-sh-h"><span class="ng-sub">${lbl(f)}</span>${k === sk && c.heard ? '<button type="button" class="bs-all" data-shall>▶ Play all</button>' : ''}</div><div class="bs-chips f-${f}${f === 'snd' && G.show === 'py' ? ' f-py' : ''}">${c.opts[k].o.map((x, i) => `<button type="button" class="bs-chip${c.sel[k] === i ? ' on' : ''}${pl && pl.k === k && pl.i === i ? ' playing' : ''}${c.bad[k] === i ? ' bad' : ''}${c.ok ? (i === c.opts[k].ci ? ' good' : '') : ''}" data-shs="${k}:${i}"${c.bad[k] === i ? ' disabled' : ''} aria-label="${f === 'snd' && G.show === 'snd' ? `Sound ${i + 1}` : esc(f === 'hz' ? x.h : f === 'snd' ? x.p : shMean(x))}">${shChip(x, f)}</button>`).join('')}</div></div>`).join('');
 }
