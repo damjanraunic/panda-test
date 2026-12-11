@@ -2057,15 +2057,20 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .bs-count{position:absolute;left:0;right:0;bottom:0;height:30%;background:#C9A46A;border-top:3px solid #1B1A17;z-index:2}
 :root[data-theme="dark"] .bs-count{background:#7A6340}
 .bs-count::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(0,0,0,.16)}
-.bs-chef{position:absolute;left:50%;bottom:calc(30% - 10px);transform:translateX(-58%);z-index:1;pointer-events:none}
+.bs-chef{position:absolute;right:2%;bottom:calc(30% - 10px);z-index:1;pointer-events:none}
 .bs-chef svg.panda{width:clamp(72px,11vh,96px);height:auto;aspect-ratio:1;display:block}
-.bs-steam{position:absolute;left:calc(50% + 14px);bottom:calc(30% - 22px);width:clamp(50px,8vh,66px);height:auto;aspect-ratio:70/92;color:var(--muted);z-index:3;pointer-events:none}
+.bs-steam{position:absolute;right:calc(2% + clamp(60px,9vh,80px));bottom:calc(30% - 22px);width:clamp(50px,8vh,66px);height:auto;aspect-ratio:70/92;color:var(--muted);z-index:3;pointer-events:none}
 .bs-wisp path{animation:bsWisp 2.4s ease-in-out infinite;opacity:.6}
 .bs-wisp path:nth-child(2){animation-delay:.8s}.bs-wisp path:nth-child(3){animation-delay:1.6s}
 @keyframes bsWisp{0%{transform:translateY(6px);opacity:0}40%{opacity:.7}100%{transform:translateY(-8px);opacity:0}}
 .bs-cust{position:absolute;bottom:calc(30% - clamp(6px,1.2vh,12px));width:34%;max-width:150px;display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;color:var(--ink);font:inherit;cursor:pointer;z-index:1;touch-action:manipulation}
-.bs-cust.s0{left:3%}.bs-cust.s1{right:3%}
-.bs-ani{width:clamp(64px,10vh,86px);height:auto;aspect-ratio:1;transition:transform .2s}
+.bs-stall{--cw:min(22%,150px);--front:max(calc(98% - clamp(60px,9vh,80px) - clamp(50px,8vh,66px) - var(--cw)),calc(1% + 2 * var(--cw)))}
+.bs-cust{left:-32%;width:var(--cw);transition:left .6s cubic-bezier(.3,1.2,.5,1),opacity .25s,filter .25s}
+.bs-cust[data-q="0"]{left:var(--front);z-index:2}.bs-cust[data-q="1"]{left:calc(var(--front) - var(--cw))}.bs-cust[data-q="2"]{left:calc(var(--front) - 2 * var(--cw))}
+.bs-bub.wait{margin-bottom:5px}
+.bs-bub.wait{min-width:46px;min-height:34px;padding:0 8px 9px;font:700 18px/1 var(--ui);color:var(--muted)}
+.bs-cust.on .bs-bub{width:max-content;max-width:min(48vw,220px)}
+.bs-ani{width:clamp(64px,10vh,86px);max-width:100%;height:auto;aspect-ratio:1;transition:transform .2s}
 .bs-bub{position:relative;min-width:78px;max-width:100%;min-height:52px;display:grid;place-items:center;padding:6px 10px 12px;background:var(--surface);border:2px solid var(--ink);border-radius:14px;text-align:center;margin-bottom:9px;transition:border-color .15s,box-shadow .15s}
 .bs-bub::after{content:"";position:absolute;left:50%;bottom:-8px;width:13px;height:13px;background:var(--surface);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg);transition:border-color .15s}
 .bs-cust.on .bs-bub{border-color:var(--red);box-shadow:0 0 0 4px var(--redbg)}
@@ -2079,20 +2084,16 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .bs-pat i.low{background:var(--bad)}
 .bs-cust.cross .bs-ani{animation:bsTap .5s ease-in-out infinite alternate}
 @keyframes bsTap{to{transform:translateY(-3px) rotate(2deg)}}
-.bs-cust.in{animation:bsIn .55s cubic-bezier(.3,1.35,.5,1) both}
-.bs-cust.s0.in{--from:-140%}.bs-cust.s1.in{--from:140%}
-@keyframes bsIn{from{transform:translateX(var(--from));opacity:.3}}
 .bs-cust.nope .bs-bub{animation:bsNope .4s}
 @keyframes bsNope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .bs-cust[class*="out-"]{pointer-events:none}
 .bs-cust.out-ok{animation:bsOutOk .9s ease-in both}
-.bs-cust.s0.out-ok,.bs-cust.s0.out-meh,.bs-cust.s0.out-bad{--to:-150%}.bs-cust.s1.out-ok,.bs-cust.s1.out-meh,.bs-cust.s1.out-bad{--to:150%}
-@keyframes bsOutOk{0%{transform:none}20%{transform:translateY(-16px)}35%{transform:none}100%{transform:translateX(var(--to));opacity:0}}
+@keyframes bsOutOk{0%{transform:none}20%{transform:translateY(-16px)}35%{transform:none}100%{transform:translate(30px,-30px) scale(.8);opacity:0}}
 .bs-cust.out-meh{animation:bsOut .8s ease-in .1s both}
 .bs-cust.out-bad{animation:bsOutBad .9s ease-in both}
 .bs-cust.out-bad .bs-bub{border-color:var(--bad)}
-@keyframes bsOut{to{transform:translateX(var(--to));opacity:0}}
-@keyframes bsOutBad{0%,30%{transform:none}10%{transform:translateX(-5px) rotate(-3deg)}20%{transform:translateX(5px) rotate(3deg)}100%{transform:translateX(var(--to));opacity:0}}
+@keyframes bsOut{to{transform:translateY(-20px);opacity:0}}
+@keyframes bsOutBad{0%,30%{transform:none}10%{transform:translateX(-5px) rotate(-3deg)}20%{transform:translateX(5px) rotate(3deg)}100%{transform:translate(-40px,10px);opacity:0}}
 .bs-pts{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font:800 17px/1 var(--ui);color:var(--ok);background:var(--ok-soft);padding:3px 8px;border-radius:999px;white-space:nowrap;animation:bsPts .9s ease-out both;z-index:4}
 @keyframes bsPts{from{transform:translate(-50%,10px);opacity:0}25%{opacity:1}to{transform:translate(-50%,-26px);opacity:0}}
 .bs-bun{position:absolute;width:28px;height:21px;border-radius:14px 14px 7px 7px;border:2px solid #1B1A17;background:#FFF9EC;z-index:5;pointer-events:none;will-change:transform}
@@ -2106,7 +2107,6 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .bs-tk-say{border:0;background:none;padding:0;color:var(--ink);cursor:pointer;display:inline-grid}.bs-tk-say svg{width:28px;height:28px}
 .bs-tk-hint{font-size:13px;color:var(--muted)}
 /* the customer you are serving stands out; the other one waits dimmed */
-.bs-cust{transition:opacity .2s,filter .2s}
 .bs-cust:not(.on):not([class*="out-"]){opacity:.55;filter:saturate(.6)}
 .bs-cust.on .bs-bub{transform:scale(1.08);transform-origin:50% 100%}
 .bs-cust.on .bs-bub::before{content:"";position:absolute;left:50%;top:-11px;width:0;height:0;border:7px solid transparent;border-top-color:var(--red);transform:translateX(-50%);animation:bsPoint .9s ease-in-out infinite alternate}
@@ -2145,7 +2145,7 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .bs-miss .hzf{font-size:24px}.bs-miss em{font-style:normal;font-weight:600}.bs-miss span:last-child{color:var(--muted);font-size:15px}
 @media (min-width:761px){.bs-chip{min-height:60px}}
 @media (hover:hover){.bs-chip:hover{border-color:var(--ink)}.bs-cust:hover .bs-ani{transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.bs-cust.in,.bs-cust[class*="out-"],.bs-cust.cross .bs-ani,.bs-wisp path,.bs-pts,.bs-cust.nope .bs-bub{animation:none}.bs-cust[class*="out-"]{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bs-cust{transition:none}.bs-cust[class*="out-"],.bs-cust.cross .bs-ani,.bs-wisp path,.bs-pts,.bs-cust.nope .bs-bub{animation:none}.bs-cust[class*="out-"]{opacity:0}}
 /* 1.3.2: after an answer: the offered sentences open with pinyin and English, a line with the word or sentence, help for names */
 .ln-opts.rev .ln-opt{flex-wrap:wrap;row-gap:2px;min-height:0;padding-top:10px;padding-bottom:10px}
 .ln-oi{flex-basis:100%;display:flex;flex-direction:column;gap:1px;font:500 15px/1.35 var(--ui);color:var(--ink);padding-left:22px}
@@ -10433,9 +10433,9 @@ function shopSetup() {
       <div class="pr-sel">${rows.map(r => `<button type="button" class="pr-opt" data-shsel="${esc(r.id)}" aria-pressed="${BS.sel === r.id}"${r.n < BS_MIN ? ' disabled' : ''}><b>${esc(r.l)}</b><span>${r.n < BS_MIN ? (r.id === 'fav' ? 'Save a few words first' : 'Not enough words') : `${r.n} word${r.n === 1 ? '' : 's'}`}</span></button>`).join('')}<button type="button" class="pr-opt" data-sh="newlist"><b>+ New list</b><span>Pick your own words</span></button></div>
       ${howto('shop', `
         <p>Each customer orders one thing: a word in <b>characters</b>, a <b>sound</b> or a <b>meaning</b>. The two shelves under the shop hold the other two. Pick one card on each shelf and the panda serves the bun.</p>
-        <p>Two customers can wait at once: tap a customer to serve them first. Tap a customer who ordered a sound to hear it again. A wrong card turns red and you try again.</p>
+        <p>Customers wait in a queue; you serve the one at the counter. The others lose patience more slowly while they wait. Tap a customer who ordered a sound to hear it again. A wrong card turns red and you try again.</p>
         <p><b>Rush:</b> points for every customer, more when you are quick and for right answers in a row. Three angry customers close the shop. <b>Calm:</b> 12 customers, no clock, stars for few mistakes.</p>
-        <p><b>On a computer:</b> keys 1–4 for the top shelf, 5–8 for the bottom one, Tab for the other customer, R to hear the sound again, Esc to pause.</p>`, 'How to play')}
+        <p><b>On a computer:</b> keys 1–4 for the top shelf, 5–8 for the bottom one, R to hear the sounds again, Esc to pause.</p>`, 'How to play')}
     </div>`;
 }
 // The customers of a game come from its words and a seed only (never from the player's progress), so a challenge link
@@ -10473,7 +10473,7 @@ function shStart(o) {
   const mode = o && o.mode || BS.mode, show = canHear() ? (o && o.show || BS.show) : 'py', rush = mode === 'rush';
   const specs = shBuild(words, seed, show);
   if (specs.length < 3) { toast('Not enough words for a game yet.'); return; }
-  BS.g = { mode, show, sel: BS.sel, words, seed, specs, si: 0, ch: o && o.ch || null, cust: [], act: 0, n: 0, next: [0.5, rush ? 2.8 : 0], spawned: 0, served: 0, mist: 0, score: 0, streak: 0, bestStreak: 0,
+  BS.g = { mode, show, sel: BS.sel, words, seed, specs, si: 0, ch: o && o.ch || null, cust: [], act: 0, n: 0, next: 0.5, spawned: 0, served: 0, mist: 0, score: 0, streak: 0, bestStreak: 0,
     lives: BS_LIVES, missed: [], helped: {}, clock: 0, t: performance.now(), paused: false, over: false, t0: Date.now() };
   GM.screen = 'shop'; shopMount();
 }
@@ -10488,8 +10488,8 @@ function shopMount() {
     <p class="bs-ord" id="bs-ord" aria-live="polite"></p>
     <div class="bs-shelves" id="bs-shelves"></div>
     <div class="pr-paused bs-paused" id="bs-paused" hidden><div><h2>Paused</h2><div class="card-actions"><button type="button" class="btn primary" data-sh="resume">Keep going</button><button type="button" class="btn" data-sh="quit">Close the shop</button></div></div></div></div>`;
-  G.cust.filter(c => c.state === 'wait').forEach(c => shCustEl(c, false));
   G.cust = G.cust.filter(c => c.state === 'wait');
+  G.cust.forEach(c => shCustEl(c, false)); shQueue();
   $('#bs-paused').hidden = !G.paused;
   shHud(); shShelves();
   document.addEventListener('keydown', shKey, true);
@@ -10523,41 +10523,62 @@ function shFaceHtml(c) {
   if (c.kind === 'en') return `<span class="bs-en">${esc(shMean(v))}</span>`;
   return G.show === 'py' ? `<span class="bs-py">${esc(v.p)}</span>` : `<span class="bs-snd">${ICON}</span>`;
 }
+// 1.4.0: the customers wait in a queue in front of the counter. The first in the queue is the one you serve; the others
+// wait behind, dimmed, with "···" and a patience bar that runs at half speed. When one leaves, the queue moves up.
+const BS_QN = 3;   // places in the queue (data-q 0, 1, 2; the CSS puts the first one next to the steamer)
 function shCustEl(c, enter) {
   const st = $('#bs-stall'); if (!st) return;
-  const el = document.createElement('button'); el.type = 'button';
-  el.className = `bs-cust s${c.slot}${enter ? ' in' : ''}${c.id === BS.g.act ? ' on' : ''}`; el.dataset.shc = c.id;
-  el.setAttribute('aria-label', `${BS_NAME[c.ani]}${c.id === BS.g.act ? ', being served' : ''}`);
-  el.innerHTML = `<span class="bs-bub">${shFaceHtml(c)}${BS.g.mode === 'rush' ? '<span class="bs-pat"><i></i></span>' : ''}</span>${BS_ANI[c.ani]}`;
+  const el = document.createElement('button'); el.type = 'button'; el.className = 'bs-cust'; el.dataset.shc = c.id;
+  el.innerHTML = `<span class="bs-bub"></span>${BS_ANI[c.ani]}`;
   st.insertBefore(el, st.querySelector('.bs-count'));
-  c.el = el; c.barEl = el.querySelector('.bs-pat i');
-  if (c.barEl) c.barEl.style.transform = `scaleX(${Math.max(0, c.pat / c.patMax)})`;
+  c.el = el;
+  el.dataset.q = 'in'; el.getBoundingClientRect();
 }
-function shArrive(slot) {
+function shQPlace(c, i) {
+  c.q = i; const el = c.el; if (!el) return;
+  const front = i === 0;
+  el.dataset.q = i < BS_QN ? i : 'in';
+  el.classList.toggle('on', front);
+  el.setAttribute('aria-label', `${BS_NAME[c.ani]}${front ? ', being served' : ', waiting'}`);
+  if (el.dataset.front !== String(front)) {
+    el.dataset.front = String(front);
+    const b = el.querySelector('.bs-bub'); b.classList.toggle('wait', !front);
+    b.innerHTML = (front ? shFaceHtml(c) : '<span class="bs-dots" aria-hidden="true">···</span>') + (BS.g.mode === 'rush' ? '<span class="bs-pat"><i></i></span>' : '');
+    c.barEl = b.querySelector('.bs-pat i'); c.low = undefined;
+    if (c.barEl) c.barEl.style.transform = `scaleX(${Math.max(0, c.pat / c.patMax)})`;
+  }
+}
+// puts everyone in their place; returns the customer at the counter
+function shQueue() {
+  const G = BS.g, w = G.cust.filter(c => c.state === 'wait');
+  w.forEach((c, i) => shQPlace(c, i));
+  G.act = w[0] ? w[0].id : 0;
+  return w[0] || null;
+}
+function shArrive() {
   const G = BS.g;
   if (G.si >= G.specs.length) G.specs = G.specs.concat(shBuild(G.words, G.seed + G.specs.length, G.show));
   const sp = G.specs[G.si++], { v, kind, sh, opts } = sp;
   G.spawned++;
   const rush = G.mode === 'rush', patMax = rush ? Math.max(BS_PAT_MIN, BS_PAT0 * Math.pow(BS_PAT_STEP, G.served)) * (G.show !== 'snd' ? 1 : kind === 'snd' ? 1.15 : 1.3) : 1;
-  const c = { id: ++G.n, v, kind, sh, opts, sel: [-1, -1], bad: [-1, -1], pat: patMax, patMax, slot, ani: sp.ani, d: sp.d, tries: 0, state: 'wait' };
-  // a different animal from the one already waiting
-  if (G.cust.some(o => o.ani === c.ani)) c.ani = (c.ani + 1) % 4;
+  const c = { id: ++G.n, v, kind, sh, opts, sel: [-1, -1], bad: [-1, -1], pat: patMax, patMax, ani: sp.ani, d: sp.d, tries: 0, state: 'wait' };
+  // not the same animal as the one in front of it
+  const last = G.cust.filter(o => o.state === 'wait').pop(); if (last && last.ani === c.ani) c.ani = (c.ani + 1) % 4;
   G.cust.push(c);
-  if (!shAct()) G.act = c.id;
-  shCustEl(c, true); shHud();
-  if (G.act === c.id) { shShelves(); shAutoSay(c, 450); shAutoSeq(c, 600); }
+  const nx = G.specs[G.si]; G.next = G.clock + (!rush ? 1.1 : G.spawned < 2 ? 1 : 1.6 * (nx ? nx.d : 1.5));   // the first two come quickly
+  const wasAct = G.act;
+  shCustEl(c, true);
+  requestAnimationFrame(() => { if (BS.g !== G) return; shQueue(); if (G.act === c.id && wasAct !== c.id) { shShelves(); shAutoSay(c, 500); shAutoSeq(c, 650); } });
+  shHud();
 }
 function shAutoSay(c, delay) {
   const G = BS.g;
   if (c.kind === 'snd' && G.show === 'snd') setTimeout(() => { if (BS.g === G && !G.paused && G.act === c.id && c.state === 'wait') { stopAudio(); speak(c.v.h); } }, delay);
 }
+// a tap on the customer at the counter who ordered a sound plays it again (the others wait their turn)
 function shSetAct(id) {
-  const G = BS.g, c = G.cust.find(x => x.id === id && x.state === 'wait'); if (!c) return;
-  if (G.act === id) { if (c.kind === 'snd' && G.show === 'snd') { stopAudio(); G.seq = null; G.play = null; speak(c.v.h); } return; }
-  stopAudio(); G.seq = null; G.play = null;
-  G.act = id; clearTimeout(G.serveT);
-  G.cust.forEach(x => x.el && x.el.classList.toggle('on', x.id === id));
-  shShelves(); shAutoSay(c, 120); shAutoSeq(c, 200);
+  const G = BS.g, c = G.cust.find(x => x.id === id && x.state === 'wait'); if (!c || G.act !== id || G.paused) return;
+  if (c.kind === 'snd' && G.show === 'snd') { stopAudio(); G.seq = null; G.play = null; speak(c.v.h); }
 }
 /* ----- the sound shelf (Sound only). When it appears, its four sounds play one after another, and the card that is
    playing lights up, so you can tap it as soon as you hear the right one. "Play all" plays them again.
@@ -10665,8 +10686,10 @@ function shLeave(c, how, note) {
   if (c.el) { const m = c.el.querySelector('.bs-bub'); if (m && how === 'ok') m.innerHTML = '<span class="hzf bs-hz n2">谢谢！</span>'; c.el.classList.remove('in', 'on', 'nope'); c.el.classList.add('out-' + how); }
   const el = c.el; setTimeout(() => { if (el) el.remove(); }, 900);
   G.cust = G.cust.filter(x => x !== c);
-  const nx0 = G.specs[G.si]; G.next[c.slot] = G.clock + (G.mode === 'rush' ? (nx0 ? nx0.d : 1.5) : 1.1);
-  if (G.act === c.id) { const nx = G.cust.filter(x => x.state === 'wait').sort((a, b) => a.pat - b.pat)[0]; G.act = nx ? nx.id : 0; if (nx) { nx.el && nx.el.classList.add('on'); shAutoSay(nx, 700); } }
+  if (G.mode !== 'rush') G.next = G.clock + 1.1;
+  else if (G.cust.length === BS_QN - 1) G.next = Math.max(G.next, G.clock + 0.8);
+  const wasAct = G.act, nx = shQueue();   // the queue moves up
+  if (nx && nx.id !== wasAct) { if (G.seq || G.play) { stopAudio(); G.seq = null; G.play = null; } shAutoSay(nx, 700); shAutoSeq(nx, 900); }
   const keep = note;
   shShelves(keep);
   // with a next customer in front of you, the note about the last one stays a moment, then the order shows
@@ -10713,12 +10736,12 @@ function shFrame(now) {
 }
 function shStep(G, dt) {
   G.clock += dt;
-  if (G.mode === 'rush') { for (let s = 0; s < 2; s++) if (!G.cust.some(c => c.slot === s) && G.clock >= G.next[s]) shArrive(s); }
-  else if (!G.cust.length && G.spawned < BS_CALM_N && G.clock >= Math.max(G.next[0], G.next[1])) shArrive(G.spawned % 2);
+  if (G.mode === 'rush') { if (G.cust.filter(c => c.state === 'wait').length < BS_QN && G.clock >= G.next) shArrive(); }
+  else if (!G.cust.length && G.spawned < BS_CALM_N && G.clock >= G.next) shArrive();
   if (G.mode !== 'rush') return;
   for (const c of G.cust.slice()) {
     if (c.state !== 'wait') continue;
-    c.pat -= dt;
+    c.pat -= c.id === G.act ? dt : dt / 2;   // waiting in the queue costs half as much patience
     const f = Math.max(0, c.pat / c.patMax);
     if (c.barEl) { c.barEl.style.transform = `scaleX(${f.toFixed(3)})`; const low = f < 0.3; if (low !== c.low) { c.low = low; c.barEl.classList.toggle('low', low); c.el && c.el.classList.toggle('cross', low); } }
     if (c.pat <= 0) shAngry(c);
@@ -10732,7 +10755,6 @@ function shKey(e) {
   if (k === 'Escape' || k === 'p' || k === 'P') { e.preventDefault(); return shPause(!G.paused); }
   if (G.paused) return;
   if (/^[1-8]$/.test(k)) { e.preventDefault(); const n = +k - 1; return shPick(n < 4 ? 0 : 1, n % 4); }
-  if (k === 'Tab') { e.preventDefault(); const w = G.cust.filter(c => c.state === 'wait'); if (w.length > 1) { const i = w.findIndex(c => c.id === G.act); shSetAct(w[(i + 1) % w.length].id); } return; }
   if (k === 'r' || k === 'R' || k === ' ') { const c = shAct(); if (!c || !canHear()) return; e.preventDefault(); if (shSndK(c) >= 0) return shPlayAll(c); if (c.kind === 'snd' && G.show === 'snd') { stopAudio(); speak(c.v.h); } }
 }
 /* ----- the end ----- */
