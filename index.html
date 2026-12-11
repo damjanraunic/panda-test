@@ -642,7 +642,7 @@ button.gm-card:hover{border-color:var(--jade)}
 .pr-opt[aria-pressed="true"]{border:2px solid var(--jade);padding:9.5px 11.5px;background:var(--jade-soft)}
 .pr-opt:disabled{opacity:.5;cursor:default}
 .pr-game{position:relative;width:100%;max-width:820px;margin:0 auto;border-radius:var(--r);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#BFDDB0}
-.pr-game canvas{display:block}
+.pr-game canvas{display:block;position:relative}.pr-game canvas.pr-bg{position:absolute;left:0;top:0}
 .pr-hud{position:absolute;inset:0 0 auto 0;padding:10px 12px;pointer-events:none;display:flex;flex-direction:column;gap:8px}
 .pr-hud button{pointer-events:auto}
 .pr-top{display:flex;align-items:center;gap:10px}
@@ -1282,7 +1282,6 @@ body.lesson main.enter-l{animation:up .4s cubic-bezier(.2,.8,.2,1)}
 .gm-hero .hero-tx{flex:1;min-width:220px}
 .gm-card{border:1.5px solid var(--line-2);border-radius:var(--r)}
 .gm-off{border-style:dashed;opacity:.8}
-.gm-art-rain,.gm-art-feed{display:grid;place-items:center;font-size:44px;font-weight:900;border:1.5px solid var(--line-2);color:var(--muted)}
 .gm-ct small{color:var(--red)}
 .pr-opt{background:none;border:1.5px solid var(--line-2)}
 .pr-opt small{color:var(--red)}
@@ -2021,6 +2020,97 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
   body.lesson .ln-keys{font-size:15px}
 }
 
+/* 1.4.0: the sound of a "type the pinyin" character only after Check */
+.say:disabled{opacity:.3;cursor:default}
+/* 1.4.0: Panda Run end: missed characters with pinyin and meaning */
+.pr-missed .pr-mz{display:flex;flex-wrap:wrap;gap:6px}
+.pr-mz span{display:flex;flex-direction:column;align-items:center;min-width:64px;max-width:120px;padding:6px 8px;border:1.5px solid var(--line-2);border-radius:var(--r);line-height:1.2;text-align:center}
+.pr-mz b{font-size:26px;font-weight:700}.pr-mz i{font-style:normal;font-weight:600;font-size:15px}.pr-mz small{font-size:12px;color:var(--muted)}
+.pr-missed .card-actions{margin-top:4px}
+/* 1.4.0: Bun Shop */
+.gm-list button.gm-card{background:var(--surface);color:var(--ink);width:100%}
+.bs-game{position:relative;max-width:620px;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.bs-hud{display:flex;align-items:center;gap:10px;margin:0 0 8px;min-height:40px}
+.bs-hud>b{font-size:18px;flex:1}
+.bs-lives i{font-style:normal;color:var(--line);font-size:18px;letter-spacing:2px}.bs-lives i.on{color:var(--red)}
+.bs-cnt{font-weight:700;color:var(--muted)}
+.bs-streak{font-size:14px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--redbg);color:var(--redink);opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bs-streak.on{opacity:1;transform:none}
+.bs-sc{font:800 22px/1 var(--ui);min-width:52px;text-align:right}
+.bs-stall{position:relative;height:clamp(236px,40vh,340px);border:1.5px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:linear-gradient(var(--paper2),var(--paper) 75%);contain:layout paint}
+.bs-awn{position:absolute;left:0;right:0;top:0;height:30px;background:repeating-linear-gradient(90deg,var(--red) 0 26px,#F3EEE3 26px 52px);z-index:3}
+.bs-awn::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:radial-gradient(circle at 13px 0,var(--red) 12px,transparent 13px) 0 0/52px 12px repeat-x,radial-gradient(circle at 39px 0,#F3EEE3 12px,transparent 13px) 0 0/52px 12px repeat-x}
+.bs-count{position:absolute;left:0;right:0;bottom:0;height:30%;background:#C9A46A;border-top:3px solid #1B1A17;z-index:2}
+:root[data-theme="dark"] .bs-count{background:#7A6340}
+.bs-count::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(0,0,0,.16)}
+.bs-chef{position:absolute;left:50%;bottom:calc(30% - 10px);transform:translateX(-58%);z-index:1;pointer-events:none}
+.bs-chef svg.panda{width:clamp(72px,11vh,96px);height:auto;aspect-ratio:1;display:block}
+.bs-steam{position:absolute;left:calc(50% + 14px);bottom:calc(30% - 22px);width:clamp(50px,8vh,66px);height:auto;aspect-ratio:70/92;color:var(--muted);z-index:3;pointer-events:none}
+.bs-wisp path{animation:bsWisp 2.4s ease-in-out infinite;opacity:.6}
+.bs-wisp path:nth-child(2){animation-delay:.8s}.bs-wisp path:nth-child(3){animation-delay:1.6s}
+@keyframes bsWisp{0%{transform:translateY(6px);opacity:0}40%{opacity:.7}100%{transform:translateY(-8px);opacity:0}}
+.bs-cust{position:absolute;bottom:calc(30% - clamp(6px,1.2vh,12px));width:34%;max-width:150px;display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;color:var(--ink);font:inherit;cursor:pointer;z-index:1;touch-action:manipulation}
+.bs-cust.s0{left:3%}.bs-cust.s1{right:3%}
+.bs-ani{width:clamp(64px,10vh,86px);height:auto;aspect-ratio:1;transition:transform .2s}
+.bs-bub{position:relative;min-width:78px;max-width:100%;min-height:52px;display:grid;place-items:center;padding:6px 10px 12px;background:var(--surface);border:2px solid var(--ink);border-radius:14px;text-align:center;margin-bottom:9px;transition:border-color .15s,box-shadow .15s}
+.bs-bub::after{content:"";position:absolute;left:50%;bottom:-8px;width:13px;height:13px;background:var(--surface);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg);transition:border-color .15s}
+.bs-cust.on .bs-bub{border-color:var(--red);box-shadow:0 0 0 4px var(--redbg)}
+.bs-cust.on .bs-bub::after{border-color:var(--red)}
+.bs-hz{font-size:34px;font-weight:700;line-height:1.1}.bs-hz.n2{font-size:28px}.bs-hz.n3{font-size:22px}
+.bs-en{font-size:16px;font-weight:600;line-height:1.25}
+.bs-py{font-size:22px;font-weight:600}
+.bs-snd svg{width:32px;height:32px}
+.bs-pat{position:absolute;left:10px;right:10px;bottom:4px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.bs-pat i{display:block;height:100%;background:var(--ok);transform-origin:left;will-change:transform}
+.bs-pat i.low{background:var(--bad)}
+.bs-cust.cross .bs-ani{animation:bsTap .5s ease-in-out infinite alternate}
+@keyframes bsTap{to{transform:translateY(-3px) rotate(2deg)}}
+.bs-cust.in{animation:bsIn .55s cubic-bezier(.3,1.35,.5,1) both}
+.bs-cust.s0.in{--from:-140%}.bs-cust.s1.in{--from:140%}
+@keyframes bsIn{from{transform:translateX(var(--from));opacity:.3}}
+.bs-cust.nope .bs-bub{animation:bsNope .4s}
+@keyframes bsNope{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.bs-cust[class*="out-"]{pointer-events:none}
+.bs-cust.out-ok{animation:bsOutOk .9s ease-in both}
+.bs-cust.s0.out-ok,.bs-cust.s0.out-meh,.bs-cust.s0.out-bad{--to:-150%}.bs-cust.s1.out-ok,.bs-cust.s1.out-meh,.bs-cust.s1.out-bad{--to:150%}
+@keyframes bsOutOk{0%{transform:none}20%{transform:translateY(-16px)}35%{transform:none}100%{transform:translateX(var(--to));opacity:0}}
+.bs-cust.out-meh{animation:bsOut .8s ease-in .1s both}
+.bs-cust.out-bad{animation:bsOutBad .9s ease-in both}
+.bs-cust.out-bad .bs-bub{border-color:var(--bad)}
+@keyframes bsOut{to{transform:translateX(var(--to));opacity:0}}
+@keyframes bsOutBad{0%,30%{transform:none}10%{transform:translateX(-5px) rotate(-3deg)}20%{transform:translateX(5px) rotate(3deg)}100%{transform:translateX(var(--to));opacity:0}}
+.bs-pts{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font:800 17px/1 var(--ui);color:var(--ok);background:var(--ok-soft);padding:3px 8px;border-radius:999px;white-space:nowrap;animation:bsPts .9s ease-out both;z-index:4}
+@keyframes bsPts{from{transform:translate(-50%,10px);opacity:0}25%{opacity:1}to{transform:translate(-50%,-26px);opacity:0}}
+.bs-bun{position:absolute;width:28px;height:21px;border-radius:14px 14px 7px 7px;border:2px solid #1B1A17;background:#FFF9EC;z-index:5;pointer-events:none;will-change:transform}
+.bs-bun::after{content:"";position:absolute;left:8px;top:2px;width:8px;height:5px;border-top:2px solid #1B1A17;border-radius:50%}
+.bs-ord{margin:10px 2px 8px;min-height:2.9em;font-size:15px;line-height:1.45}
+.bs-ord .hzf{font-size:21px;font-weight:700}
+.bs-good{color:var(--ok);font-weight:800}.bs-bad{color:var(--bad);font-weight:700}
+.bs-shelves{min-height:164px}
+.bs-shelf{margin:0 0 10px}
+.bs-shelf>.ng-sub,.bs-shelf .ng-sub{display:block;margin:0 0 5px;font-size:12px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;font-weight:600}
+.bs-empty{display:grid;place-items:center;min-height:150px;color:var(--muted);border:1.5px dashed var(--line-2);border-radius:var(--r)}
+.bs-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.bs-chip{min-height:52px;display:grid;place-items:center;text-align:center;padding:4px;border:1.5px solid var(--line-2);border-radius:var(--r);background:var(--surface);color:var(--ink);font:500 19px/1.15 var(--ui);cursor:pointer;touch-action:manipulation;transition:transform .12s,border-color .12s,box-shadow .12s}
+.bs-chip:active{transform:scale(.95)}
+.bs-chip{min-width:0;overflow-wrap:break-word;padding:4px 3px}.bs-cpy.l1{font-size:clamp(14px,4.3vw,17px)}.bs-cpy.l2{font-size:clamp(12px,3.7vw,14.5px)}
+.f-en .bs-chip{font-size:clamp(12px,3.6vw,14px)}
+.bs-hud>b{white-space:nowrap}
+@media (max-width:360px){.bs-hud{gap:7px}.bs-hud>b{font-size:16px}.bs-chips{gap:5px}}
+.f-en .bs-chip{font-size:14px;line-height:1.2}
+.bs-chip .hzf{font-size:26px;font-weight:700}.bs-chip .hzf.n2{font-size:22px}.bs-chip .hzf.n3{font-size:17px}
+.bs-chip svg{width:26px;height:26px}
+.bs-chip.on{border:2px solid var(--red);box-shadow:0 0 0 3px var(--redbg)}
+.bs-chip.bad{border-color:var(--bad);background:var(--bad-soft);opacity:.55;text-decoration:line-through}
+.bs-chip.good{border:2px solid var(--ok);background:var(--ok-soft)}
+.bs-paused{z-index:6;border-radius:var(--r)}
+.bs-stars{font-size:40px;letter-spacing:6px;color:var(--red);margin:0}.bs-stars i{font-style:normal;color:var(--line)}
+.bs-miss{display:flex;flex-direction:column;gap:6px}
+.bs-miss div{display:flex;align-items:baseline;gap:10px;padding:6px 12px;border:1.5px solid var(--line-2);border-radius:var(--r)}
+.bs-miss .hzf{font-size:24px}.bs-miss em{font-style:normal;font-weight:600}.bs-miss span:last-child{color:var(--muted);font-size:15px}
+@media (min-width:761px){.bs-chip{min-height:60px}}
+@media (hover:hover){.bs-chip:hover{border-color:var(--ink)}.bs-cust:hover .bs-ani{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.bs-cust.in,.bs-cust[class*="out-"],.bs-cust.cross .bs-ani,.bs-wisp path,.bs-pts,.bs-cust.nope .bs-bub{animation:none}.bs-cust[class*="out-"]{opacity:0}}
 /* 1.3.2: after an answer: the offered sentences open with pinyin and English, a line with the word or sentence, help for names */
 .ln-opts.rev .ln-opt{flex-wrap:wrap;row-gap:2px;min-height:0;padding-top:10px;padding-bottom:10px}
 .ln-oi{flex-basis:100%;display:flex;flex-direction:column;gap:1px;font:500 15px/1.35 var(--ui);color:var(--ink);padding-left:22px}
@@ -2048,7 +2138,7 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
     <header class="mtop" id="mtop"></header>
     <nav class="subtabs" id="subtabs" aria-label="Pages" hidden></nav>
     <main id="main"></main>
-    <footer><span id="voice-note"></span><span id="sy-foot">Progress is saved in this browser only.</span><button type="button" class="link" data-report>Found a mistake?</button><button type="button" class="link" data-notes>v1.3.2</button><button type="button" class="link" data-about>About</button></footer>
+    <footer><span id="voice-note"></span><span id="sy-foot">Progress is saved in this browser only.</span><button type="button" class="link" data-report>Found a mistake?</button><button type="button" class="link" data-notes>v1.4.0</button><button type="button" class="link" data-about>About</button></footer>
   </div>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
@@ -8028,7 +8118,7 @@ function lItemHtml(q) {
       const head = m ? `<div class="cap">${m[1] === 'What does' ? 'What does it mean?' : 'How do you read it?'}</div><span class="bigz hzf wipe${len > 2 ? ' w3' : len === 2 ? ' w2' : ''}">${m[2]}</span>` : `<p class="ln-qt${/[A-Za-z]/.test(q.q.replace(/<[^>]+>/g, '')) ? '' : ' zh'}">${q.q}</p>`;
       return { q: Q(`${head}${q.ctx ? `<details class="ln-ctx"><summary>Read the conversation again</summary>${lDialogHtml((LEVELS.find(x => x.id === q.ctx) || {}).dialog)}</details>` : ''}`), a: A(opts()) };
     }
-    case 'py': return { q: Q(`<p class="ln-qt">${esc(q.q)}</p><div class="ln-big hzf">${esc(q.h)} ${sayBtn(q.h)}</div>`), a: A(`<input class="in py ln-in" id="ln-in" ${inAttrs} aria-label="Pinyin" placeholder="Pinyin, e.g. ni3 hao3"><div class="pyprev" id="ln-prev"></div>`) };
+    case 'py': return { q: Q(`<p class="ln-qt">${esc(q.q)}</p><div class="ln-big hzf">${esc(q.h)} ${sayBtn(q.h, 'ln-after').replace('<button ', '<button disabled title="You can hear it after Check" ')}</div>`), a: A(`<input class="in py ln-in" id="ln-in" ${inAttrs} aria-label="Pinyin" placeholder="Pinyin, e.g. ni3 hao3"><div class="pyprev" id="ln-prev"></div>`) };
     case 'tiles': return { q: Q(`<p class="ln-qt">${q.q}</p>`), a: A(`<div class="ln-ans" id="ln-ans" aria-label="Your answer"></div><div class="ln-bank">${q.bank.map((b, i) => `<button type="button" class="ln-tile hzf" data-ltile="${i}">${esc(b.t)}</button>`).join('')}</div>`) };
     case 'match': return { q: Q('<p class="ln-qt">Tap the pairs that belong together.</p>'), a: A(`<div class="ln-match"><div>${q.left.map((x, i) => `<button type="button" class="ln-mt${isHz(x.t) ? ' hzf' : ''}" data-lml="${i}">${esc(x.t)}</button>`).join('')}</div><div>${q.right.map((x, i) => `<button type="button" class="ln-mt${isHz(x.t) ? ' hzf' : ''}" data-lmr="${i}">${esc(x.t)}</button>`).join('')}</div></div>`) };
     case 'draw': { const info = CHARINFO[q.ch] || {}; return { q: Q(`<p class="ln-qt">${q.outline ? `Trace <span class="hzf">${esc(q.ch)}</span> stroke by stroke.` : 'Write this character from memory:'}</p><div class="ln-dp">${colorPy(info.p || '')} ${sayBtn(q.ch)} <span class="muted">${esc(info.m || '')}</span></div>`), a: A(`<div class="w-box ln-wbox">${GRID_SVG}<div class="hw" id="ln-hw"></div></div><div class="w-status" id="ln-ws" aria-live="polite"></div>`) }; }
@@ -8130,6 +8220,7 @@ function lResult(ok, ans, note) {
   else if (ok || q.t === 'draw' || q.t === 'match') LN.doneN++;
   else { q.tries = (q.tries || 0) + 1; if (q.tries < 2) LN.queue.push(q); else LN.doneN++; }
   $$('#ln-q button, #ln-q input').forEach(x => { if (x.tagName === 'INPUT') x.readOnly = true; else if (!x.classList.contains('say') && !x.hasAttribute('data-lplay')) x.disabled = true; });
+  $$('#ln-q .say.ln-after').forEach(x => { x.disabled = false; x.removeAttribute('title'); });   // 1.4.0: the sound of a "type the pinyin" character only after Check
   const fb = $('#ln-fb'), foot = $('#ln-foot'), info = q.t === 'match' || q.t === 'draw' ? '' : lInfo(q);
   const shown = lReveal(q); lQTrans(q);   // the green option already shows the right answer
   if (foot) foot.className = 'ln-foot ' + (ok ? 'ok' : 'bad');
@@ -8348,7 +8439,7 @@ function zhTag(root) {
 new MutationObserver(ms => { for (const r of ms) for (const n of r.addedNodes) zhTag(n); }).observe(document.body, { childList: true, subtree: true });
 
 /* ================= navigation, course, version ================= */
-const APP_VERSION = '1.3.2';
+const APP_VERSION = '1.4.0';
 const pandaSm = () => pandaSvg('idle', 'tab-panda', '', true);
 // A Shaolin monk in a classic staff pose: bald head, robe with wide sleeves, sash, prayer beads, leg wraps.
 // Drawn as one silhouette; the details are cut out with a mask so it stays readable at any opacity.
@@ -8486,7 +8577,7 @@ function renderNav() {
 }
 /* ----- patch notes and welcome ----- */
 const NOTES = [
-  { v: '1.3.2', date: '11 December 2026', items: ['After you answer in Learn, every offered sentence shows its pinyin and meaning, with a short note on why the answer is right.', 'You also see the pinyin of the sentence you built and of what you heard.', 'Small fixes.'] },
+  { v: '1.4.0', date: '11 December 2026', items: ['New game: Bun Shop. Customers order a character, a sound or a meaning, and you serve the other two. Practise any unit, your weakest words or your own lists.', 'Panda Run: the right wall opens as a green gate, and the end shows the pinyin and meaning of the characters you missed.', 'After you answer in Learn, every offered sentence shows its pinyin and meaning, with a short note on why the answer is right.', 'Small fixes.'] },
   { v: '1.3.1', date: '3 December 2026', items: ['Lessons on a computer are bigger, with the check right under the question.', 'Small fixes.'] },
   { v: '1.3.0', date: '3 December 2026', items: ['Levels on the map are grouped by the part of the book they come from (Text 3.1, Text 3.2…), with a link to that unit’s book exercises.', 'New sounds, and a small reward for right answers in a row.', 'Favourites are now a heart.', 'A fresh look: a new font and red brush strokes in Classic, more bamboo in Bamboo green, more sweetness in Sweet pink.', 'On a computer, your day (daily practice, characters, Panda Run) is next to the lists.', 'The app opens faster. A new page explains what the app keeps and where.', 'Small fixes.'] },
   { v: '1.2.0', date: '1 December 2026', items: ['Some words are now spoken by a real teacher, Zhang Xinyue. Thank you, 老师!', 'New Unit 3 levels from the class materials.', 'Grammar on one page, with the usual mistakes.', 'Your last results in Practice test, Quick challenge and Mock exam.', 'Small fixes.'] },
@@ -9364,7 +9455,7 @@ ${PR.words ? `<h2>Words (${words.length})</h2><table><thead><tr><th class="n">#<
 // Sends only the name of the view (one of VIEWS) or of a fixed event, never the address after #: it can hold a
 // challenge link or the sign-in token. No cookies and no ID. See privacy.html.
 var GC = { last: null, first: true };
-const GC_EVENTS = ['level-done', 'daily-done', 'test-done', 'challenge-done', 'mock-done', 'run-played', 'sync-on', 'open-installed', 'new-device', 'active-today'];
+const GC_EVENTS = ['level-done', 'daily-done', 'test-done', 'challenge-done', 'mock-done', 'run-played', 'sync-on', 'open-installed', 'new-device', 'active-today', 'shop-played'];
 // How many devices use the app (1.3.2): 'new-device' once per device (the total ≈ the number of users; a phone and a
 // computer are 2) and 'active-today' at most once a day per device (daily active). The device only remembers that it
 // already sent them: its own key GC_DEV_KEY, the date only, never synced, not in backups, no ID.
@@ -9424,7 +9515,7 @@ function ydHtml() {
     <section class="box run-box"><div class="cap">Panda Run</div><p class="box-t">${top ? `Best score ${b[top.id]}` : 'Run through the right wall'}</p><p class="box-s">${top ? esc(top.label) : 'A game with your characters.'}</p><button type="button" class="btn" data-railrun>Play</button></section></aside>`;
 }
 function ydFix() {
-  const want = YD_VIEWS.includes(view) && !document.body.classList.contains('lesson') && !main.querySelector('.sess-head, .crumbs, .w-sess, .gm-stage, canvas'), has = $('.yd', main);
+  const want = YD_VIEWS.includes(view) && !document.body.classList.contains('lesson') && !main.querySelector('.sess-head, .crumbs, .w-sess, .gm-stage, canvas, .bs-game'), has = $('.yd', main);
   main.classList.toggle('yd-on', want);
   if (!want) { if (has) has.remove(); main.style.minHeight = ''; return; }
   if (!has) main.insertAdjacentHTML('beforeend', ydHtml());
@@ -9675,6 +9766,9 @@ function renderGames() {
   if (GM.screen === 'challenge' && GM.ch) return gmChallengeCard();
   if (GM.screen === 'over' && GM.last) return runOver();
   if (GM.screen === 'setup') return runSetup();
+  if (GM.screen === 'shopset') return shopSetup();
+  if (GM.screen === 'shopover' && BS.last) return shopOver();
+  if (GM.screen === 'shop' && BS.g) return shopMount();
   GM.screen = 'menu';
   const b = gmRec().best || {}, top = RUN_DIFFS.filter(d => b[d.id]).map(d => `${d.label} ${b[d.id]}`);
   main.innerHTML = `${pageHead('Games')}
@@ -9684,8 +9778,7 @@ function renderGames() {
       <div class="hero-s">Run through the right wall. Characters, sounds and sentences. Every right answer helps a little with your characters.</div>
       <div class="dp-act"><button type="button" class="btn primary big" data-gm="setup">Play</button>${gmBestAny() ? '<button type="button" class="btn" data-gm="chbest">Challenge a friend with your best score</button>' : ''}</div></div></section>
     <div class="gm-list">
-      <div class="gm-card gm-off"><span class="gm-art gm-art-rain hzf" aria-hidden="true">雨</span><span class="gm-ct"><b>Character rain</b><span>Catch the character you hear before it lands.</span><em>Coming soon</em></span></div>
-      <div class="gm-card gm-off"><span class="gm-art gm-art-feed hzf" aria-hidden="true">竹</span><span class="gm-ct"><b>Feed the panda</b><span>Build the word the panda says.</span><em>Coming soon</em></span></div>
+      <button type="button" class="gm-card" data-gm="shopset">${shopCardArt()}<span class="gm-ct"><b>Bun Shop</b><span>Customers order a character, a sound or a meaning. Serve them the other two before they lose patience.</span>${shRec().best.rush ? `<em>Best score ${shRec().best.rush}</em>` : ''}</span></button>
     </div>`;
   GM.chErr = '';
 }
@@ -9748,7 +9841,7 @@ function runStart(opts) {
 }
 function runMount() {
   const R = GM.run;
-  main.innerHTML = `<div class="pr-game" id="pr-game"><canvas id="pr-cv" aria-label="Panda Run"></canvas>
+  main.innerHTML = `<div class="pr-game" id="pr-game"><canvas id="pr-bg" class="pr-bg" aria-hidden="true"></canvas><canvas id="pr-cv" aria-label="Panda Run"></canvas>
     <div class="pr-hud"><div class="pr-top"><span class="pr-lives" id="pr-lives"></span><span class="pr-score" id="pr-score"></span><button type="button" class="icon-btn pr-pause" data-gm="pause" aria-label="Pause">⏸</button></div>
       <div class="pr-q" id="pr-q" aria-live="polite"></div><div class="pr-pop" id="pr-pop"></div></div>
     <div class="pr-cue" id="pr-cue" aria-hidden="true"><span>🎧</span><b>Listen!</b></div>
@@ -9756,7 +9849,7 @@ function runMount() {
   setFocus(true); runSize(); runHud(); runQ();
   $('#pr-paused').hidden = !R.paused;
   const g = $('#pr-game');
-  g.addEventListener('pointerdown', runPtrDown); g.addEventListener('pointerup', runPtrUp); g.addEventListener('pointercancel', () => { if (GM.run) GM.run.ptr = null; });
+  g.addEventListener('pointerdown', runPtrDown); g.addEventListener('pointermove', runPtrMove); g.addEventListener('pointerup', runPtrUp); g.addEventListener('pointercancel', () => { if (GM.run) GM.run.ptr = null; });
   document.addEventListener('keydown', runKey, true);
   window.addEventListener('resize', runSize);
   document.addEventListener('visibilitychange', runVis);
@@ -9764,6 +9857,7 @@ function runMount() {
 }
 // stops the loop and all listeners (leaving the page, ending the run)
 function gmStop() {
+  shStop();
   cancelAnimationFrame(RUN_RAF); RUN_RAF = 0;
   document.removeEventListener('keydown', runKey, true);
   window.removeEventListener('resize', runSize);
@@ -9777,8 +9871,8 @@ function runSize() {
   const h = Math.max(380, Math.min(innerHeight - (isPhone() ? Math.max(8, top) : top + 16), 900)), w = g.clientWidth;
   g.style.height = h + 'px';
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px';
-  GM.run && (GM.run.W = w, GM.run.H = h, GM.run.dpr = dpr);
+  [cv, $('#pr-bg')].forEach(c => { if (!c) return; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.style.width = w + 'px'; c.style.height = h + 'px'; });
+  GM.run && (GM.run.W = w, GM.run.H = h, GM.run.dpr = dpr, GM.run.bgKey = ''); RUN_SIGNS.clear();
 }
 function runT(R) {
   const d = R.d, steps = d.every ? Math.floor(R.walls / d.every) : 0;
@@ -9829,11 +9923,19 @@ function runPtrDown(e) {
   R.ptr = { x: e.clientX, y: e.clientY, id: e.pointerId };
   e.preventDefault();
 }
+// 1.4.0: a swipe acts while the finger is still moving (not only when it lifts), and one long swipe can cross two lanes
+function runPtrMove(e) {
+  const R = GM.run, P = R && R.ptr; if (!P || P.id !== e.pointerId || R.paused) return;
+  const dx = e.clientX - P.x, dy = e.clientY - P.y;
+  if (Math.abs(dx) > 26 && Math.abs(dx) > Math.abs(dy)) { runMove(R.lane + (dx > 0 ? 1 : -1)); P.x = e.clientX; P.y = e.clientY; P.moved = true; }
+  else if (dy < -30 && Math.abs(dy) > Math.abs(dx) && !P.up) { runCommit(); P.up = true; P.moved = true; }
+}
 function runPtrUp(e) {
   const R = GM.run; if (!R || !R.ptr || R.ptr.id !== e.pointerId) return;
   if (e.target.closest('button')) { R.ptr = null; return; }
-  const dx = e.clientX - R.ptr.x, dy = e.clientY - R.ptr.y; R.ptr = null;
+  const moved = R.ptr.moved, dx = e.clientX - R.ptr.x, dy = e.clientY - R.ptr.y; R.ptr = null;
   if (R.paused) return;
+  if (moved) { if (Math.abs(dx) > 26 && Math.abs(dx) > Math.abs(dy)) runMove(R.lane + (dx > 0 ? 1 : -1)); return; }
   if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy)) return runMove(R.lane + (dx > 0 ? 1 : -1));
   if (dy < -34 && Math.abs(dy) > Math.abs(dx)) return runCommit();
   const cv = $('#pr-cv'), r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -9907,7 +10009,7 @@ function runHit(R) {
     R.wrong++; R.streak = 0; R.lives--; sfx('hurt');
     w.hit = R.lane; R.phase = 'stun';
     if (q.zi && !R.missed.includes(q.zi)) R.missed.push(q.zi);
-    runPop(R.lives > 0 ? 'Ouch! The right one is green.' : 'Ouch!', 'bad');
+    runPop('Ouch!', 'bad');
     if (q.hear && canHear()) runVoice(R, q.hear, 400);
   }
   runHud();
@@ -9936,7 +10038,7 @@ function runOver() {
       <p class="pr-big">${L.score}</p>
       <p class="muted">${esc(L.d.label)} · ${L.right} of ${L.walls} walls right (${pct}%) · best streak ${L.bestStreak} · your best ${L.best}</p>
       ${vs ? `<p class="pr-vs">${vs}</p>` : ''}
-      ${L.missed.length ? `<div class="pr-missed"><b>Characters to practise</b><div>${L.missed.map(m => `<span class="zi-m hzf lv${ziBand(m)}" title="${esc(ziInfo(m).p + ' ' + ziInfo(m).m)}">${esc(m)}</span>`).join('')}</div><button type="button" class="btn sm" data-gm="practise">Practise these</button></div>` : ''}
+      ${L.missed.length ? `<div class="pr-missed"><b>Characters to practise</b><div class="pr-mz">${L.missed.map(m => `<span><b class="hzf">${esc(m)}</b><i>${esc(ziInfo(m).p)}</i><small>${esc(runShort(ziInfo(m).m))}</small></span>`).join('')}</div><div class="card-actions"><button type="button" class="btn sm" data-gm="practise">Practise these</button><button type="button" class="btn sm" data-gm="shoprun">Serve them in Bun Shop</button></div></div>` : ''}
       <div class="card-actions"><button type="button" class="btn primary" data-gm="again">Run again</button><button type="button" class="btn" data-gm="${c ? 'sendback' : 'share'}">${c ? 'Send back a challenge' : 'Challenge a friend'}</button><button type="button" class="btn" data-share="run" data-score="${L.score}" data-diff="${esc(L.d.label)}" data-right="${L.right}" data-walls="${L.walls}">Share result</button><button type="button" class="btn" data-gm="menu">Games</button></div>
     </div></div>`;
 }
@@ -9966,20 +10068,30 @@ function runLaneAt(x, y) {
   const rel = (x - G.W / 2) / (G.roadW / 3 * s);
   return Math.max(0, Math.min(2, Math.round(rel + 1)));
 }
-function runDraw(R, cv) {
-  const ctx = cv.getContext('2d'), G = runGeo(R), { W, H, yH, yN } = G, dark = runDark(), P = runPal();
+// 1.4.0: two layers. The scenery that never moves (sky, hills, ground, road) is drawn once on #pr-bg, again only when the size
+// or the colours change; every frame clears #pr-cv and draws only what moves. Filling the whole screen every frame was most of the work on phones.
+let RUN_P = null;
+function runBg(R, G, P, dark) {
+  const key = `${R.W}x${R.H}@${R.dpr}|${document.documentElement.dataset.style}|${dark}`;
+  if (R.bgKey === key) return;
+  const bg = $('#pr-bg'); if (!bg) return; R.bgKey = key;
+  const ctx = bg.getContext('2d'), { W, H, yH } = G;
   ctx.setTransform(R.dpr, 0, 0, R.dpr, 0, 0);
-  // sky and hills
   const sk = ctx.createLinearGradient(0, 0, 0, yH + 40); const sc = P.sky; sk.addColorStop(0, sc[0]); sk.addColorStop(1, sc[1]);
   ctx.fillStyle = sk; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = P.hill;
   ctx.beginPath(); ctx.moveTo(0, yH + 6); for (let k = 0; k <= 8; k++) ctx.lineTo(W * k / 8, yH - 8 - ((k * 37) % 23) - (k % 2 ? 14 : 0)); ctx.lineTo(W, yH + 6); ctx.fill();
-  // ground
   ctx.fillStyle = P.ground; ctx.fillRect(0, yH, W, H - yH);
-  // road
   const far = 7, yF = G.y(far);
   ctx.fillStyle = P.road;
   ctx.beginPath(); ctx.moveTo(W / 2 - G.half(far), yF); ctx.lineTo(W / 2 + G.half(far), yF); ctx.lineTo(W / 2 + G.half(-0.15), G.y(-0.15)); ctx.lineTo(W / 2 - G.half(-0.15), G.y(-0.15)); ctx.fill();
+}
+function runDraw(R, cv) {
+  const ctx = cv.getContext('2d'), G = runGeo(R), { W, H, yN } = G, dark = runDark(), P = RUN_P = runPal();
+  runBg(R, G, P, dark);
+  ctx.setTransform(R.dpr, 0, 0, R.dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const far = 7;
   // lane lines that move with the run
   ctx.strokeStyle = P.line; ctx.lineCap = 'round';
   const ph = (R.dist % 0.5);
@@ -9993,9 +10105,9 @@ function runDraw(R, cv) {
   stalks.forEach(dd => [-1, 1].forEach(side => runBamboo(ctx, G, dd, side, dark)));
   // the wall (behind the panda), or the panda flat on it
   const w = R.wall;
-  if (w && R.phase !== 'break') runWalls(ctx, G, R, w);
+  if (w) runWalls(ctx, G, R, w);
   // bricks flying after a right answer
-  R.parts.forEach(p => { const s = 1, x = G.x(R.px, 0) + p.x * G.roadW / 3, y = yN + p.y * H * 0.3; ctx.save(); ctx.translate(x, y); ctx.rotate(p.r); ctx.globalAlpha = Math.min(1, p.life * 2); ctx.fillStyle = '#A8281C'; ctx.fillRect(-9 * s, -5 * s, 18 * s, 10 * s); ctx.restore(); });
+  R.parts.forEach(p => { const s = 1, x = G.x(R.px, 0) + p.x * G.roadW / 3, y = yN + p.y * H * 0.3; ctx.save(); ctx.translate(x, y); ctx.rotate(p.r); ctx.globalAlpha = Math.min(1, p.life * 2); ctx.fillStyle = '#5E9C7A'; ctx.fillRect(-7 * s, -4 * s, 14 * s, 8 * s); ctx.restore(); });
   ctx.globalAlpha = 1;
   if (R.phase !== 'pancake') runPanda(ctx, G.x(R.px, 0), yN, Math.min(W, H) / 640, R);
   else runPancake(ctx, G, R);
@@ -10003,7 +10115,7 @@ function runDraw(R, cv) {
 function runBamboo(ctx, G, d, side, dark) {
   const s = runS(d), x = G.W / 2 + side * (G.half(d) + 26 * s), y = G.y(d), h = G.H * 0.5 * s, wd = Math.max(2, 9 * s);
   ctx.globalAlpha = Math.min(1, 0.35 + s);
-  const P = runPal(); ctx.fillStyle = P.bamboo; ctx.fillRect(x - wd / 2, y - h, wd, h);
+  const P = RUN_P || runPal(); ctx.fillStyle = P.bamboo; ctx.fillRect(x - wd / 2, y - h, wd, h);
   ctx.fillStyle = P.node; for (let k = 1; k < 4; k++) ctx.fillRect(x - wd / 2 - 1, y - h * k / 4, wd + 2, Math.max(1, 2 * s));
   ctx.fillStyle = P.leaf; ctx.beginPath(); ctx.ellipse(x + side * 10 * s, y - h * 0.8, 12 * s, 3.5 * s, side * 0.5, 0, Math.PI * 2); ctx.fill();
   ctx.globalAlpha = 1;
@@ -10011,25 +10123,40 @@ function runBamboo(ctx, G, d, side, dark) {
 function runWalls(ctx, G, R, w) {
   const d = Math.max(0, w.d), s = runS(d), fade = Math.min(1, (R.clock - w.born) / 0.35);
   const lw = G.roadW / 3 * s, wh = G.H * 0.26 * s, y = G.y(d);
+  const brk = R.phase === 'break', show = brk || R.phase === 'stun' || R.phase === 'pancake';
   for (let lane = 0; lane < 3; lane++) {
     const x = G.x(lane, d), ww = lw * 0.9;
-    ctx.globalAlpha = fade;
-    const isRight = lane === w.q.ci, show = R.phase === 'stun' || R.phase === 'pancake';
+    const isRight = lane === w.q.ci;
+    // 1.4.0: after every wall the right one opens as a green gate (the panda runs through it); the others fade after a right answer
+    ctx.globalAlpha = brk && !isRight ? fade * Math.max(0, 1 - R.pt / 0.3) : fade;
+    if (ctx.globalAlpha <= 0.01) continue;
+    if (show && isRight) { runGate(ctx, x, y, ww, wh, s, brk ? Math.min(1, R.pt / 0.18) : 1); runSign(ctx, x, y - wh * 0.62, ww * 0.96, wh * 0.62, s * Math.min(1.7, Math.max(1, G.W / 430)), w.q.o[lane], true, false); continue; }
     // bricks
-    ctx.fillStyle = show && isRight ? '#2F5D46' : '#A8281C'; ctx.fillRect(x - ww / 2, y - wh, ww, wh);
-    ctx.strokeStyle = show && isRight ? '#9FC9B0' : '#E9B9AE'; ctx.lineWidth = Math.max(0.6, 1.2 * s);
+    ctx.fillStyle = '#A8281C'; ctx.fillRect(x - ww / 2, y - wh, ww, wh);
+    ctx.strokeStyle = '#E9B9AE'; ctx.lineWidth = Math.max(0.6, 1.2 * s);
     const rows = 5, bh = wh / rows;
     for (let r = 1; r < rows; r++) { ctx.beginPath(); ctx.moveTo(x - ww / 2, y - wh + r * bh); ctx.lineTo(x + ww / 2, y - wh + r * bh); ctx.stroke(); }
     for (let r = 0; r < rows; r++) { const off = r % 2 ? ww / 6 : 0; for (let k = 1; k < 3; k++) { const bx = x - ww / 2 + off + k * ww / 3; if (bx < x + ww / 2 - 2) { ctx.beginPath(); ctx.moveTo(bx, y - wh + r * bh); ctx.lineTo(bx, y - wh + (r + 1) * bh); ctx.stroke(); } } }
     // the sign with the answer
-    runSign(ctx, x, y - wh * 0.62, ww * 0.96, wh * 0.62, s * Math.min(1.7, Math.max(1, G.W / 430)), w.q.o[lane], show && isRight, show && lane === w.hit && !isRight);
+    runSign(ctx, x, y - wh * 0.62, ww * 0.96, wh * 0.62, s * Math.min(1.7, Math.max(1, G.W / 430)), w.q.o[lane], false, show && lane === w.hit);
   }
   ctx.globalAlpha = 1;
 }
-function runSign(ctx, x, cy, maxW, maxH, s, text, good, bad) {
-  const hz = hzish(text), short = [...text].length <= 3, base = hz ? (short ? 44 : 30) : 22;
+// the right wall as a green gate: two posts, a beam, and two doors that swing open (open 0…1)
+function runGate(ctx, x, y, ww, wh, s, open) {
+  const pw = ww * 0.13, bh = wh * 0.16, l = x - ww / 2, r = x + ww / 2, top = y - wh;
+  ctx.fillStyle = 'rgba(47,93,70,.16)'; ctx.fillRect(l + pw, top + bh, ww - 2 * pw, wh - bh);
+  const sw = (ww / 2 - pw) * (1 - 0.82 * open), lean = wh * 0.08 * open;
+  ctx.fillStyle = '#5E9C7A'; ctx.strokeStyle = '#2F5D46'; ctx.lineWidth = Math.max(1, 1.5 * s);
+  [[l + pw, 1], [r - pw, -1]].forEach(([hx, dir]) => {
+    ctx.beginPath(); ctx.moveTo(hx, top + bh); ctx.lineTo(hx + dir * sw, top + bh + lean); ctx.lineTo(hx + dir * sw, y - lean * 0.4); ctx.lineTo(hx, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+  });
+  ctx.fillStyle = '#2F5D46'; ctx.fillRect(l, top, pw, wh); ctx.fillRect(r - pw, top, pw, wh); ctx.fillRect(l - pw * 0.3, top - bh * 0.3, ww + pw * 0.6, bh * 1.3);
+}
+const RUN_SIGNS = new Map();
+function runSignFit(ctx, text, maxW, s, hz, font) {
+  const short = [...text].length <= 3, base = hz ? (short ? 44 : 30) : 22;
   let fs = Math.max(hz ? 12 : 9, base * s * 1.1), lines = [text];
-  const font = f => `${hz ? '700' : '600'} ${f}px ${hz ? RUN_HZF() : 'system-ui, sans-serif'}`;
   ctx.font = font(fs);
   if (ctx.measureText(text).width > maxW * 0.88) {
     // too wide: two lines (words for English, half and half for Chinese), then a smaller font
@@ -10037,7 +10164,19 @@ function runSign(ctx, x, cy, maxW, maxH, s, text, good, bad) {
     else { const ws = text.split(' '), mid = Math.ceil(ws.length / 2); if (ws.length > 1) lines = [ws.slice(0, mid).join(' '), ws.slice(mid).join(' ')]; }
     while (fs > (hz ? 10 : 8) && Math.max(...lines.map(l => ctx.measureText(l).width)) > maxW * 0.88) { fs -= 1; ctx.font = font(fs); }
   }
-  const lh = fs * 1.15, tw = Math.max(...lines.map(l => ctx.measureText(l).width)), pw = Math.min(maxW, tw + 14 * Math.max(0.6, s)), ph = lines.length * lh + 8 * Math.max(0.6, s);
+  ctx.font = font(fs);
+  return { fs, lines, tw: Math.max(...lines.map(l => ctx.measureText(l).width)) };
+}
+function runSign(ctx, x, cy, maxW, maxH, s, text, good, bad) {
+  const hz = hzish(text);
+  const font = f => `${hz ? '700' : '600'} ${f}px ${hz ? RUN_HZF() : 'system-ui, sans-serif'}`;
+  // the layout at a reference size, kept per text; on screen it is scaled, so a wall coming closer needs no measuring
+  const ref = 0.5, k = s / ref, key = text + '|' + Math.round(maxW / k);
+  let L = RUN_SIGNS.get(key);
+  if (!L) { if (RUN_SIGNS.size > 400) RUN_SIGNS.clear(); L = runSignFit(ctx, text, maxW / k, ref, hz, font); RUN_SIGNS.set(key, L); }
+  const fs = Math.max(hz ? 12 : 9, L.fs * k), lines = L.lines;
+  ctx.font = font(fs);
+  const lh = fs * 1.15, tw = L.tw * fs / L.fs, pw = Math.min(maxW, tw + 14 * Math.max(0.6, s)), ph = lines.length * lh + 8 * Math.max(0.6, s);
   ctx.fillStyle = good ? '#DFEADF' : bad ? '#FBE9E2' : '#F3EEE3'; ctx.strokeStyle = good ? '#2F5D46' : bad ? '#A8281C' : '#1B1A17'; ctx.lineWidth = Math.max(1, 2 * s);
   const r = 6 * s; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - pw / 2, cy - ph / 2, pw, ph, r) : ctx.rect(x - pw / 2, cy - ph / 2, pw, ph); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#1B1A17'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -10096,6 +10235,8 @@ document.addEventListener('click', e => {
   if (g === 'resume') return runPause(false);
   if (g === 'quit') { const R = GM.run; if (R) { R.lives = 0; R.over = false; R.paused = false; runEnd(); } return; }
   if (g === 'say' && GM.run && GM.run.phase === 'run' && GM.run.wall && GM.run.wall.q.say) return speak(GM.run.wall.q.say);
+  if (g === 'shopset') { GM.screen = 'shopset'; return shopSetup(); }
+  if (g === 'shoprun' && GM.last && GM.last.missed.length) { BS.runMissed = GM.last.missed.slice(); BS.sel = 'run'; GM.screen = 'shopset'; return shopSetup(); }
   if (g === 'practise' && GM.last && GM.last.missed.length) { const lv = ziWeakLevel(10); return lStart('zi-weak', { ...lv, zi: GM.last.missed.slice(0, 20), unit: Math.max(...GM.last.missed.map(c => ZI_OF[c] || 0)), title: 'Characters from Panda Run' }); }
   if (g === 'share' || g === 'sendback') return gmShare(g === 'sendback');
   if (g === 'chbest') { const src = d.gmd ? gmBestSrc(d.gmd) : gmBestAny(); if (src) gmShare(false, src); return; }
@@ -10138,6 +10279,387 @@ function gmBestSrc(id) {
   return { d: runDiff(id), chars: z, seed: r.s, listen: !!r.l, cv: r.c || 1, score: b, ch: null };
 }
 function gmBestAny() { const b = gmRec().best || {}; const ids = RUN_DIFFS.map(d => d.id).filter(id => gmBestSrc(id)).sort((x, y) => (b[y] || 0) - (b[x] || 0)); return ids.length ? gmBestSrc(ids[0]) : null; }
+
+/* ================= Bun Shop (1.4.0) ================= */
+// The panda sells steamed buns. Each customer orders one side of a word (its characters, its sound or its meaning)
+// and you serve the other two, so every customer is one trio: character, sound, meaning.
+// Rush: customers lose patience; three leave angry and the shop closes. Calm: no clock, 12 customers.
+// Lives inside the app's scope (build.py puts it after games.js). Records: S.games.shop = { best: { rush: n }, plays: n, opt: { m, s } }.
+const BS = { mode: 'rush', show: 'snd', sel: 'seen', g: null, last: null, runMissed: null, raf: 0 };
+const BS_CALM_N = 12, BS_LIVES = 3, BS_PAT0 = 22, BS_PAT_MIN = 9, BS_PAT_STEP = 0.96, BS_MIN = 3;
+const shRec = () => { S.games = S.games || {}; const r = S.games.shop = S.games.shop || { best: {}, plays: 0 }; r.best = r.best || {}; return r; };
+const BS_NAME = ['Rabbit', 'Cat', 'Duck', 'Dog'];
+const BS_ANI = [
+  '<svg class="bs-ani" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#1B1A17" stroke-width="3" fill="#FFFDF8"><ellipse cx="38" cy="26" rx="8" ry="22" transform="rotate(-10 38 26)"/><ellipse cx="62" cy="26" rx="8" ry="22" transform="rotate(10 62 26)"/><circle cx="50" cy="64" r="28"/></g><ellipse cx="38" cy="26" rx="3" ry="14" fill="#F2B8B0" transform="rotate(-10 38 26)"/><ellipse cx="62" cy="26" rx="3" ry="14" fill="#F2B8B0" transform="rotate(10 62 26)"/><g class="bs-face"><circle cx="40" cy="62" r="3.5" fill="#1B1A17"/><circle cx="60" cy="62" r="3.5" fill="#1B1A17"/><path class="bs-m" d="M45 72q5 5 10 0" stroke="#1B1A17" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><circle cx="32" cy="72" r="4" fill="#F2B8B0" opacity=".7"/><circle cx="68" cy="72" r="4" fill="#F2B8B0" opacity=".7"/></svg>',
+  '<svg class="bs-ani" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#1B1A17" stroke-width="3" fill="#E9C38E"><path d="M26 50L28 20L48 38Z"/><path d="M74 50L72 20L52 38Z"/><circle cx="50" cy="62" r="29"/></g><g class="bs-face"><path d="M38 58q3-3 6 0M56 58q3-3 6 0" stroke="#1B1A17" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="bs-m" d="M44 71q6 5 12 0" stroke="#1B1A17" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><path d="M22 66h-12M22 72h-12M78 66h12M78 72h12" stroke="#1B1A17" stroke-width="2"/></svg>',
+  '<svg class="bs-ani" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="58" r="30" fill="#F6D65C" stroke="#1B1A17" stroke-width="3"/><path d="M48 28q4-12 12-8" stroke="#1B1A17" stroke-width="3" fill="none" stroke-linecap="round"/><g class="bs-face"><circle cx="40" cy="54" r="3.5" fill="#1B1A17"/><circle cx="60" cy="54" r="3.5" fill="#1B1A17"/></g><ellipse class="bs-m" cx="50" cy="68" rx="12" ry="5.5" fill="#E8893A" stroke="#1B1A17" stroke-width="2.5"/></svg>',
+  '<svg class="bs-ani" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="60" r="29" fill="#C99A6B" stroke="#1B1A17" stroke-width="3"/><ellipse cx="24" cy="52" rx="9" ry="19" fill="#6E4B2F" stroke="#1B1A17" stroke-width="3" transform="rotate(16 24 52)"/><ellipse cx="76" cy="52" rx="9" ry="19" fill="#6E4B2F" stroke="#1B1A17" stroke-width="3" transform="rotate(-16 76 52)"/><ellipse cx="50" cy="72" rx="13" ry="10" fill="#F3E3CC"/><g class="bs-face"><circle cx="40" cy="56" r="3.5" fill="#1B1A17"/><circle cx="60" cy="56" r="3.5" fill="#1B1A17"/><path class="bs-m" d="M45 76q5 4 10 0" stroke="#1B1A17" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><ellipse cx="50" cy="68" rx="5" ry="3.5" fill="#1B1A17"/></svg>'
+];
+const BS_STEAM = '<svg class="bs-steam" viewBox="0 0 70 92" aria-hidden="true"><g class="bs-wisp" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M22 30q-6-8 0-14t0-14"/><path d="M36 28q-6-8 0-14t0-14"/><path d="M50 30q-6-8 0-14t0-14"/></g><g stroke="#1B1A17" stroke-width="2.5" fill="#D8B77A"><rect x="6" y="38" width="58" height="22" rx="6"/><rect x="4" y="60" width="62" height="24" rx="6"/></g><path d="M12 49h46M10 72h50" stroke="#8A6A34" stroke-width="2"/></svg>';
+function shopCardArt() {
+  return `<svg class="gm-art" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="6" fill="#EAE3D3"/><path d="M0 0h120v16H0z" fill="#A8281C"/><path d="M12 0h12v16H12zM36 0h12v16H36zM60 0h12v16H60zM84 0h12v16H84zM108 0h12v16h-12z" fill="#F3EEE3"/><rect y="62" width="120" height="28" fill="#C9A46A"/><path d="M0 62h120" stroke="#1B1A17" stroke-width="2.5"/>
+    <g stroke="#1B1A17" stroke-width="2" fill="#D8B77A"><rect x="64" y="40" width="40" height="13" rx="4"/><rect x="62" y="52" width="44" height="14" rx="4"/></g><g stroke="#8A6A34" stroke-width="1.5" fill="none"><path d="M76 36q-4-5 0-10t0-10M90 36q-4-5 0-10t0-10"/></g>
+    <g transform="translate(34 50)"><path d="M-14 6q0-16 14-16t14 16z" fill="#FFF9EC" stroke="#1B1A17" stroke-width="2"/><path d="M-5-6q5 4 10 0" stroke="#1B1A17" stroke-width="1.6" fill="none"/></g></svg>`;
+}
+const shOpt = () => { const r = shRec(); r.opt = r.opt || {}; return r.opt; };
+
+/* ----- words ----- */
+const shMean = v => runShort(v.e);
+const pyKey = p => String(p || '').normalize('NFC').toLowerCase().replace(/[\s'’-]/g, '');
+const pyBare = p => String(p || '').normalize('NFD').replace(/[̀́̄̌]/g, '').normalize('NFC').toLowerCase().replace(/[\s'’-]/g, '');
+const pyToneOf = p => { const m = String(p || '').normalize('NFD').match(/[̄́̌̀]/); return m ? '̄́̌̀'.indexOf(m[0]) + 1 : 5; };
+const pyIni = b => (b.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/) || [''])[0];
+// one syllable with another tone (a made-up pinyin, only ever shown as text)
+function pyRetone(syl, t) {
+  const b = pyBare(syl).replace(/ü/g, 'v');
+  let i = b.indexOf('a'); if (i < 0) i = b.indexOf('e'); if (i < 0 && b.includes('ou')) i = b.indexOf('o');
+  if (i < 0) for (let k = b.length - 1; k >= 0; k--) if ('aeiouv'.includes(b[k])) { i = k; break; }
+  if (i < 0) return b;
+  return (b.slice(0, i + 1) + '̄́̌̀'[t - 1] + b.slice(i + 1)).replace(/v/g, 'ü').normalize('NFC');
+}
+const shOk = v => !!(v && v.h && v.p && v.e) && [...v.h].length <= 4 && v.p.length <= 13 && !/^as in /.test(v.e) && !!shMean(v) && optLen(shMean(v)) <= 18;
+const shAll = () => Object.values(VMAP).filter(shOk);
+function shCharWord(c) {
+  if (VMAP[c] && shOk(VMAP[c])) return VMAP[c];
+  const i = ziInfo(c), v = { h: c, p: i.p, e: i.m, unit: ZI_OF[c] || 0 };
+  return !ziBound(c) && shOk(v) ? v : null;
+}
+function shSeenWords() {
+  const all = shAll(), seen = all.filter(v => wLevel(v.h) >= 0 || [...v.h].every(c => ziLevel(c) >= 0));
+  return seen.length >= 8 ? seen : all.filter(v => v.unit === 0);   // nothing practised yet: start with Unit 0
+}
+function shPool(sel) {
+  if (sel === 'seen') return shSeenWords();
+  if (sel === 'weak') return wWeakPick(15, shSeenWords());
+  if (sel === 'fav') return Object.keys(S.favs || {}).filter(k => k.startsWith('w:')).map(k => VALL[k.slice(2)]).filter(shOk);
+  if (sel === 'run') return [...new Set(BS.runMissed || [])].map(shCharWord).filter(Boolean);
+  if (/^u\d$/.test(sel)) return shAll().filter(v => v.unit === +sel.slice(1));
+  if (String(sel).startsWith('l:')) { const l = (S.wlists || {})[sel.slice(2)]; return l ? [...new Set(l.w)].map(h => VALL[h] || VMAP[h] || ([...h].length === 1 ? shCharWord(h) : null)).filter(shOk) : []; }
+  return [];
+}
+// what a card shows for a facet, as a key for "no two cards alike"
+const shFace = (x, f) => f === 'hz' ? x.h : f === 'snd' ? pyKey(x.p) : shMean(x).toLowerCase();
+// three wrong cards for word v on a shelf: close in sound or shape where possible, never a second right answer
+function shOpts(v, f, uni, show) {
+  const bv = pyBare(v.p), kv = pyKey(v.p), mv = shMean(v).toLowerCase(), cs = [...v.h], iv = pyIni(bv);
+  const cand = uni.filter(x => x.h !== v.h && pyKey(x.p) !== kv && shMean(x).toLowerCase() !== mv);
+  const sim = (c, d) => c !== d && ZI_SIM.some(g => g.includes(c) && g.includes(d));
+  const sc = x => {
+    let n = Math.random() * 2; const xs = [...x.h];
+    if (f === 'snd') { const bx = pyBare(x.p), ix = pyIni(bx); if (bx === bv) n += 5; if (ix === iv) n += 1.5; if (bx.slice(ix.length) === bv.slice(iv.length)) n += 1.5; if (xs.length === cs.length) n += 1; }
+    else if (f === 'hz') { if (xs.length === cs.length) n += 2; if (xs.some(c => cs.includes(c))) n += 2; if (xs.some(c => cs.some(d => sim(c, d)))) n += 3; }
+    else if (xs.length === cs.length) n += 1;
+    return n;
+  };
+  const ranked = shuffle(cand).slice(0, 80).map(x => [sc(x), x]).sort((a, b) => b[0] - a[0]);
+  const out = [], seen = new Set([shFace(v, f)]);
+  for (const [, x] of ranked) { const k = shFace(x, f); if (!seen.has(k)) { seen.add(k); out.push(x); } if (out.length === 3) break; }
+  if (out.length < 3) return null;
+  // the same syllable with another tone is the best trap, but it is not a real word, so only when pinyin is shown
+  if (f === 'snd' && show === 'py' && cs.length === 1 && Math.random() < 0.6) {
+    const t0 = pyToneOf(v.p), fake = pyRetone(v.p, shuffle([1, 2, 3, 4].filter(t => t !== t0))[0]);
+    if (!seen.has(pyKey(fake))) out[2] = { h: '', p: fake, e: '', fake: true };
+  }
+  const o = shuffle([v, ...out]);
+  return { o, ci: o.indexOf(v) };
+}
+
+/* ----- setup ----- */
+function shopSetup() {
+  GM.screen = 'shopset'; setFocus(false);
+  const op = shOpt(); BS.mode = op.m || BS.mode; BS.show = canHear() ? (op.s || BS.show) : 'py';
+  const rows = [['seen', 'All I’ve seen'], ['weak', 'My weakest'], ['fav', 'Favourites'], ...(BS.runMissed && BS.runMissed.length ? [['run', 'Missed in Panda Run']] : []), ...lUnits().map(u => ['u' + u, `Unit ${u}`]), ...wlAll().map(([id, l]) => ['l:' + id, l.n])]
+    .map(([id, l]) => ({ id, l, n: shPool(id).length }));
+  if (!rows.some(r => r.id === BS.sel && r.n >= BS_MIN)) BS.sel = 'seen';
+  const b = shRec().best.rush;
+  main.innerHTML = `<div class="sess-head"><button type="button" class="link" data-gm="menu">← Games</button><b>Bun Shop</b>${howBtn('shop', 'How to play')}</div>
+    <div class="pr-setup bs-set">
+      <div class="pr-intro">${shopCardArt()}<p>Customers order a character, a sound or a meaning. Pick the other two from the shelves and the panda serves a steamed bun.</p></div>
+      <div class="go-row"><button type="button" class="btn primary big" data-sh="start">Open the shop</button>${b ? `<span class="go-sub">Best score <b>${b}</b></span>` : ''}</div>
+      <h2 class="mg-h">How</h2>
+      <div class="seg" role="group" aria-label="How">${[['rush', 'Rush'], ['calm', 'Calm']].map(([k, l]) => `<button type="button" data-shmode="${k}" aria-pressed="${BS.mode === k}">${l}</button>`).join('')}</div>
+      <p class="pr-ddesc"><span>${BS.mode === 'rush' ? 'Customers lose patience. When three leave angry, the shop closes.' : 'No clock. Serve 12 customers at your own pace.'}</span></p>
+      <div class="seg" role="group" aria-label="Sound or pinyin">${[['snd', 'Sound only'], ['py', 'Pinyin']].map(([k, l]) => `<button type="button" data-shshow="${k}" aria-pressed="${BS.show === k}"${k === 'snd' && !canHear() ? ' disabled' : ''}>${l}</button>`).join('')}</div>
+      <p class="pr-ddesc"><span>${!canHear() ? 'Sound is off, so the pinyin is shown.' : BS.show === 'snd' ? 'You hear the words, with no pinyin.' : 'The pinyin is written on the cards.'}</span></p>
+      <h2 class="mg-h">What to practise</h2>
+      <div class="pr-sel">${rows.map(r => `<button type="button" class="pr-opt" data-shsel="${esc(r.id)}" aria-pressed="${BS.sel === r.id}"${r.n < BS_MIN ? ' disabled' : ''}><b>${esc(r.l)}</b><span>${r.n < BS_MIN ? (r.id === 'fav' ? 'Save a few words first' : 'Not enough words') : `${r.n} word${r.n === 1 ? '' : 's'}`}</span></button>`).join('')}<button type="button" class="pr-opt" data-sh="newlist"><b>+ New list</b><span>Pick your own words</span></button></div>
+      ${howto('shop', `
+        <p>Each customer orders one thing: a word in <b>characters</b>, a <b>sound</b> or a <b>meaning</b>. The two shelves under the shop hold the other two. Pick one card on each shelf and the panda serves the bun.</p>
+        <p>Two customers can wait at once: tap a customer to serve them first. Tap a customer who ordered a sound to hear it again. A wrong card turns red and you try again.</p>
+        <p><b>Rush:</b> points for every customer, more when you are quick and for right answers in a row. Three angry customers close the shop. <b>Calm:</b> 12 customers, no clock, stars for few mistakes.</p>
+        <p><b>On a computer:</b> keys 1–4 for the top shelf, 5–8 for the bottom one, Tab for the other customer, R to hear the sound again, Esc to pause.</p>`, 'How to play')}
+    </div>`;
+}
+function shStart() {
+  const pool = shPool(BS.sel); if (pool.length < BS_MIN) { toast('Choose at least three words.'); return; }
+  const maxU = Math.max(0, ...pool.map(v => v.unit || 0)), uni = shAll().filter(v => (v.unit || 0) <= maxU);
+  pool.forEach(v => { if (!uni.some(x => x.h === v.h)) uni.push(v); });
+  const rush = BS.mode === 'rush';
+  BS.g = { mode: BS.mode, show: canHear() ? BS.show : 'py', sel: BS.sel, pool, uni, deck: [], cust: [], act: 0, n: 0, next: [0.5, rush ? 2.8 : 0], spawned: 0, served: 0, mist: 0, score: 0, streak: 0, bestStreak: 0,
+    lives: BS_LIVES, missed: [], helped: {}, clock: 0, t: performance.now(), paused: false, over: false, t0: Date.now() };
+  GM.screen = 'shop'; shopMount();
+}
+
+/* ----- the game ----- */
+function shopMount() {
+  const G = BS.g; if (!G) return renderGames();
+  setFocus(true);
+  main.innerHTML = `<div class="bs-game" id="bs-game">
+    <div class="bs-hud"><button type="button" class="icon-btn bs-pause" data-sh="pause" aria-label="Pause">⏸</button><b>Bun Shop</b><span class="bs-lives" id="bs-lives"></span><span class="bs-streak" id="bs-streak"></span><span class="bs-sc" id="bs-sc"></span></div>
+    <div class="bs-stall${G.mode === 'calm' ? ' calm' : ''}" id="bs-stall"><div class="bs-awn"></div><div class="bs-count"></div><div class="bs-chef" id="bs-chef">${pandaSvg('idle', 'bs-panda', 'bs-panda', true)}</div>${BS_STEAM}</div>
+    <p class="bs-ord" id="bs-ord" aria-live="polite"></p>
+    <div class="bs-shelves" id="bs-shelves"></div>
+    <div class="pr-paused bs-paused" id="bs-paused" hidden><div><h2>Paused</h2><div class="card-actions"><button type="button" class="btn primary" data-sh="resume">Keep going</button><button type="button" class="btn" data-sh="quit">Close the shop</button></div></div></div></div>`;
+  G.cust.filter(c => c.state === 'wait').forEach(c => shCustEl(c, false));
+  G.cust = G.cust.filter(c => c.state === 'wait');
+  $('#bs-paused').hidden = !G.paused;
+  shHud(); shShelves();
+  document.addEventListener('keydown', shKey, true);
+  document.addEventListener('visibilitychange', shVis);
+  cancelAnimationFrame(BS.raf); G.t = performance.now(); BS.raf = requestAnimationFrame(shFrame);
+}
+function shStop() {
+  cancelAnimationFrame(BS.raf); BS.raf = 0;
+  document.removeEventListener('keydown', shKey, true);
+  document.removeEventListener('visibilitychange', shVis);
+  if (BS.g) clearTimeout(BS.g.serveT);
+  if (BS.g && view !== 'games') { BS.g = null; if (GM.screen === 'shop') GM.screen = 'menu'; }
+}
+function shVis() { if (document.hidden && BS.g) shPause(true); }
+function shPause(on) {
+  const G = BS.g; if (!G || G.over) return;
+  G.paused = !!on; const p = $('#bs-paused'); if (p) p.hidden = !G.paused;
+  if (!G.paused) G.t = performance.now(); else { clearTimeout(G.serveT); stopAudio(); }
+}
+function shHud() {
+  const G = BS.g; if (!G) return;
+  const l = $('#bs-lives'), st = $('#bs-streak'), sc = $('#bs-sc');
+  if (l) l.innerHTML = G.mode === 'rush' ? Array.from({ length: BS_LIVES }, (_, k) => `<i class="${k < G.lives ? 'on' : ''}">♥</i>`).join('') : `<span class="bs-cnt">${Math.min(G.spawned, BS_CALM_N)} / ${BS_CALM_N}</span>`;
+  if (st) { st.textContent = G.streak >= 2 ? `×${G.streak}` : ''; st.classList.toggle('on', G.streak >= 2); }
+  if (sc) sc.textContent = G.mode === 'rush' ? G.score : '';
+}
+const shAct = () => { const G = BS.g; return G && G.cust.find(c => c.id === G.act && c.state === 'wait'); };
+function shFaceHtml(c) {
+  const v = c.v, G = BS.g;
+  if (c.kind === 'hz') return `<span class="hzf bs-hz n${Math.min(3, [...v.h].length)}">${esc(v.h)}</span>`;
+  if (c.kind === 'en') return `<span class="bs-en">${esc(shMean(v))}</span>`;
+  return G.show === 'py' ? `<span class="bs-py">${esc(v.p)}</span>` : `<span class="bs-snd">${ICON}</span>`;
+}
+function shCustEl(c, enter) {
+  const st = $('#bs-stall'); if (!st) return;
+  const el = document.createElement('button'); el.type = 'button';
+  el.className = `bs-cust s${c.slot}${enter ? ' in' : ''}${c.id === BS.g.act ? ' on' : ''}`; el.dataset.shc = c.id;
+  el.setAttribute('aria-label', `${BS_NAME[c.ani]}${c.id === BS.g.act ? ', being served' : ''}`);
+  el.innerHTML = `<span class="bs-bub">${shFaceHtml(c)}${BS.g.mode === 'rush' ? '<span class="bs-pat"><i></i></span>' : ''}</span>${BS_ANI[c.ani]}`;
+  st.insertBefore(el, st.querySelector('.bs-count'));
+  c.el = el; c.barEl = el.querySelector('.bs-pat i');
+  if (c.barEl) c.barEl.style.transform = `scaleX(${Math.max(0, c.pat / c.patMax)})`;
+}
+function shArrive(slot) {
+  const G = BS.g; let v = null, opts = null, guard = 0;
+  const kind = ['hz', 'snd', 'en'][Math.floor(Math.random() * 3)], sh = { hz: ['snd', 'en'], snd: ['hz', 'en'], en: ['hz', 'snd'] }[kind];
+  while (!opts && guard++ < 30) {
+    if (!G.deck.length) G.deck = shuffle(G.pool);
+    const x = G.deck.pop();
+    if (G.cust.some(c => c.v.h === x.h) || (G.prevH === x.h && G.pool.length > 2)) continue;
+    const a = shOpts(x, sh[0], G.uni, G.show), b = a && shOpts(x, sh[1], G.uni, G.show);
+    if (a && b) { v = x; opts = [a, b]; }
+  }
+  if (!opts) { G.next[slot] = G.clock + 1; return; }
+  G.prevH = v.h; G.spawned++;
+  const rush = G.mode === 'rush', patMax = rush ? Math.max(BS_PAT_MIN, BS_PAT0 * Math.pow(BS_PAT_STEP, G.served)) * (kind === 'snd' && G.show === 'snd' ? 1.15 : 1) : 1;
+  const c = { id: ++G.n, v, kind, sh, opts, sel: [-1, -1], bad: [-1, -1], pat: patMax, patMax, slot, ani: (G.n + Math.floor(Math.random() * 4)) % 4, tries: 0, state: 'wait' };
+  // a different animal from the one already waiting
+  if (G.cust.some(o => o.ani === c.ani)) c.ani = (c.ani + 1) % 4;
+  G.cust.push(c);
+  if (!shAct()) G.act = c.id;
+  shCustEl(c, true); shHud();
+  if (G.act === c.id) { shShelves(); shAutoSay(c, 450); }
+}
+function shAutoSay(c, delay) {
+  const G = BS.g;
+  if (c.kind === 'snd' && G.show === 'snd') setTimeout(() => { if (BS.g === G && !G.paused && G.act === c.id && c.state === 'wait') { stopAudio(); speak(c.v.h); } }, delay);
+}
+function shSetAct(id) {
+  const G = BS.g, c = G.cust.find(x => x.id === id && x.state === 'wait'); if (!c) return;
+  if (G.act === id) { if (c.kind === 'snd' && G.show === 'snd') { stopAudio(); speak(c.v.h); } return; }
+  G.act = id; clearTimeout(G.serveT);
+  G.cust.forEach(x => x.el && x.el.classList.toggle('on', x.id === id));
+  shShelves(); shAutoSay(c, 120);
+}
+const BS_LBL = { hz: 'Characters', snd: 'Sound', en: 'Meaning' };
+function shShelves(note) {
+  const G = BS.g, c = shAct(), box = $('#bs-shelves'), ord = $('#bs-ord'); if (!box || !G) return;
+  if (!c) {
+    box.innerHTML = '<div class="bs-shelf bs-empty"><span>Waiting for the next customer…</span></div>';
+    if (ord && note === undefined) ord.innerHTML = '';
+    if (ord && note) ord.innerHTML = note;
+    return;
+  }
+  const lbl = f => f === 'snd' && G.show === 'py' ? 'Pinyin' : BS_LBL[f];
+  const who = BS_NAME[c.ani], v = c.v;
+  const want = c.kind === 'hz' ? `<span class="hzf">${esc(v.h)}</span>` : c.kind === 'en' ? `“${esc(shMean(v))}”` : G.show === 'py' ? `<b>${esc(v.p)}</b>` : 'this sound';
+  if (ord) ord.innerHTML = note || `${who} wants ${want}.${c.kind === 'snd' && G.show === 'snd' ? ` <span class="muted">Tap ${who.toLowerCase()} to hear it again.</span>` : ''}`;
+  box.innerHTML = c.sh.map((f, k) => `<div class="bs-shelf"><span class="ng-sub">${lbl(f)}</span><div class="bs-chips f-${f}${f === 'snd' && G.show === 'py' ? ' f-py' : ''}">${c.opts[k].o.map((x, i) => `<button type="button" class="bs-chip${c.sel[k] === i ? ' on' : ''}${c.bad[k] === i ? ' bad' : ''}${c.ok ? (i === c.opts[k].ci ? ' good' : '') : ''}" data-shs="${k}:${i}"${c.bad[k] === i ? ' disabled' : ''} aria-label="${f === 'snd' && G.show === 'snd' ? `Sound ${i + 1}` : esc(f === 'hz' ? x.h : f === 'snd' ? x.p : shMean(x))}">${shChip(x, f)}</button>`).join('')}</div></div>`).join('');
+}
+function shChip(x, f) {
+  if (f === 'hz') return `<span class="hzf n${Math.min(3, [...x.h].length)}">${esc(x.h)}</span>`;
+  if (f === 'snd') return BS.g.show === 'py' ? `<span class="bs-cpy${x.p.length > 7 ? ' l2' : x.p.length > 5 ? ' l1' : ''}">${esc(x.p)}</span>` : ICON;
+  return esc(shMean(x));
+}
+function shPick(k, i) {
+  const G = BS.g, c = shAct(); if (!G || G.paused || G.over || !c || c.ok) return;
+  const f = c.sh[k], x = c.opts[k].o[i]; if (!x || c.bad[k] === i) return;
+  if (f === 'snd' && G.show === 'snd') { stopAudio(); speak(x.h); }
+  c.sel[k] = i; shShelves();
+  clearTimeout(G.serveT);
+  // both shelves chosen: serve (after a sound card, first let it play)
+  if (c.sel[0] >= 0 && c.sel[1] >= 0) G.serveT = setTimeout(() => shServe(c), f === 'snd' && G.show === 'snd' ? 1000 : 220);
+}
+function shTrio(v) { return `<span class="hzf">${esc(v.h)}</span> ${colorPy(v.p)} · ${esc(shMean(v))}`; }
+function shServe(c) {
+  const G = BS.g; if (!G || G.paused || G.over || c.state !== 'wait' || G.act !== c.id) return;
+  const ok = c.sel[0] === c.opts[0].ci && c.sel[1] === c.opts[1].ci;
+  if (ok) {
+    G.served++; G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak);
+    const pts = Math.round((100 + (G.mode === 'rush' ? Math.round(60 * Math.max(0, c.pat) / c.patMax) : 0) + (c.tries ? 0 : 20)) * (1 + Math.min(G.streak - 1, 10) * 0.1));
+    G.score += pts;
+    sfx('ok', 0, 2 ** (Math.min(G.streak - 1, 7) / 12)); if (G.streak % 5 === 0) sfx('star', 0.22);
+    shBun(c); shPts(c, `+${G.mode === 'rush' ? pts : '包'}`); shChef('yay');
+    if (canHear()) setTimeout(() => { if (BS.g === G && !G.paused) { stopAudio(); speak(c.v.h); } }, 300);
+    shHelp(c.v);
+    shLeave(c, 'ok', `<span class="bs-good">✓</span> ${shTrio(c.v)}`);
+  } else {
+    G.mist++; G.streak = 0; c.tries++;
+    if (!G.missed.includes(c.v.h)) G.missed.push(c.v.h);
+    sfx('bad'); shChef('worried');
+    [0, 1].forEach(k => { if (c.sel[k] !== c.opts[k].ci) { c.bad[k] = c.sel[k]; c.sel[k] = -1; } });
+    if (c.el) { c.el.classList.remove('nope'); void c.el.offsetWidth; c.el.classList.add('nope'); }
+    if (G.mode === 'rush') c.pat -= 0.3 * c.patMax;
+    if (G.mode === 'calm' && c.tries >= 2) {
+      c.ok = true; c.sel = [c.opts[0].ci, c.opts[1].ci]; shShelves(`Here it is: ${shTrio(c.v)}`);
+      setTimeout(() => { if (BS.g === G) shLeave(c, 'meh', `It was ${shTrio(c.v)}`); }, 1600);
+    } else shShelves(`<span class="bs-bad">Not quite.</span> The red card is wrong, try again.`);
+  }
+  shHud();
+}
+// a customer leaves: happy (ok), after help (meh) or angry (bad)
+function shLeave(c, how, note) {
+  const G = BS.g; c.state = 'out'; clearTimeout(G.serveT);
+  if (c.el) { const m = c.el.querySelector('.bs-bub'); if (m && how === 'ok') m.innerHTML = '<span class="hzf bs-hz n2">谢谢！</span>'; c.el.classList.remove('in', 'on', 'nope'); c.el.classList.add('out-' + how); }
+  const el = c.el; setTimeout(() => { if (el) el.remove(); }, 900);
+  G.cust = G.cust.filter(x => x !== c);
+  G.next[c.slot] = G.clock + (G.mode === 'rush' ? 0.9 + Math.random() * 1.3 : 1.1);
+  if (G.act === c.id) { const nx = G.cust.filter(x => x.state === 'wait').sort((a, b) => a.pat - b.pat)[0]; G.act = nx ? nx.id : 0; if (nx) { nx.el && nx.el.classList.add('on'); shAutoSay(nx, 700); } }
+  const keep = note;
+  shShelves(keep);
+  // with a next customer in front of you, the note about the last one stays a moment, then the order shows
+  if (shAct()) { const id = G.act; setTimeout(() => { if (BS.g === G && G.act === id && shAct()) shShelves(); }, 1500); }
+  const done = G.mode === 'rush' ? G.lives <= 0 : G.spawned >= BS_CALM_N && !G.cust.length;
+  if (done) { G.over = true; setTimeout(() => { if (BS.g === G) shEnd(); }, 1300); }
+}
+function shAngry(c) {
+  const G = BS.g; G.lives--; G.streak = 0; sfx('hurt', 0, 1, true);
+  if (!G.missed.includes(c.v.h)) G.missed.push(c.v.h);
+  shHud(); shLeave(c, 'bad', `${BS_NAME[c.ani]} wanted ${shTrio(c.v)}.`);
+}
+function shChef(mood) {
+  const p = $('#bs-panda'); if (!p) return;
+  setMood(p, mood); p.classList.remove('jump', 'shake'); void p.getBoundingClientRect(); p.classList.add(mood === 'yay' ? 'jump' : 'shake');
+  clearTimeout(shChef.t); shChef.t = setTimeout(() => { const q = $('#bs-panda'); if (q) setMood(q, 'idle'); }, 900);
+}
+const shReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// a steamed bun flies from the steamer to the customer
+function shBun(c) {
+  const st = $('#bs-stall'), from = st && st.querySelector('.bs-steam'), to = c.el && c.el.querySelector('.bs-bub'); if (!st || !from || !to || shReduced()) return;
+  const r0 = st.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  const x0 = a.left - r0.left + a.width / 2 - 14, y0 = a.top - r0.top + a.height * 0.35, dx = b.left - r0.left + b.width / 2 - 14 - x0, dy = b.bottom - r0.top - 6 - y0;
+  const bun = document.createElement('i'); bun.className = 'bs-bun'; bun.style.left = x0 + 'px'; bun.style.top = y0 + 'px'; st.appendChild(bun);
+  const an = bun.animate([{ transform: 'translate(0,0) scale(.5)', opacity: 0 }, { transform: `translate(${dx * 0.5}px,${dy - 70}px) scale(1.1) rotate(-12deg)`, opacity: 1, offset: 0.5 }, { transform: `translate(${dx}px,${dy}px) scale(.9) rotate(8deg)`, opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.3,.7,.4,1)' });
+  an.onfinish = () => bun.remove();
+}
+function shPts(c, t) {
+  if (!c.el) return; const p = document.createElement('span'); p.className = 'bs-pts'; p.textContent = t; c.el.appendChild(p);
+}
+// a right serve helps the word a little, once per game and never up to "known" (games alone don't make a word known)
+function shHelp(v) {
+  const G = BS.g; if (G.helped[v.h]) return; G.helped[v.h] = 1;
+  const st = (S.cards || {})[v.h]; if (st && st.s !== undefined && st.s < 3) { st.s = Math.min(3, st.s + 1); st.at = Date.now(); }
+  [...v.h].forEach(c => runHelp(c));
+}
+/* ----- the loop: patience runs on the game clock, so pausing stops it ----- */
+function shFrame(now) {
+  const G = BS.g; if (!G || !$('#bs-game')) { BS.raf = 0; return; }
+  if (!G.paused && !G.over && (!$('#modal').hidden || document.body.classList.contains('drawer-open') || TUT.on)) shPause(true);
+  const dt = Math.min(0.05, Math.max(0, (now - G.t) / 1000)); G.t = now;
+  if (!G.paused && !G.over) shStep(G, dt);
+  BS.raf = requestAnimationFrame(shFrame);
+}
+function shStep(G, dt) {
+  G.clock += dt;
+  if (G.mode === 'rush') { for (let s = 0; s < 2; s++) if (!G.cust.some(c => c.slot === s) && G.clock >= G.next[s]) shArrive(s); }
+  else if (!G.cust.length && G.spawned < BS_CALM_N && G.clock >= Math.max(G.next[0], G.next[1])) shArrive(G.spawned % 2);
+  if (G.mode !== 'rush') return;
+  for (const c of G.cust.slice()) {
+    if (c.state !== 'wait') continue;
+    c.pat -= dt;
+    const f = Math.max(0, c.pat / c.patMax);
+    if (c.barEl) { c.barEl.style.transform = `scaleX(${f.toFixed(3)})`; const low = f < 0.3; if (low !== c.low) { c.low = low; c.barEl.classList.toggle('low', low); c.el && c.el.classList.toggle('cross', low); } }
+    if (c.pat <= 0) shAngry(c);
+    if (G.over) break;
+  }
+}
+function shKey(e) {
+  const G = BS.g; if (!G || view !== 'games' || !$('#bs-game')) return;
+  if (!$('#modal').hidden || TUT.on) return;
+  const k = e.key;
+  if (k === 'Escape' || k === 'p' || k === 'P') { e.preventDefault(); return shPause(!G.paused); }
+  if (G.paused) return;
+  if (/^[1-8]$/.test(k)) { e.preventDefault(); const n = +k - 1; return shPick(n < 4 ? 0 : 1, n % 4); }
+  if (k === 'Tab') { e.preventDefault(); const w = G.cust.filter(c => c.state === 'wait'); if (w.length > 1) { const i = w.findIndex(c => c.id === G.act); shSetAct(w[(i + 1) % w.length].id); } return; }
+  if (k === 'r' || k === 'R' || k === ' ') { const c = shAct(); if (c) { e.preventDefault(); const say = c.kind === 'snd' ? c.v.h : null; if (say && canHear()) { stopAudio(); speak(say); } } }
+}
+/* ----- the end ----- */
+function shEnd() {
+  const G = BS.g; if (!G) return;
+  shStop(); G.over = true;
+  const rec = shRec(); rec.plays = (rec.plays || 0) + 1;
+  const prev = rec.best[G.mode] || 0, isBest = G.mode === 'rush' && G.score > prev;
+  if (isBest) rec.best.rush = G.score;
+  save(); sfx(isBest && prev ? 'record' : 'end', 0, 1, true); gcEvent('shop-played');
+  const words = G.missed.map(h => G.pool.find(v => v.h === h) || VALL[h]).filter(Boolean);
+  BS.last = { mode: G.mode, score: G.score, best: Math.max(prev, G.score), isBest: isBest && prev > 0, served: G.served, mist: G.mist, bestStreak: G.bestStreak, words, secs: Math.round((Date.now() - G.t0) / 1000) };
+  BS.g = null; GM.screen = 'shopover'; setFocus(false); shopOver();
+}
+function shopOver() {
+  const L = BS.last, rush = L.mode === 'rush', stars = L.mist === 0 ? 3 : L.mist <= 2 ? 2 : 1, t = `${Math.floor(L.secs / 60)}:${String(L.secs % 60).padStart(2, '0')}`;
+  main.innerHTML = `<div class="sess-head"><button type="button" class="link" data-gm="menu">← Games</button><b>Bun Shop</b></div>
+    <div class="pr-over">${pandaSvg(L.served ? 'yay' : 'idle', 'pr-over-panda bob')}<div>
+      <h1 class="view-title">${rush ? (L.isBest ? 'New best score!' : 'The shop is closed') : 'Everyone served!'}</h1>
+      ${rush ? `<p class="pr-big">${L.score}</p>` : `<p class="bs-stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></p>`}
+      <p class="muted">${L.served} served · ${L.mist} mistake${L.mist === 1 ? '' : 's'}${rush ? ` · best streak ${L.bestStreak} · your best ${L.best}` : ''} · ${t}</p>
+      ${L.words.length ? `<div class="pr-missed"><b>Words to practise</b><div class="bs-miss">${L.words.map(v => `<div><span class="hzf">${esc(v.h)}</span><em>${colorPy(v.p)}</em><span>${esc(shMean(v))}</span></div>`).join('')}</div></div>` : ''}
+      <div class="card-actions"><button type="button" class="btn primary" data-sh="again">Play again</button>${L.words.length ? '<button type="button" class="btn" data-sh="learn">Practise these in Learn</button>' : ''}<button type="button" class="btn" data-sh="setup">Other words</button><button type="button" class="btn" data-gm="menu">Games</button></div>
+    </div></div>`;
+}
+/* ----- buttons ----- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-sh],[data-shs],[data-shc],[data-shsel],[data-shmode],[data-shshow]'); if (!t) return;
+  const d = t.dataset;
+  if (d.shs) { const [k, i] = d.shs.split(':').map(Number); return shPick(k, i); }
+  if (d.shc) return shSetAct(+d.shc);
+  if (d.shsel) { BS.sel = d.shsel; return shopSetup(); }
+  if (d.shmode) { BS.mode = shOpt().m = d.shmode; save(); return shopSetup(); }
+  if (d.shshow) { BS.show = shOpt().s = d.shshow; save(); return shopSetup(); }
+  const a = d.sh;
+  if (a === 'start' || a === 'again') return shStart();
+  if (a === 'setup') { GM.screen = 'shopset'; return shopSetup(); }
+  if (a === 'newlist') return openListEdit(null);
+  if (a === 'pause') return shPause(true);
+  if (a === 'resume') return shPause(false);
+  if (a === 'quit') { const G = BS.g; if (G) { G.over = true; G.paused = false; shEnd(); } return; }
+  if (a === 'learn' && BS.last && BS.last.words.length) return wWeakStart(0, BS.last.words.slice(0, 20));
+});
 
 /* ================= Daily practice ================= */
 // A short round every day (6–12 questions) with what you are starting to forget:
@@ -10775,7 +11297,7 @@ const SY_RULES = {
   settings: (b, l, r, lN) => syMap(b, l, r, (bb, x, y) => syPick(bb, x, y, lN)),
   daily: (b, l, r) => { l = l || {}; r = r || {}; b = b || {}; return { ...r, ...l, days: [...new Set([...(l.days || []), ...(r.days || [])])].sort().slice(-120), best: syMax(l.best, r.best), total: syCnt(b.total, l.total, r.total) }; },
   games: (b, l, r, lN) => syMap(b, l, r, (bb, x, y, k) => {
-    if (k !== 'run' || !x || !y) return syGen(bb, x, y, lN);
+    if ((k !== 'run' && k !== 'shop') || !x || !y) return syGen(bb, x, y, lN);   // shop (1.4.0): best scores and plays like Panda Run
     bb = bb || {}; const o = syGen(bb, x, y, lN), best = {}, runs = {};
     new Set([...Object.keys(x.best || {}), ...Object.keys(y.best || {})]).forEach(d => {
       const a = (x.best || {})[d] || 0, c = (y.best || {})[d] || 0; best[d] = Math.max(a, c);
@@ -11267,7 +11789,7 @@ function wlSave() {
   S.wlists[id] = { n: nm.slice(0, 40), w: e.w, at: Date.now() };
   S.wlistOn = id; save(); WLS.edit = null;
   closeModal(); toast(`Saved. Words now uses “${nm.slice(0, 40)}”.`);
-  if (view === 'characters') { C.screen = 'menu'; renderChars(); } else if (view === 'writing') renderWriting();
+  if (view === 'characters') { C.screen = 'menu'; renderChars(); } else if (view === 'writing') renderWriting(); else if (view === 'games' && GM.screen === 'shopset') shopSetup();
 }
 document.addEventListener('input', e => {
   if (e.target.id === 'wl-find') { WLS.q = e.target.value; wlPick(); }
