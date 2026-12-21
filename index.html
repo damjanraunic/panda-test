@@ -220,6 +220,12 @@ select.in{font-family:var(--hz),var(--ui);padding-right:28px}
 .empty{color:var(--muted);text-align:center;padding:30px 0}
 .list-head{display:flex;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 .list-head .in{flex:1 1 260px;font-family:var(--ui);font-size:16px}
+/* 1.5.0: a word's row is one target (it opens the word) */
+.wl tr.wl-r{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .12s}
+@media (hover:hover){.wl tr.wl-r:hover{background:var(--line)}}
+.wl tr.wl-r:active{background:var(--line-2)}
+.wl tr.wl-grp th{padding:18px 6px 6px;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:0;text-transform:none;border-bottom:1.5px solid var(--line-2)}
+.wl-seg{margin-left:auto}
 .table-wrap{overflow-x:auto}
 table.wl{width:100%;border-collapse:collapse;font-size:16px}
 .wl th{text-align:left;font-weight:500;color:var(--muted);font-size:13px;padding:6px;border-bottom:1px solid var(--line-2)}
@@ -576,6 +582,7 @@ td.favc{width:34px;padding:2px}
 .nm-in{max-width:240px;flex:1 1 160px;font-family:var(--ui)}
 .wl-name{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px}
 .wl-name .nm-in{max-width:none}
+.wl-inst{margin:16px 0 4px;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:var(--r)}.wl-inst p{margin:6px 0}.wl-h{font-size:17px;margin:0 0 2px}.wl-go{justify-content:flex-end;flex-wrap:wrap}
 .set-line .nm-in{max-width:220px}
 .sh-box{max-width:520px}
 .sh-name{display:flex;align-items:center;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
@@ -625,7 +632,7 @@ button.gm-card{cursor:pointer}
 button.gm-card:hover{border-color:var(--jade)}
 .gm-run{border:2px solid var(--jade)}
 .gm-off{opacity:.7}
-.gm-art{width:110px;height:82px;flex:none;border-radius:var(--r)}
+.gm-art{width:110px;height:82px;flex:none;border-radius:var(--r);overflow:hidden}
 .gm-ct{display:flex;flex-direction:column;gap:3px;min-width:0}
 .gm-ct b{font-size:18px}
 .gm-ct span{font-size:14px;color:var(--muted)}
@@ -743,7 +750,7 @@ button.gm-card:hover{border-color:var(--jade)}
 .in-pc{display:flex;gap:16px;align-items:flex-start}.in-qr{width:132px;height:132px;flex:none;border-radius:8px;border:1px solid var(--line)}.in-pc p{margin-top:0}
 @media (max-width:520px){.in-pc{flex-direction:column;align-items:center}}
 .vwarn{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-12px);opacity:0;transition:opacity .25s,transform .25s;z-index:950;width:min(440px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:2px solid var(--line-2);border-radius:var(--r);padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-family:var(--ui);font-size:16px}
-.vwarn.on{opacity:1;transform:translate(-50%,0)}.vwarn p{margin:0 0 6px}.vw-more{margin:4px 0 8px;font-size:14px}.vw-more ul{margin:6px 0 0;padding-left:1.2em}.vw-act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.vwarn.on{opacity:1;transform:translate(-50%,0)}.vwarn-mini{width:auto;max-width:calc(100vw - 24px);padding:7px 14px;border-radius:999px;font-size:14px;cursor:pointer}.vwarn-mini .vw-mini{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vwarn p{margin:0 0 6px}.vw-more{margin:4px 0 8px;font-size:14px}.vw-more ul{margin:6px 0 0;padding-left:1.2em}.vw-act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .skip-l.vw-hl{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
 .vdl{margin:8px 0}.vdl p{margin:6px 0 0}
 .tut-dim{position:fixed;inset:0;width:100%;height:100%}
@@ -752,6 +759,19 @@ button.gm-card:hover{border-color:var(--jade)}
 .tut-bub{font-family:var(--ui);position:fixed;left:0;top:0;width:min(360px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border-radius:var(--r);padding:14px 16px 12px;pointer-events:auto;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s,left .35s ease,top .35s ease}
 .tut-bub.wait{visibility:hidden;transition:none}
 .tut-bub.in{opacity:1;transform:none}
+/* 1.5.0: the tour's finger and its timer bar */
+.tut-fing{position:fixed;left:50%;top:60%;width:40px;height:47px;margin:-2px 0 0 -12px;z-index:2;opacity:0;pointer-events:none;transition:left .8s cubic-bezier(.45,.05,.3,1),top .8s cubic-bezier(.45,.05,.3,1),opacity .3s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.tut-fing.on{opacity:1}.tut-fing svg{width:100%;height:100%;display:block;transform-origin:30% 10%}
+.tut-fing.tap svg{animation:tutTap .45s ease-out}
+.tut-rip{position:absolute;left:12px;top:2px;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #E0604F;opacity:0}
+.tut-fing.tap .tut-rip{animation:tutRip .6s ease-out}
+@keyframes tutTap{0%,100%{transform:none}40%{transform:scale(.86) translateY(3px)}}
+@keyframes tutRip{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
+.tut-prog{display:block;height:3px;margin:10px -4px -4px;background:var(--line);border-radius:2px;overflow:hidden}.tut-prog i{display:block;height:100%;width:0;background:var(--red)}
+[data-style="cute"] .tut-prog i{background:var(--pri)}
+.tut.paused .tut-prog i{animation-play-state:paused!important}
+@keyframes tutProg{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.tut-fing{transition:opacity .3s}.tut-fing.tap svg,.tut-fing.tap .tut-rip{animation:none}}
 .tut-arr{position:absolute;width:16px;height:16px;background:var(--surface);transform:translateX(-50%) rotate(45deg);display:none}
 .tut-bub[data-side="top"] .tut-arr{display:block;top:-8px;animation:tutBobUp 1.2s ease-in-out infinite}
 .tut-bub[data-side="bottom"] .tut-arr{display:block;bottom:-8px;animation:tutBobDn 1.2s ease-in-out infinite}
@@ -911,7 +931,7 @@ details.howto>summary,details.more>summary,.ln-ctx>summary,.msg-more summary,.pa
 @media (max-width:420px){.pr-dseg button{font-size:13px}}
 .pr-ddesc{display:flex;align-items:center;gap:10px;color:var(--muted);margin:8px 0 16px;min-height:28px}.pr-ddesc .monk{width:36px;height:36px;flex:none}
 /* Classic, dark: the panda keeps its ink-and-paper colours on a light round card */
-:root[data-theme="dark"]:not([data-style="cute"]) svg.panda{--ink:#1B1A17;--paper:#F3EEE3;--red:#A8281C;background:radial-gradient(circle closest-side,#ECE5D6 0 97%,transparent 100%)}
+:root[data-theme="dark"]:not([data-style="cute"]) svg.panda{--ink:#1B1A17;--paper:#F3EEE3;--red:#A8281C}
 .qs-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;margin:0 0 6px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);border-radius:var(--r);cursor:pointer;font:inherit}
 .qs-card:hover{border-color:var(--ink)}.qs-card .qs-pd{width:40px;height:40px;flex:none}.qs-card .qs-l{flex:1;display:flex;flex-direction:column;gap:2px}.qs-card small{color:var(--muted);font-size:13px}.qs-card .qs-go{font-size:24px;color:var(--muted);line-height:1}
 [data-style="cute"] .qs-card{border-width:2px;background:var(--card)}
@@ -1353,6 +1373,11 @@ html.sw-drag,html.sw-drag body{overflow-x:hidden}
   .wl td:nth-child(5){grid-column:3;grid-row:3;font-size:12px}
   .wl td:nth-child(6){grid-column:4;grid-row:1 / span 2;justify-self:end}
   .wl td:nth-child(7){grid-column:3 / span 2;grid-row:3;justify-self:end;font-size:12px}
+  /* 1.5.0 By lesson: no "Where" cell (the group heading says it) */
+  .wl-byl td:nth-child(5){grid-column:4;grid-row:1 / span 2;justify-self:end;font-size:inherit}
+  .wl-byl td:nth-child(6){grid-column:3 / span 2;grid-row:3;justify-self:end;font-size:12px}
+  .wl tr.wl-grp{display:block;padding:16px 0 4px;border-bottom:1.5px solid var(--line-2)}
+  .wl tr.wl-grp th{display:block;padding:0;border:0}
 }
 @media (max-width:420px){.lp-tr:has(.msg-btn.unread) .streak span{display:none}}
 .sh-prev{min-height:120px;display:flex;align-items:center;justify-content:center}
@@ -1411,6 +1436,15 @@ body.lesson main{bottom:var(--kb,0px)}
 /* the living panda: blinks, looks at your answer */
 .panda .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.5s var(--bd,0s) infinite}
 .panda .pp{transform:translate(var(--lx,0px),var(--ly,0px));transition:transform .3s}
+/* 1.5.0: the panda reacts to a tap */
+@media (hover:hover){svg.panda{cursor:pointer}}
+svg.panda.pd-hop{animation:pd-hop .6s cubic-bezier(.3,.7,.4,1)}
+svg.panda.pd-wig{animation:pd-wig .7s ease-in-out}
+svg.panda.pd-love{animation:pd-love .7s ease-out}
+@keyframes pd-hop{0%{transform:translateY(0) scale(1)}18%{transform:translateY(2px) scale(1.06,.92)}50%{transform:translateY(-16%) scale(.96,1.05)}80%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+@keyframes pd-wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}}
+@keyframes pd-love{0%{transform:scale(1)}35%{transform:scale(1.12)}60%{transform:scale(.97)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){svg.panda.pd-hop,svg.panda.pd-wig,svg.panda.pd-love{animation:none}}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
 /* a level you just finished: the tile soaks up the ink (Classic) or the coin spins (Cute) */
 @keyframes inkfill{from{clip-path:circle(0% at 50% 55%)}to{clip-path:circle(80% at 50% 55%)}}
@@ -2173,7 +2207,7 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
     <header class="mtop" id="mtop"></header>
     <nav class="subtabs" id="subtabs" aria-label="Pages" hidden></nav>
     <main id="main"></main>
-    <footer><span id="voice-note"></span><span id="sy-foot">Progress is saved in this browser only.</span><button type="button" class="link" data-report>Found a mistake?</button><button type="button" class="link" data-notes>v1.4.0</button><button type="button" class="link" data-about>About</button></footer>
+    <footer><span id="voice-note"></span><span id="sy-foot">Progress is saved in this browser only.</span><button type="button" class="link" data-report>Found a mistake?</button><button type="button" class="link" data-notes>v1.5.0</button><button type="button" class="link" data-about>About</button></footer>
   </div>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
@@ -4329,9 +4363,11 @@ const strokeData = c => strokesReady().then(() => STROKES[c] || null);
 setTimeout(() => strokesReady().catch(() => { /* offline: tried again when needed */ }), 600);
 // Saved data has a version (1.3.0): each step brings older data up to date, at start and when a backup is loaded.
 // Synced copies need nothing: both sides keep every key they don't know, and dataV merges as the larger number.
-const DATA_V = 1;
+const DATA_V = 2;
 const MIGRATE = [
   /* 0 → 1 (1.3.0): nothing to convert; words and characters may now carry l (the long review step) */ d => d,
+  /* 1 → 2 (1.5.0): Bamboo green is the style for new learners; anyone who never picked a style had Classic and keeps it */
+  d => { if (d.settings && typeof d.settings === 'object' && !d.settings.style) d.settings.style = 'classic'; return d; },
 ];
 function migrate(d) {
   if (!d || typeof d !== 'object') return d;
@@ -4340,8 +4376,9 @@ function migrate(d) {
   if (!(+d.dataV >= DATA_V)) d.dataV = DATA_V;
   return d;
 }
+if (!S.seenVersion && !S.dataV) S.dataV = DATA_V;   // a new learner (never opened the app): nothing to bring up to date
 S = migrate(S);
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } syTouch(); };
+const save =() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } syTouch(); };
 // Layout: a side column with the five tabs on computers, a tab bar at the bottom on phones. There is no header.
 // "sess"   = an exercise is running: the page tabs hide, and on phones the tab bar too.
 // "lesson" = a Learn level: full screen, with the action bar fixed at the bottom.
@@ -4613,6 +4650,10 @@ const SFX_P = {
   life: (c, t) => { [660, 880, 1100].forEach((f, k) => sfxTone(c, t + k * 0.07, f, f, 0.12, 'sine', 0.07)); },
   splat: (c, t) => { sfxNoise(c, t, 0.32, 500, 0.2); sfxTone(c, t, 140, 60, 0.3, 'sine', 0.12); },
   listen: (c, t) => { sfxTone(c, t, 784, 784, 0.2, 'sine', 0.08); sfxTone(c, t + 0.16, 1175, 1175, 0.32, 'sine', 0.08); },
+  // 1.5.0: the panda when you tap it (soft and short, under the voice)
+  pdHop: (c, t) => { sfxTone(c, t, 520, 1040, 0.13, 'sine', 0.06); sfxTone(c, t + 0.14, 780, 620, 0.1, 'sine', 0.04); },
+  pdWave: (c, t) => { sfxTone(c, t, 880, 880, 0.08, 'sine', 0.05); sfxTone(c, t + 0.09, 1175, 1175, 0.12, 'sine', 0.05); },
+  pdLove: (c, t) => { sfxTone(c, t, 660, 990, 0.12, 'sine', 0.05); sfxTone(c, t + 0.12, 1320, 1320, 0.2, 'sine', 0.045); },
   record: (c, t) => { [523, 659, 784, 1047, 784, 1047].forEach((f, k) => sfxTone(c, t + k * 0.11, f, f, k === 5 ? 0.4 : 0.16, 'triangle', 0.07)); }
 };
 // The app's own sounds (S19, made with devtools/sfx_make.py): short recordings in SFX_FILES, decoded once.
@@ -4648,7 +4689,8 @@ function sfx(name, delay = 0, rate = 1, synth = false) {
 // A new style is only a new palette in the CSS (:root[data-style="…"]) plus a line in STYLES and THEME_C.
 const themeOf = () => (S.settings && S.settings.theme) || 'light';
 // Sweet pink ('pink') is Bamboo green's shapes and layout with its own palette and extras: html gets data-style="cute" and data-tone="pink"
-const styleOf = () => { const s = S.settings && S.settings.style; return s === 'cute' || s === 'pink' ? s : 'classic'; };
+// 1.5.0: no style saved = a new learner = Bamboo green (older data without a style is given Classic in MIGRATE)
+const styleOf = () => { const s = S.settings && S.settings.style; return s === 'classic' || s === 'pink' ? s : 'cute'; };
 const isCute = () => styleOf() !== 'classic';
 const isPink = () => styleOf() === 'pink';
 const THEME_C = { classic: ['#F3EEE3', '#22201C'], cute: ['#FFF6EA', '#1B2421'], pink: ['#FFF0F5', '#261C21'] };   // browser bar colour: light, dark
@@ -4663,7 +4705,7 @@ function applyTheme() {
 }
 applyTheme();
 const THEMES = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Like my device']];
-const STYLES = [['classic', 'Classic'], ['cute', 'Bamboo green'], ['pink', 'Sweet pink']];
+const STYLES = [['cute', 'Bamboo green'], ['classic', 'Classic'], ['pink', 'Sweet pink']];
 const styleSeg = () => `<div class="seg" role="group" aria-label="Style">${STYLES.map(([v, l]) => `<button type="button" aria-pressed="${styleOf() === v}" data-setstyle="${v}">${l}</button>`).join('')}</div>`;
 // redraw what is on screen in the new style (not in the middle of an exercise: it gets the new colours from the CSS)
 function restyle() {
@@ -4672,7 +4714,7 @@ function restyle() {
   if (!b.contains('sess') && !b.contains('lesson') && VIEWS[view]) VIEWS[view]();
   if (typeof spRefresh === 'function') spRefresh();
 }
-function setStyle(v) { S.settings.style = v === 'cute' || v === 'pink' ? v : 'classic'; save(); applyTheme(); $$('[data-setstyle]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setstyle === S.settings.style))); restyle(); }
+function setStyle(v) { S.settings.style = v === 'classic' || v === 'pink' ? v : 'cute'; save(); applyTheme(); $$('[data-setstyle]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setstyle === S.settings.style))); restyle(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-setstyle]'); if (b) setStyle(b.dataset.setstyle); });
 // Character size: "Larger" makes the Chinese text in lessons and exercises 20% bigger (rules made once from the stylesheet; big display characters stay)
 const zhSeg = () => `<div class="seg" role="group" aria-label="Character size">${[['n', 'Normal'], ['lg', 'Larger']].map(([v, l]) => `<button type="button" aria-pressed="${(S.settings.zhSize || 'n') === v}" data-setzh="${v}">${l}</button>`).join('')}</div>`;
@@ -5151,13 +5193,31 @@ function cHandle(act) {
   else if (act === 'new') startSession();
   else if (act === 'redo') startSession(C._missedList);
 }
+// 1.5.0: the whole row opens the word (the heart and the speaker keep their own job); "By lesson" groups the words under their text (remembered)
+const WL_TAGS = [['', ''], ['sup', 'Exercise book'], ['ext', 'Vocabulary extension'], ['name', 'Names'], ['ph', 'Phrases']];
+const wlByLesson = () => (S.settings || {}).wlGroup === 'lesson';
+function wlRow(v, where) {
+  const s = S.cards[v.h];
+  return `<tr class="wl-r" data-wrow="${esc(v.h)}"><td class="favc">${favBtn(wordFav(v))}</td><td class="hz"><button type="button" class="wl-hz" data-wordopen="${esc(v.h)}" title="Show how it’s written">${esc(v.h)}</button></td><td class="pyc">${colorPy(v.p)}</td><td>${esc(v.e)}</td>${where ? `<td class="muted small">${metaLine(v)}</td>` : ''}<td>${sayBtn(v.h, 'sm')}</td><td class="small"><span class="wdot wb${wBand(v.h)}" title="${W_BAND[wBand(v.h)]}"></span>${s ? `<span class="ok-l">${s.ok}✓</span> <span class="bad-l">${s.bad}✗</span>` : '<span class="muted">—</span>'}</td></tr>`;
+}
+function wlGrouped(rows) {
+  const ti = t => Math.max(0, WL_TAGS.findIndex(x => x[0] === t)), lk = u => u.split('.').map(Number);
+  const sorted = rows.map((v, i) => ({ v, i })).sort((a, b) => { const x = lk(a.v.u), y = lk(b.v.u); return (x[0] - y[0]) || ((x[1] || 0) - (y[1] || 0)) || (ti(a.v.tag) - ti(b.v.tag)) || (a.i - b.i); });
+  let last = '', out = '';
+  for (const { v } of sorted) {
+    const k = v.u + '|' + ti(v.tag);
+    if (k !== last) { last = k; const t = WL_TAGS[ti(v.tag)][1]; out += `<tr class="wl-grp"><th colspan="6" scope="colgroup">${v.u === '0' ? 'Unit 0' : 'Text ' + esc(v.u)}${t ? `<span class="muted"> · ${t}</span>` : ''}</th></tr>`; }
+    out += wlRow(v, false);
+  }
+  return out;
+}
 function renderList() {
   const st = $('#c-stage'); const list = deck();
-  const q = C.search.trim().toLowerCase();
+  const q = C.search.trim().toLowerCase(), byL = wlByLesson();
   const rows = list.filter(v => !q || v.h.includes(q) || v.e.toLowerCase().includes(q) || normPy(v.p, false).includes(normPy(q, false)));
-  st.innerHTML = `<div class="list-head"><input id="c-search" class="in" type="search" placeholder="Search: 学, xue or study" value="${esc(C.search)}" aria-label="Search"><span class="muted">${rows.length} items</span></div>
-    <div class="table-wrap"><table class="wl"><thead><tr><th><span class="sr">Favourite</span></th><th>Chinese</th><th>Pinyin</th><th>English</th><th>Where</th><th><span class="sr">Audio</span></th><th>Your record</th></tr></thead><tbody>
-    ${rows.map(v => { const s = S.cards[v.h]; return `<tr><td class="favc">${favBtn(wordFav(v))}</td><td class="hz"><button type="button" class="wl-hz" data-wordopen="${esc(v.h)}" title="Show how it’s written">${esc(v.h)}</button></td><td class="pyc">${colorPy(v.p)}</td><td>${esc(v.e)}</td><td class="muted small">${metaLine(v)}</td><td>${sayBtn(v.h, 'sm')}</td><td class="small"><span class="wdot wb${wBand(v.h)}" title="${W_BAND[wBand(v.h)]}"></span>${s ? `<span class="ok-l">${s.ok}✓</span> <span class="bad-l">${s.bad}✗</span>` : '<span class="muted">—</span>'}</td></tr>`; }).join('')}
+  st.innerHTML = `<div class="list-head"><input id="c-search" class="in" type="search" placeholder="Search: 学, xue or study" value="${esc(C.search)}" aria-label="Search"><span class="muted">${rows.length} items</span><div class="seg wl-seg" role="group" aria-label="Show the words"><button type="button" data-wlgroup="all" aria-pressed="${!byL}">All</button><button type="button" data-wlgroup="lesson" aria-pressed="${byL}">By lesson</button></div></div>
+    <div class="table-wrap"><table class="wl${byL ? ' wl-byl' : ''}"><thead><tr><th><span class="sr">Favourite</span></th><th>Chinese</th><th>Pinyin</th><th>English</th>${byL ? '' : '<th>Where</th>'}<th><span class="sr">Audio</span></th><th>Your record</th></tr></thead><tbody>
+    ${byL ? wlGrouped(rows) : rows.map(v => wlRow(v, true)).join('')}
     </tbody></table></div>`;
   const si = $('#c-search');
   si.addEventListener('input', () => { C.search = si.value; const pos = si.selectionStart; renderList(); const n = $('#c-search'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { /* noop */ } });
@@ -6008,21 +6068,48 @@ function pandaCute(mood, sprig = true) {
     + (isPink() ? PINK_BOW : '')
     + (sprig && !extra && !isPink() ? '<rect x="168" y="112" width="10" height="70" rx="5" fill="#5FAE6E"/><rect x="168" y="142" width="10" height="3" fill="#3E8A50"/><ellipse cx="188" cy="122" rx="14" ry="5.5" transform="rotate(-32 188 122)" fill="#7DC48A"/>' : '');
 }
+// 1.5.0 (Damjan): the Classic panda is alive now: ink wash with soft, bleeding edges (drawn as wobbly paths, no SVG filter, so it stays cheap
+// while it sways and blinks), big shiny eyes, red cheeks, little feet and a calligraphy brush instead of the old seal.
+const INK_K = '#1B1A17', INK_R = '#A8281C', INK_CACHE = {};
+function inkBlob(cx, cy, rx, ry, rot = 0, amp = 1.6, seed = 1) {
+  const key = [cx, cy, rx, ry, rot, amp, seed].join();
+  if (INK_CACHE[key]) return INK_CACHE[key];
+  let s = seed * 9301 + 49297; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  const n = Math.max(28, Math.round((rx + ry) / 2.2)), a0 = rot * Math.PI / 180, pts = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / n * Math.PI * 2, j = 1 + (rnd() - 0.5) * amp / ((rx + ry) / 2) * 2, x = Math.cos(t) * rx * j, y = Math.sin(t) * ry * j;
+    pts.push([cx + x * Math.cos(a0) - y * Math.sin(a0), cy + x * Math.sin(a0) + y * Math.cos(a0)]);
+  }
+  const f = v => v.toFixed(1);
+  let d = `M${f((pts[0][0] + pts[n - 1][0]) / 2)} ${f((pts[0][1] + pts[n - 1][1]) / 2)}`;
+  for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; d += `Q${f(p[0])} ${f(p[1])} ${f((p[0] + q[0]) / 2)} ${f((p[1] + q[1]) / 2)}`; }
+  return (INK_CACHE[key] = d + 'Z');
+}
+function pandaInk(mood, brush = true) {
+  const [mm, acc] = String(mood).split(':'), m = PANDA_MOOD[mm] || 'idle', K = INK_K;
+  const st = (d, w = 4.5, c = '#fff') => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const eye = (x, y, dx = 0, dy = 0) => `<circle cx="${x}" cy="${y}" r="9" fill="#fff"/><g class="pp"><circle cx="${x + 1.5 + dx}" cy="${y + 1 + dy}" r="5" fill="${K}"/><circle cx="${x - 0.5 + dx}" cy="${y - 1.5 + dy}" r="2" fill="#fff"/><circle cx="${x + 3.5 + dx}" cy="${y + 3.5 + dy}" r="1" fill="#fff"/></g>`;
+  const open = `<g class="eyes">${eye(75, 100)}${eye(125, 100)}</g>`;
+  const eyes = { yay: st('M67 103q8-10 16 0M117 103q8-10 16 0'), sad: st('M67 98q8 8 16 0M117 98q8 8 16 0'), yawn: st('M67 100h16M117 100h16'), listen: st('M67 99q8 6 16 0M117 99q8 6 16 0'),
+    think: `<g class="eyes">${eye(75, 100, 2, -3)}${eye(125, 100, 2, -3)}</g>`, wink: st('M67 103q8-10 16 0') + `<g class="eyes">${eye(125, 100)}</g>` }[m] || open;
+  const brows = m === 'determined' ? st('M58 72l24 7M142 72l-24 7', 5, K) : m === 'worried' ? st('M60 79l22-8M140 79l-22-8', 5, K) : '';
+  const mouth = { yay: `<path d="M88 130q12 18 24 0z" fill="#D8505A" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`, wink: `<path d="M88 130q12 18 24 0z" fill="#D8505A" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`,
+    sad: st('M90 138q10-8 20 0', 4.5, K), yawn: `<ellipse cx="100" cy="137" rx="8" ry="10" fill="#D8505A" stroke="${K}" stroke-width="4"/>`, think: `<circle cx="106" cy="135" r="4" fill="none" stroke="${K}" stroke-width="4"/>`,
+    happy: st('M88 130q12 14 24 0', 4.5, K), determined: st('M91 133q9 5 18 0', 4.5, K), worried: st('M88 137q6-6 12 0q6 6 12 0', 4, K) }[m] || st('M90 130q5 6 10 0q5 6 10 0', 4, K);
+  const extra = { phones: `<path d="M28 106c0-60 32-86 72-86s72 26 72 86" stroke="${K}" stroke-width="7" fill="none"/><rect x="14" y="90" width="24" height="42" rx="10" fill="${INK_R}" stroke="${K}" stroke-width="4"/><rect x="162" y="90" width="24" height="42" rx="10" fill="${INK_R}" stroke="${K}" stroke-width="4"/>`,
+    spark: `<path d="${pStar(182, 72, 11)}" fill="${INK_R}"/><path d="${pStar(20, 84, 8)}" fill="${INK_R}"/>`, heart: `<path d="${pHeart(184, 62, 0.9)}" fill="${INK_R}"/>`,
+    drop: '<path d="M150 64q-8 12 0 18q8-6 0-18z" fill="#7FB6E8"/>', q: `<circle cx="186" cy="30" r="14" fill="#fff" stroke="${K}" stroke-width="3.5"/><text x="186" y="37" text-anchor="middle" font-size="19" font-weight="900" fill="${INK_R}" font-family="var(--hz), serif">?</text>` }[acc] || '';
+  return `<defs><radialGradient id="pd-wash" cx="50%" cy="45%" r="60%"><stop offset="70%" stop-color="#FFFBF2"/><stop offset="100%" stop-color="#D9D0BF"/></radialGradient></defs>`
+    + `<path d="${inkBlob(48, 52, 24, 24, 0, 2.2, 3)}" fill="${K}"/><path d="${inkBlob(152, 52, 24, 24, 0, 2.2, 5)}" fill="${K}"/>`
+    + `<path d="${inkBlob(66, 180, 20, 12, 0, 1.6, 7)}" fill="${K}"/><path d="${inkBlob(134, 180, 20, 12, 0, 1.6, 8)}" fill="${K}"/>`
+    + `<path d="${inkBlob(100, 104, 74, 66, 0, 2.4, 11)}" fill="url(#pd-wash)" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`
+    + `<path d="${inkBlob(73, 100, 19, 23, -20, 2, 13)}" fill="${K}"/><path d="${inkBlob(127, 100, 19, 23, 20, 2, 17)}" fill="${K}"/>`
+    + eyes + brows + `<circle cx="52" cy="128" r="11" fill="${INK_R}" opacity=".3"/><circle cx="148" cy="128" r="11" fill="${INK_R}" opacity=".3"/><ellipse cx="100" cy="121" rx="8" ry="5.5" fill="${K}"/>` + mouth
+    + (m === 'sad' ? '<path d="M58 116q-7 12 0 17q7-5 0-17z" fill="#7FB6E8"/>' : '') + extra
+    + (brush && !extra ? `<g transform="rotate(28 176 130)"><rect x="171" y="78" width="9" height="74" rx="3" fill="#8A5A2B" stroke="${K}" stroke-width="2.5"/><path d="M171 152h9l-1 6q-3 12-3.5 16q-.5-4-3.5-16z" fill="${K}"/><circle cx="175.5" cy="72" r="4" fill="none" stroke="${INK_R}" stroke-width="2.5"/><path d="M175.5 64v-14" stroke="${INK_R}" stroke-width="3" stroke-linecap="round"/></g><path d="${inkBlob(160, 146, 13, 9, 0, 1.4, 19)}" fill="${K}"/>` : '');
+}
 function pandaInner(mood, seal = true) {
-  if (isCute()) return pandaCute(mood, seal);
-  const [mm, acc] = String(mood).split(':'), m = PANDA_MOOD[mm] || 'idle';
-  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="5" class="w"/>`;
-  const open = `<g class="eyes"><g class="pp">${dot(79, 95)}${dot(121, 95)}</g></g>`;
-  const eyes = { yay: '<path class="e" stroke-width="5" d="M70 96q8-9 16 0M114 96q8-9 16 0"/>', sad: '<path class="e" stroke-width="5" d="M70 94q8 8 16 0M114 94q8 8 16 0"/>', yawn: '<path class="e" stroke-width="5" d="M70 96h16M114 96h16"/>',
-    listen: '<path class="e" stroke-width="5" d="M70 94q8 6 16 0M114 94q8 6 16 0"/>', think: `<g class="eyes"><g class="pp">${dot(82, 91)}${dot(124, 91)}</g></g>`,
-    wink: `<path class="e" stroke-width="5" d="M70 96q8-9 16 0"/><g class="eyes"><g class="pp">${dot(121, 95)}</g></g>` }[m] || open;
-  const brows = m === 'determined' ? '<path class="p" stroke-width="5" d="M60 74l26 7M140 74l-26 7"/>' : m === 'worried' ? '<path class="p" stroke-width="5" d="M62 81l24-8M138 81l-24-8"/>' : '';
-  const mouth = { yay: '<path class="p" stroke-width="5" d="M88 122q12 14 24 0"/>', wink: '<path class="p" stroke-width="5" d="M88 122q12 14 24 0"/>', sad: '<path class="p" stroke-width="5" d="M90 128q10-9 20 0"/>', yawn: '<ellipse cx="100" cy="128" rx="9" ry="12" class="f"/>',
-    think: '<circle cx="105" cy="127" r="4.5" class="p" stroke-width="4"/>', happy: '<path class="p" stroke-width="5" d="M87 121q13 15 26 0"/>', determined: '<path class="p" stroke-width="5" d="M90 125q10 5 20 0"/>', worried: '<path class="p" stroke-width="4.5" d="M88 129q6-6 12 0q6 6 12 0"/>' }[m] || '<path class="p" stroke-width="5" d="M92 124q8 6 16 0"/>';
-  const extra = { phones: '<path class="p" stroke-width="7" d="M34 102c0-52 30-78 66-78s66 26 66 78"/><rect x="20" y="86" width="22" height="40" rx="8" class="f"/><rect x="158" y="86" width="22" height="40" rx="8" class="f"/>',
-    spark: `<path d="${pStar(184, 72, 11)}" class="st"/><path d="${pStar(18, 86, 8)}" class="st"/>`, heart: `<path d="${pHeart(184, 64, 0.9)}" class="st"/>`,
-    drop: '<path class="t" d="M150 66q-7 11 0 16q7-5 0-16z"/>', q: '<circle cx="184" cy="30" r="14" class="p" stroke-width="3.5"/><text x="184" y="37" text-anchor="middle" font-size="19" class="st">?</text>' }[acc] || '';
-  return `<path class="f" d="M38 62c-14-6-20-26-6-36s34 0 34 16c-12 2-22 10-28 20zM162 62c14-6 20-26 6-36s-34 0-34 16c12 2 22 10 28 20z"/><path class="p" stroke-width="9" d="M100 36c40 0 68 26 68 62s-28 62-68 62-68-26-68-62 28-62 68-62z"/><path class="f" d="M60 84c8-12 26-12 32 0s2 26-12 28-26-14-20-28zM140 84c-8-12-26-12-32 0s-2 26 12 28 26-14 20-28z"/>${eyes}${brows}<ellipse cx="100" cy="112" rx="8" ry="5" class="f"/>${mouth}${m === 'sad' ? '<path class="t" d="M58 116q-6 11 0 16q6-5 0-16z"/>' : ''}<path class="p" stroke-width="12" d="M52 168c10 18 86 18 96 0" opacity=".85"/>${extra}${seal && !extra ? '<rect x="150" y="150" width="30" height="30" rx="4" class="s" stroke-width="3"/><text x="165" y="173" text-anchor="middle" font-size="20" class="st">好</text>' : ''}`;
+  return isCute() ? pandaCute(mood, seal) : pandaInk(mood, seal);
 }
 // The panda next to the question: its face follows how the quiz is going and what kind of question it is, and it does not repeat itself.
 // Start: thinking. One wrong: encouraging. Two or more wrong in a row: determined or a little worried, never sad.
@@ -6099,6 +6186,19 @@ function pandaHero() {
 function pandaSvg(mood, cls = '', id = '', noSeal = false) {
   return `<svg class="panda ${cls}"${id ? ` id="${id}"` : ''} viewBox="0 0 200 200" style="--bd:${(Math.random() * 4).toFixed(1)}s" aria-hidden="true"${noSeal ? ' data-noseal' : ''}>${pandaInner(mood, !noSeal)}</svg>`;
 }
+// 1.5.0 (Damjan): tap the panda and it reacts: a hop, a wave or a heart, with a small sound (not in the games or the tour; at most once a second)
+const PD_TAP = [['pd-hop', 'yay', 'pdHop'], ['pd-wig', 'wink', 'pdWave'], ['pd-love', 'happy:heart', 'pdLove']];
+document.addEventListener('click', e => {
+  const svg = e.target.closest && e.target.closest('svg.panda');
+  if (!svg || svg.closest('button, a, [role="button"], .bs-stall, .tut-bub, [data-gm], [data-lstart], [data-gmcard]')) return;
+  const now = Date.now(); if (svg._pdT && now - svg._pdT < 1000) return; svg._pdT = now;
+  let k; do { k = Math.floor(Math.random() * PD_TAP.length); } while (PD_TAP.length > 1 && k === svg._pdK); svg._pdK = k;
+  const [cls, mood, snd] = PD_TAP[k], was = svg.innerHTML;
+  PD_TAP.forEach(x => svg.classList.remove(x[0])); void svg.getBoundingClientRect(); svg.classList.add(cls);
+  setMood(svg, mood); const mine = svg.innerHTML;
+  sfx(snd, 0, 1, true); buzz(12);
+  setTimeout(() => { svg.classList.remove(cls); if (svg.innerHTML === mine) svg.innerHTML = was; }, 1100);
+});
 function setMood(svg, mood) { if (svg) svg.innerHTML = pandaInner(mood, svg.dataset.noseal === undefined); }
 /* ================= Quick challenge ================= */
 const QC = { units: new Set([0, 1, 2, 3, 4, 5]), fav: false, src: { book: true, words: true, gram: true, write: false }, min: 10, custom: '', preview: null, tasks: [], pos: 0, res: [], phase: 'menu', t0: 0, writer: null, mounted: -1 };
@@ -6357,8 +6457,9 @@ const LEVELS = [
       { k: 'rule', title: 'Spelling rules', html: 'With no initial, <b>i</b> is written <b>yi</b>, <b>u</b> is written <b>wu</b> and <b>ü</b> is written <b>yu</b>. After <b>j, q, x</b> and <b>y</b>, ü loses its two dots. After <b>n</b> and <b>l</b> the dots stay.', ex: [['一', 'yī', 'one'], ['五', 'wǔ', 'five'], ['语', 'yǔ', 'language'], ['学', 'xué', 'xue, not xüe'], ['女', 'nǚ', 'the dots stay after n']] }
     ],
     quiz: [
-      { t: 'listen', say: '知', o: ['zhī', 'jī'], c: 0 }, { t: 'listen', say: '七', o: ['qī', 'chī'], c: 0 }, { t: 'listen', say: '诗', o: ['shī', 'xī'], c: 0 },
-      { t: 'listen', say: '四', o: ['sì', 'xì'], c: 0 }, { t: 'listen', say: '绿', o: ['lǜ', 'lù'], c: 0 }, { t: 'listen', say: '日', o: ['rì', 'lì'], c: 0 },
+      // 1.5.0: a third option each (with two, half the answers were a lucky guess); runFrom 4 keeps older Panda Run challenges the same
+      { t: 'listen', say: '知', o: ['zhī', 'jī', 'zī'], c: 0, runFrom: 4 }, { t: 'listen', say: '七', o: ['qī', 'chī', 'cī'], c: 0, runFrom: 4 }, { t: 'listen', say: '诗', o: ['shī', 'xī', 'sī'], c: 0, runFrom: 4 },
+      { t: 'listen', say: '四', o: ['sì', 'xì', 'shì'], c: 0, runFrom: 4 }, { t: 'listen', say: '绿', o: ['lǜ', 'lù', 'nǜ'], c: 0, runFrom: 4 }, { t: 'listen', say: '日', o: ['rì', 'lì', 'zhì'], c: 0, runFrom: 4 },
       { t: 'mc', q: '<b>j + üe</b> is written…', o: ['jue', 'jüe', 'jiue'], c: 0 },
       { t: 'mc', q: '<b>ü</b> with no initial is written…', o: ['yu', 'ü', 'wu'], c: 0 },
       { t: 'mc', q: '<b>i</b> with no initial is written…', o: ['yi', 'i', 'wi'], c: 0 },
@@ -7082,7 +7183,7 @@ LEVELS.push(
       MCQ('Which word is “or” in a <b>question</b>?', ['还是', '或者', '也']),
       MCQ('Fill in: 你可以给我打电话___发电子邮件。', ['或者', '还是', '都']),
       TLQ('Build: <b>Are you a teacher or a student?</b>', ['你', '是', '老师', '还是', '学生', '或者'], '你是老师还是学生'),
-      TLQ('Build: <b>You can call me or send me an email.</b>', ['你', '可以', '给我打电话', '或者', '发电子邮件', '还是'], '你可以给我打电话或者发电子邮件'),
+      TLQ('Build: <b>You can call me or send me an email.</b>', ['你', '可以', '给', '我', '打电话', '或者', '发', '电子邮件', '还是'], '你可以给我打电话或者发电子邮件'),
       PYQ('或者', 'huòzhě'),
       LSQ('你是中国人还是加拿大人？', ['Are you Chinese or Canadian?', 'Are you Chinese?', 'Is he Chinese or Canadian?'])
     ] },
@@ -8178,7 +8279,7 @@ function lQuiz() {
     <div class="ln-body"><div class="ln-wrap" id="ln-q">${it.q}${it.a}</div></div>
     <div class="ln-foot" id="ln-foot"><div class="ln-foot-in"><div class="ln-act" id="ln-act">${left}${right}</div><div class="ln-fb" id="ln-fb" role="status" aria-live="polite" hidden></div></div></div>`;
   lHzRuns($('#ln-q .ln-qt:not(.zh)'));
-  if (lNeedsAudio(q)) setTimeout(() => { if (LN.queue[0] === q && !LN.answered) speak(q.say); }, 350);
+  if (lNeedsAudio(q)) { setTimeout(() => { if (LN.queue[0] === q && !LN.answered) speak(q.say); }, 350); sndTip(); }
   if (q.t === 'py') { const f = $('#ln-in'); if (f && window.matchMedia('(pointer: fine)').matches) f.focus(); }
   if (q.t === 'draw') lMountDraw(q);
   lYawnArm();
@@ -8433,11 +8534,18 @@ function wmPlay() {
 }
 function closeModal() {
   const m = $('#modal'), sp = !!$('.sp-box', m); wmTok++; if (!m.hidden) stopAudio(); m.hidden = true; m.innerHTML = ''; m.classList.remove('sheet', 'st-full'); MODAL_W = []; document.body.classList.remove('modal-open'); if (typeof modalA11y === 'function') modalA11y();
-  if (sp) { S.styleAsked = 2; save(); const a = SP.after; SP.after = null; if (a) { setTimeout(a, 120); return; } }
+  if (sp) { S.styleAsked = 2; S.settings.style = styleOf(); save(); const a = SP.after; SP.after = null; if (a) { setTimeout(a, 120); return; } }
   if (TUT_PENDING && !TUT.on) { TUT_PENDING = false; setTimeout(tutStart, 300); }
   else if (PWA.pending && !TUT.on) pwaMaybe();
   else if (SYP.pending && !TUT.on) syAskMaybe();
 }
+// 1.5.0: Word list: a tap anywhere on a word's row opens it (not on its own buttons); All / By lesson
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-wlgroup]');
+  if (g) { S.settings.wlGroup = g.dataset.wlgroup === 'lesson' ? 'lesson' : 'all'; save(); renderList(); return; }
+  if (e.target.closest('button, a, input, label')) return;
+  const r = e.target.closest('tr[data-wrow]'); if (r) openWord(r.dataset.wrow);
+});
 document.addEventListener('click', e => {
   if (e.target.id === 'modal') return closeModal();
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
@@ -8473,7 +8581,7 @@ function zhTag(root) {
 new MutationObserver(ms => { for (const r of ms) for (const n of r.addedNodes) zhTag(n); }).observe(document.body, { childList: true, subtree: true });
 
 /* ================= navigation, course, version ================= */
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 const pandaSm = () => pandaSvg('idle', 'tab-panda', '', true);
 // A Shaolin monk in a classic staff pose: bald head, robe with wide sleeves, sash, prayer beads, leg wraps.
 // Drawn as one silhouette; the details are cut out with a mask so it stays readable at any opacity.
@@ -8611,6 +8719,7 @@ function renderNav() {
 }
 /* ----- patch notes and welcome ----- */
 const NOTES = [
+  { v: '1.5.0', date: '21 December 2026', items: ['The Word list can show the words by lesson. Tap any row to open a word.', 'Tap the panda!'] },
   { v: '1.4.0', date: '11 December 2026', items: ['New game: Bun Shop.', 'Learn shows the pinyin and meaning of every offered sentence after you answer.'] },
   { v: '1.3.1', date: '3 December 2026', items: ['Lessons on a computer are bigger, with the check right under the question.', 'Small fixes.'] },
   { v: '1.3.0', date: '3 December 2026', items: ['Levels on the map are grouped by the part of the book they come from (Text 3.1, Text 3.2…), with a link to that unit’s book exercises.', 'New sounds, and a small reward for right answers in a row.', 'Favourites are now a heart.', 'A fresh look: a new font and red brush strokes in Classic, more bamboo in Bamboo green, more sweetness in Sweet pink.', 'On a computer, your day (daily practice, characters, Panda Run) is next to the lists.', 'The app opens faster. A new page explains what the app keeps and where.', 'Small fixes.'] },
@@ -8647,14 +8756,16 @@ function openNotes(since, all) {
     <div class="card-actions"><button type="button" class="btn primary" data-modalclose>Got it</button>${all ? '' : '<button type="button" class="btn" data-notes>All versions</button>'}</div></div>`;
   m.hidden = false; document.body.classList.add('modal-open');
 }
+// 1.5.0 (Damjan): one screen after the style: welcome, your name, getting the app, then the tour or straight in.
+// Signing in with Google comes after it (after the tour, or at once if you skip it).
 function openWelcome() {
-  const m = $('#modal');
-  m.innerHTML = `<div class="modal-box help-box nt-box" role="dialog" aria-modal="true" aria-label="Welcome">
-    <div class="nt-hero">${pandaSvg('yay', 'nt-panda jump-loop')}<div><h1 class="view-title">欢迎! Welcome!</h1><p class="muted">A free app for learning Chinese with <i>Contemporary Chinese 1</i>. Version ${APP_VERSION}.</p></div></div>
-    <ol class="wl-steps"><li><b>Learn</b>: start here. Each level shows you something new, then a short quiz.</li><li><b>Practice</b>: Quick challenge, grammar and the exercises from your books.</li><li><b>Words</b>: word quizzes, your characters and writing.</li><li><b>Tests</b>: a practice test and a mock exam.</li><li><b>Games</b>: play with what you’ve learned.</li></ol>
+  const m = $('#modal'), inst = wlInstallHtml();
+  PWA.pending = false; S.instAsked = true; save();
+  m.innerHTML = `<div class="modal-box help-box nt-box wl-box" role="dialog" aria-modal="true" aria-label="Welcome">
+    <div class="nt-hero">${pandaSvg('yay', 'nt-panda jump-loop')}<div><h1 class="view-title">欢迎! Welcome!</h1><p class="muted">A free app for learning Chinese with <i>Contemporary Chinese 1</i>.</p></div></div>
     <label class="wl-name"><b>What should the panda call you?</b> ${nameInput('wl-name', 'Your name (optional)')}</label>
-    <p class="small muted">Tip: in Settings you can change the voice speed and switch listening off. Your progress is saved on this device; sign in with Google in Settings to have it on your other devices too.</p>
-    <div class="card-actions"><button type="button" class="btn primary big" data-wlstart>Let’s start</button></div></div>`;
+    ${inst ? `<div class="wl-inst" id="wl-inst">${inst}</div>` : ''}
+    <div class="card-actions wl-go"><button type="button" class="btn" data-wlskip>Skip the tour</button><button type="button" class="btn primary big" data-wlstart>Show me around</button></div></div>`;
   m.hidden = false; document.body.classList.add('modal-open');
 }
 /* ----- Pick your style: once for everybody (new: style → Welcome → tour; after the update: style → What's new) ----- */
@@ -8721,7 +8832,28 @@ function checkNotes() {
 
 /* ----- tutorial (guided tour) ----- */
 let TUT_PENDING = false;
-const TUT = { on: false, i: 0, steps: [], el: null, ui: null, raf: 0, t0: 0, last: '', advancing: false };
+const TUT = { on: false, i: 0, steps: [], el: null, ui: null, raf: 0, t0: 0, last: '', advancing: false, auto: true, tok: 0, tm: [], fx: null };
+// 1.5.0 (Damjan): the tour plays by itself: a finger moves to each part and taps it, and the steps go on alone
+// (a bar in the bubble shows when). Pause stops it; Back and Next still work.
+const TUT_FINGER = '<svg viewBox="0 0 48 56" aria-hidden="true"><path d="M17 4c3 0 5 2 5 5v15l3-1c3-1 5 0 6 2l1 3 3-1c3-1 5 1 5 3l1 3c3-1 5 1 5 4v8c0 7-5 12-12 12h-8c-4 0-7-2-9-5L6 37c-2-3-1-6 2-7 2-1 4 0 5 2l2 3V9c0-3 1-5 2-5z" fill="#FFF8EC" stroke="#1B1A17" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 24v8M31 28v6M39 31v5" stroke="#1B1A17" stroke-width="2" stroke-linecap="round"/></svg>';
+const tutPlain = h => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+function tutClear() { TUT.tm.forEach(clearTimeout); TUT.tm = []; const g = TUT.ui && $('.tut-prog i', TUT.ui); if (g) { g.style.animation = 'none'; } }
+function tutAuto() {
+  tutClear(); if (!TUT.on || !TUT.auto) return;
+  const st = TUT.steps[TUT.i], tok = TUT.tok, ui = TUT.ui, f = $('.tut-fing', ui), later = (ms, fn) => TUT.tm.push(setTimeout(() => { if (TUT.on && TUT.tok === tok && TUT.auto) fn(); }, ms));
+  if (TUT.fx && f) { later(850, () => { f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap'); }); }
+  if (st.click) { later(1400, () => { if (TUT.el) TUT.el.click(); else tutGo(1); }); return; }
+  if (st.final) return;
+  const dur = Math.max(3800, Math.min(8500, 2400 + tutPlain(st.text).length * 45)), g = $('.tut-prog i', ui);
+  if (g) { g.style.animation = 'none'; void g.offsetWidth; g.style.animation = `tutProg ${dur}ms linear forwards`; }
+  later(dur, () => tutGo(1));
+}
+function tutPause(on) {
+  TUT.auto = !on; const b = TUT.ui && $('[data-tutpause]', TUT.ui);
+  if (b) { b.textContent = on ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', String(!!on)); }
+  if (TUT.ui) TUT.ui.classList.toggle('paused', !!on);
+  if (on) tutClear(); else tutAuto();
+}
 const tutMob = () => isPhone();
 function tutNav(v) { setFocus(false); if (v === 'learn') { LN.phase = 'path'; if (LN.unit !== null) { LN.unit = null; if (view === 'learn') lPath(); } } if (v === 'challenge' && QC.phase !== 'menu') QC.phase = 'menu'; if (location.hash !== '#' + v) navTo(v); else if (view !== v) go(); }
 // the element that is on screen right now (the tabs exist twice: in the side column and in the tab bar)
@@ -8757,13 +8889,15 @@ function tutStart() {
   if (TUT.on) return;
   S.tutSeen = true; save();
   closeModal(); setFocus(false);
-  TUT.on = true; TUT.steps = tutSteps(); TUT.i = 0; TUT.last = '';
+  TUT.on = true; TUT.steps = tutSteps(); TUT.i = 0; TUT.last = ''; TUT.auto = true; TUT.fx = null;
   const ui = document.createElement('div'); ui.id = 'tut'; ui.className = 'tut';
   ui.innerHTML = `<svg class="tut-dim" aria-hidden="true"><defs><mask id="tut-mask"><rect width="100%" height="100%" fill="#fff"/><rect class="tut-cut" rx="6" fill="#000"/></mask></defs><rect width="100%" height="100%" class="tut-shade" mask="url(#tut-mask)"/></svg><div class="tut-hole" aria-hidden="true"></div>
+    <div class="tut-fing" aria-hidden="true"><span class="tut-rip"></span>${TUT_FINGER}</div>
     <div class="tut-bub" role="dialog" aria-modal="true" aria-labelledby="tut-h" aria-live="polite"><span class="tut-arr" aria-hidden="true"></span>
       <div class="tut-top">${pandaSm()}<b id="tut-h"></b><span class="tut-n muted small"></span></div>
       <p class="tut-tx"></p>
-      <div class="tut-act"><button type="button" class="link tut-skip" data-tutskip>Skip tutorial</button><span class="tut-sp"></span><button type="button" class="btn sm" data-tutback>Back</button><button type="button" class="btn primary" data-tutnext>Next</button></div>
+      <div class="tut-act"><button type="button" class="link tut-skip" data-tutskip>Skip tutorial</button><span class="tut-sp"></span><button type="button" class="btn sm" data-tutpause aria-pressed="false">Pause</button><button type="button" class="btn sm" data-tutback>Back</button><button type="button" class="btn primary" data-tutnext>Next</button></div>
+      <span class="tut-prog" aria-hidden="true"><i></i></span>
     </div>`;
   document.body.appendChild(ui); TUT.ui = ui; document.body.classList.add('tut-on');
   tutShow();
@@ -8772,7 +8906,7 @@ function tutStart() {
 }
 function tutEnd() {
   if (!TUT.on) return;
-  TUT.on = false; cancelAnimationFrame(TUT.raf);
+  TUT.on = false; cancelAnimationFrame(TUT.raf); tutClear();
   if (TUT.ui) TUT.ui.remove(); TUT.ui = null; TUT.el = null;
   document.body.classList.remove('tut-on');
   if (PWA.pending) pwaMaybe(500); else if (SYP.pending) syAskMaybe(500);
@@ -8780,7 +8914,7 @@ function tutEnd() {
 function tutSkip() { tutEnd(); closeModal(); }
 function tutShow() {
   const st = TUT.steps[TUT.i]; if (!st) return tutSkip();
-  TUT.el = null; TUT.t0 = performance.now(); TUT.last = ''; TUT.advancing = false;
+  TUT.el = null; TUT.t0 = performance.now(); TUT.last = ''; TUT.advancing = false; TUT.tok++; tutClear();
   if (st.before) st.before();
   const ui = TUT.ui, bub = $('.tut-bub', ui);
   bub.classList.remove('in'); bub.classList.add('wait');
@@ -8895,8 +9029,12 @@ function tutPlace() {
   });
   Object.assign(bub.style, { left: bx + 'px', top: by + 'px' });
   bub.dataset.side = side;
+  // the finger points at the middle of the main part (its tip is the top left of the drawing)
+  const fg = $('.tut-fing', ui), b0 = boxes[0];
+  TUT.fx = b0 ? { x: b0.x + b0.w / 2, y: b0.y + Math.min(b0.h / 2, 60) } : null;
+  if (fg) { fg.classList.toggle('on', !!TUT.fx); if (TUT.fx) Object.assign(fg.style, { left: TUT.fx.x + 'px', top: TUT.fx.y + 'px' }); }
   if (ax !== null) arr.style.left = ax + 'px';
-  if (bub.classList.contains('wait')) { bub.classList.remove('wait'); requestAnimationFrame(() => bub.classList.add('in')); const f = st.click ? TUT.el : $('[data-tutnext]', ui); if (f) try { f.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  if (bub.classList.contains('wait')) { bub.classList.remove('wait'); requestAnimationFrame(() => bub.classList.add('in')); tutAuto(); const f = st.click ? TUT.el : $('[data-tutnext]', ui); if (f) try { f.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
 }
 // copy the (animated) spotlight box into the SVG mask every frame
 function tutCut() {
@@ -8928,6 +9066,7 @@ window.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     e.stopPropagation();
     if (d.tutskip !== undefined) return tutSkip();
+    if (d.tutpause !== undefined) return tutPause(TUT.auto);
     if (d.tutfinish !== undefined) return tutEnd();
     if (d.tutback !== undefined) { let j = TUT.i - 1; while (j > 0 && TUT.steps[j].click) j--; TUT.i = j; return tutShow(); }
     if (d.tutnext !== undefined) { const st = TUT.steps[TUT.i]; if (st.final) { const el = TUT.el; tutEnd(); if (st.clickOk && el) el.click(); return; } if (st.click) { if (TUT.el) TUT.el.click(); else tutGo(1); return; } return tutGo(1); }
@@ -8978,7 +9117,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
   if (d.nmsave) { const i = $('#' + d.nmsave); if (!i || !i.value.trim()) { if (i) i.focus(); return; } setName(i.value); toast(`Nice to meet you, ${userName()}!`); if (view === 'learn' && LN.phase === 'path') lPath(); return; }
   if (d.nmskip !== undefined) { S.nameAsked = true; save(); if (view === 'learn' && LN.phase === 'path') lPath(); return; }
-  if (d.wlstart !== undefined) { const i = $('#wl-name'); if (i) setName(i.value); closeModal(); if (view === 'learn' && LN.phase === 'path') lPath(); return; }
+  if (d.wlstart !== undefined || d.wlskip !== undefined) {
+    const i = $('#wl-name'); if (i) setName(i.value);
+    if (d.wlskip !== undefined) { TUT_PENDING = false; S.tutSeen = true; save(); } else TUT_PENDING = true;
+    closeModal(); if (view === 'learn' && LN.phase === 'path') lPath(); return;
+  }
   if (d.share) return openShare(d.share, d);
   if (d.shdl !== undefined) return shareSave(false);
   if (d.shsend !== undefined) return shareSave(true);
@@ -9731,7 +9874,7 @@ function runFromZi(q, k, c) {
 }
 // Content version of Panda Run (1.3.0): a level with runFrom: N joins the walls only of runs made with version N or later,
 // so a challenge link always rebuilds the same walls. Links without cv are version 1.
-const RUN_CV = 3;   // 3 (1.3.2): four Learn questions lost the explanation in their options and can now be walls (runFrom: 3)
+const RUN_CV = 4;   // 3 (1.3.2): four Learn questions lost the explanation in their options and can now be walls (runFrom: 3); 4 (1.5.0): the six listening questions of Sounds of pinyin got a third option
 function runLevelQs(maxU, listen, cv = 1) {
   return LEVELS.filter(l => !l.zi && !l.noRun && (l.runFrom || 1) <= cv && l.unit <= maxU).flatMap(l => (l.quiz || []).map((it, i) => ({ id: l.id, i, it })))
     .filter(({ it }) => (it.runFrom || 1) <= cv && ((it.t === 'mc' && it.q) || (listen && it.t === 'listen' && it.say)) && it.c === 0 && it.o && it.o.length >= 3 && it.o.slice(0, 3).every(runFit) && new Set(it.o.slice(0, 3)).size === 3);
@@ -9828,8 +9971,9 @@ function gmRecordsHtml() {
   if (!rows.length) return '';
   return `<h2 class="mg-h">Your best scores</h2><div class="pr-recs">${rows.map(r => `<div class="pr-rec"><span class="pr-rec-d${r.d.id === 'shaolin' ? ' sh' : ''}">${esc(r.d.label)}</span><b>${r.b}</b>${r.ok ? `<button type="button" class="btn sm" data-gm="chbest" data-gmd="${r.d.id}">Challenge a friend</button>` : ''}</div>`).join('')}</div>`;
 }
+// 1.5.0: the card pictures are drawn far past their 120×90 frame, so a card of another shape (a phone: tall and narrow) shows more of the scene instead of empty bands
 function runCardArt() {
-  return `<svg class="gm-art" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="6" fill="#EAE3D3"/><path d="M0 90L48 28h24l48 62z" fill="#F8F4EA"/><path d="M56 28L44 90M64 28L76 90" stroke="#B9AF9B" stroke-width="2" stroke-dasharray="5 5"/><g transform="translate(62 30)"><rect x="-9" y="0" width="18" height="12" fill="#A8281C"/><path d="M-9 4h18M-9 8h18M-4 0v4M3 4v4M-1 8v4" stroke="#E9B9AE" stroke-width=".8"/></g><g transform="translate(60 70)"><ellipse cx="-6" cy="12" rx="5" ry="4" fill="#1B1A17"/><ellipse cx="6" cy="10" rx="5" ry="4" fill="#1B1A17"/><ellipse cx="0" cy="2" rx="11" ry="12" fill="#F3EEE3" stroke="#1B1A17" stroke-width="1.5"/><circle cx="0" cy="-12" r="9" fill="#F3EEE3" stroke="#1B1A17" stroke-width="1.5"/><circle cx="-7" cy="-19" r="3.5" fill="#1B1A17"/><circle cx="7" cy="-19" r="3.5" fill="#1B1A17"/></g><g stroke="#4A6652" stroke-width="4" stroke-linecap="round"><path d="M10 88V20M22 88V34M108 88V22"/></g></svg>`;
+  return `<svg class="gm-art" viewBox="0 0 120 90" aria-hidden="true"><rect x="-200" y="-200" width="520" height="500" fill="#EAE3D3"/><path d="M-90 230L48 28h24l138 202z" fill="#F8F4EA"/><path d="M56 28L20 230M64 28L100 230" stroke="#B9AF9B" stroke-width="2" stroke-dasharray="5 5"/><g transform="translate(62 30)"><rect x="-9" y="0" width="18" height="12" fill="#A8281C"/><path d="M-9 4h18M-9 8h18M-4 0v4M3 4v4M-1 8v4" stroke="#E9B9AE" stroke-width=".8"/></g><g transform="translate(60 70)"><ellipse cx="-6" cy="12" rx="5" ry="4" fill="#1B1A17"/><ellipse cx="6" cy="10" rx="5" ry="4" fill="#1B1A17"/><ellipse cx="0" cy="2" rx="11" ry="12" fill="#F3EEE3" stroke="#1B1A17" stroke-width="1.5"/><circle cx="0" cy="-12" r="9" fill="#F3EEE3" stroke="#1B1A17" stroke-width="1.5"/><circle cx="-7" cy="-19" r="3.5" fill="#1B1A17"/><circle cx="7" cy="-19" r="3.5" fill="#1B1A17"/></g><g stroke="#4A6652" stroke-width="4" stroke-linecap="round"><path d="M10 300V20M22 300V34M108 300V22M-12 300V10M132 300V16"/></g></svg>`;
 }
 /* ----- Panda Run: setup ----- */
 function runSetup() {
@@ -9840,7 +9984,7 @@ function runSetup() {
   main.innerHTML = `<div class="sess-head"><button type="button" class="link" data-gm="menu">← Games</button><b>Panda Run</b>${howBtn('run', 'How to play')}</div>
     <div class="pr-setup">
       <div class="pr-intro">${runCardArt()}<p>Walls come towards the panda, each with an answer. Move to the lane with the right one and the panda runs straight through it. A wrong wall costs a life. Five right in a row bring a life back.</p></div>
-      <div class="go-row"><button type="button" class="btn primary big" data-gm="start">Start running</button><span class="go-sub">${esc(runDiff(GM.diff).label)} · ${esc((sels.find(x => x[0] === GM.sel) || sels[0])[1])}${b[GM.diff] ? ` · best <b>${b[GM.diff]}</b>` : ''}</span></div>
+      <div class="go-row"><button type="button" class="btn primary big" data-gm="start">Start running</button><span class="go-sub">${esc(runDiff(GM.diff).label)} · ${esc((sels.find(x => x[0] === GM.sel) || sels[0])[1])}${b[GM.diff] ? `<br>Best on ${esc(runDiff(GM.diff).label)}: <b>${b[GM.diff]}</b>` : ''}</span></div>
       <h2 class="mg-h">Difficulty</h2>
       <div class="seg pr-dseg" role="group" aria-label="Difficulty">${RUN_DIFFS.map(d => `<button type="button" class="pr-d-${d.id}" data-gmdiff="${d.id}" aria-pressed="${GM.diff === d.id}">${esc(d.label)}</button>`).join('')}</div>
       <p class="pr-ddesc">${GM.diff === 'shaolin' ? MONK_SVG.replace('class="monk"', 'class="monk pr-monk"') : ''}<span>${esc(runDiff(GM.diff).desc)}</span></p>
@@ -10353,9 +10497,9 @@ const BS_ANI = [
 ];
 const BS_STEAM = '<svg class="bs-steam" viewBox="0 0 70 92" aria-hidden="true"><g class="bs-wisp" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M22 30q-6-8 0-14t0-14"/><path d="M36 28q-6-8 0-14t0-14"/><path d="M50 30q-6-8 0-14t0-14"/></g><g stroke="#1B1A17" stroke-width="2.5" fill="#D8B77A"><rect x="6" y="38" width="58" height="22" rx="6"/><rect x="4" y="60" width="62" height="24" rx="6"/></g><path d="M12 49h46M10 72h50" stroke="#8A6A34" stroke-width="2"/></svg>';
 function shopCardArt() {
-  return `<svg class="gm-art" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="6" fill="#EAE3D3"/><path d="M0 0h120v16H0z" fill="#A8281C"/><path d="M12 0h12v16H12zM36 0h12v16H36zM60 0h12v16H60zM84 0h12v16H84zM108 0h12v16h-12z" fill="#F3EEE3"/><rect y="62" width="120" height="28" fill="#C9A46A"/><path d="M0 62h120" stroke="#1B1A17" stroke-width="2.5"/>
+  return `<svg class="gm-art" viewBox="0 0 120 90" aria-hidden="true"><rect x="-200" y="-200" width="520" height="500" fill="#EAE3D3"/><path d="M-200-200h520v216H-200z" fill="#A8281C"/><path d="M-200-200h520v186H-200z" fill="#7E1E14"/><path d="${Array.from({ length: 22 }, (_, i) => `M${i * 24 - 252} 0h12v16h-12z`).join('')}" fill="#F3EEE3"/><g transform="translate(36 49)"><circle cx="-12" cy="-12" r="6" fill="#1B1A17"/><circle cx="12" cy="-12" r="6" fill="#1B1A17"/><ellipse cx="0" cy="2" rx="17" ry="15" fill="#FFFBF2" stroke="#1B1A17" stroke-width="2"/><ellipse cx="-6.5" cy="0" rx="4.2" ry="5.2" transform="rotate(-22 -6.5 0)" fill="#1B1A17"/><ellipse cx="6.5" cy="0" rx="4.2" ry="5.2" transform="rotate(22 6.5 0)" fill="#1B1A17"/><circle cx="-6" cy="0" r="1.8" fill="#fff"/><circle cx="6" cy="0" r="1.8" fill="#fff"/><ellipse cx="0" cy="5" rx="1.9" ry="1.3" fill="#1B1A17"/><path d="M-2.5 7.5q2.5 2.5 5 0" stroke="#1B1A17" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="-11" cy="6" r="2.4" fill="#E8828A" opacity=".55"/><circle cx="11" cy="6" r="2.4" fill="#E8828A" opacity=".55"/></g><rect x="-200" y="62" width="520" height="240" fill="#C9A46A"/><path d="M-200 62h520" stroke="#1B1A17" stroke-width="2.5"/><path d="M-200 76h520" stroke="#B48F55" stroke-width="1.5"/>
     <g stroke="#1B1A17" stroke-width="2" fill="#D8B77A"><rect x="64" y="40" width="40" height="13" rx="4"/><rect x="62" y="52" width="44" height="14" rx="4"/></g><g stroke="#8A6A34" stroke-width="1.5" fill="none"><path d="M76 36q-4-5 0-10t0-10M90 36q-4-5 0-10t0-10"/></g>
-    <g transform="translate(34 50)"><path d="M-14 6q0-16 14-16t14 16z" fill="#FFF9EC" stroke="#1B1A17" stroke-width="2"/><path d="M-5-6q5 4 10 0" stroke="#1B1A17" stroke-width="1.6" fill="none"/></g></svg>`;
+    <g transform="translate(55 60) scale(.5)"><path d="M-14 6q0-16 14-16t14 16z" fill="#FFF9EC" stroke="#1B1A17" stroke-width="2.6"/><path d="M-5-6q5 4 10 0" stroke="#1B1A17" stroke-width="2" fill="none"/></g></svg>`;
 }
 const shOpt = () => { const r = shRec(); r.opt = r.opt || {}; return r.opt; };
 
@@ -11037,6 +11181,15 @@ function installHtml(kind) {
     ${isMacSafari ? `<p class="small"><b>Using Safari?</b> ${SAFARI_WHY.replace('From the Home Screen it stays.', 'Use Chrome, Edge or Firefox, or in Safari: File → Add to Dock.')}</p>` : ''}
     <p class="small muted">To have the same progress on your phone and here, sign in with Google in Settings › My account.</p>`;
 }
+// 1.5.0: the "get the app" part of the welcome screen (nothing inside the installed app)
+function wlInstallHtml() {
+  const kind = pwaKind();
+  if (kind === 'app') return '';
+  const head = '<h2 class="wl-h">Get the app</h2>';
+  if (kind === 'ios') return `${head}<p>Opens like an app and works without internet. Best do it now, before you start: progress doesn’t move to the Home Screen by itself.</p><ol class="wl-steps">${isIOSSafari() ? '' : '<li>Open this page in <b>Safari</b>.</li>'}<li>Tap <b>Share</b> <span aria-hidden="true">⬆︎</span>.</li><li>Tap <b>Add to Home Screen</b>.</li></ol>`;
+  if (kind === 'android') return `${head}<p>Opens full screen and works without internet.</p>${PWA.prompt ? '<p><button type="button" class="btn" data-installgo>Install the app</button></p>' : '<p class="small muted">In your browser menu (⋮), tap <b>Install app</b> or <b>Add to Home screen</b>.</p>'}`;
+  return `${head}<p>On your phone, open <b>${APP_URL.replace(/^https:\/\/|\/$/g, '')}</b> and add it to your home screen.${PWA.prompt ? ' On this computer it can open in its own window:' : ''}</p>${PWA.prompt ? '<p><button type="button" class="btn" data-installgo>Install on this computer</button></p>' : ''}`;
+}
 function openInstall() {
   const kind = pwaKind(), m = $('#modal');
   const title = { app: 'Panda Chinese app', android: 'Install Panda Chinese', ios: 'Add Panda Chinese to your Home Screen', pc: 'Install Panda Chinese' }[kind];
@@ -11064,7 +11217,11 @@ document.addEventListener('click', e => {
   if (t.dataset.install !== undefined) { closeModal(); return openInstall(); }
   if (t.dataset.installgo !== undefined && PWA.prompt) {
     const p = PWA.prompt; p.prompt();
-    p.userChoice.then(c => { PWA.prompt = null; if (c && c.outcome === 'accepted') closeModal(); }).catch(() => {});
+    p.userChoice.then(c => {
+      PWA.prompt = null; if (!c || c.outcome !== 'accepted') return;
+      const w = $('#wl-inst'); if (w) { w.innerHTML = '<p class="ok-l"><b>Installed.</b> You’ll find Panda Chinese on your home screen.</p>'; return; }   // the welcome screen stays open
+      closeModal();
+    }).catch(() => {});
     return;
   }
   if (t.dataset.voicedl !== undefined) voiceDownload();
@@ -11136,6 +11293,16 @@ function voiceWarn(why, detail) {
     <div class="vw-act"><button type="button" class="btn sm" data-vwoff>Turn listening off</button><button type="button" class="btn sm primary" data-vwok>OK</button></div>`);
   if (kind === 'none') $$('.skip-l').forEach(x => x.classList.add('vw-hl'));
 }
+// 1.5.0 (Damjan): a tiny bar at the first listening question of a visit, so a silent phone isn't taken for a broken app.
+// We can't read the phone's volume or silent switch, so it only reminds; it goes by itself, swipe it up or tap it. Shown 5 times at most.
+function sndTip() {
+  if (PWA.sndTip || S.settings.noListen || $('#vwarn') || (S.sndTip || 0) >= 5) return;
+  PWA.sndTip = true; S.sndTip = (S.sndTip || 0) + 1; save();
+  const b = vwBar(`<p class="vw-mini"><span aria-hidden="true">🔊</span> Listening: is your sound on?${isIOS ? ' <span class="muted">Check the silent switch too.</span>' : ''}</p>`);
+  b.classList.add('vwarn-mini'); b.dataset.vwtap = '1';
+  setTimeout(() => { if (b.isConnected) { b.classList.remove('on'); setTimeout(() => b.remove(), 300); } }, 4000);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#vwarn[data-vwtap]'); if (b) b.remove(); });
 // the installed app, first time: offer to save the voice (once)
 function pwaVoiceAsk() {
   if (S.vdlAsked || !vdlOk() || S.voiceDl === vdlFiles().length) return;
