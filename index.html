@@ -1882,8 +1882,13 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 .lp-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 2px}
 .lp-dots{display:flex;gap:7px;align-items:center;min-height:24px}
 .lp-dot{position:relative;width:9px;height:9px;border-radius:5px;border:0;padding:0;background:var(--line-2);cursor:pointer;transition:width .2s,background .2s}
-.lp-dot::after{content:"";position:absolute;inset:-9px -5px}
+.lp-dot::after{content:"";position:absolute;inset:-15px -5px}
 .lp-dot[aria-current="true"]{width:22px;background:var(--pri,var(--ink))}
+/* 1.5.0: 你好, the cloud and the name are one target (they open sync); cards and rows show a press */
+.lp-hi h1:has(.lp-sy){cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mcard,.gm-big,.gm-mini,.fav-open,details>summary,.sr-row,.mis-w{-webkit-tap-highlight-color:transparent}
+.mcard:active,.gm-big:active,.gm-mini:active,.fav-open:active,details>summary:active,.sr-row:active,.mis-w:active{background-color:var(--line);transition:background-color .05s}
+@media (prefers-reduced-motion:no-preference){.gm-big:active,.gm-mini:active,.mcard:active{transform:scale(.99)}}
 :root:not([data-style="cute"]) .lp-dot[aria-current="true"]{background:var(--red)}
 .lp-car{position:relative;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:-20px -16px 0;-webkit-overflow-scrolling:touch}
 .lp-car::-webkit-scrollbar{display:none}
@@ -11968,6 +11973,11 @@ setTimeout(() => {
 
 /* ----- next to "你好, name" on Learn: are you signed in? (a tap signs in, or opens My account) ----- */
 const SY_CLOUD = '<path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.3 9.2 4.4 4.4 0 0 0 7 18Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>';
+// 1.5.0 (Damjan): a tap anywhere on 你好, the name or the cloud does what the cloud does
+document.addEventListener('click', e => {
+  const h = e.target.closest && e.target.closest('.lp-hi h1'); if (!h || e.target.closest('#lp-sy, button, a, input')) return;
+  const b = $('#lp-sy', h); if (b) b.click();
+});
 function syBadge() {
   const on = !!(SY && SY.st.on), s = SY ? SY.status : '', em = on && SY.st.email ? SY.st.email.replace(/^(.{3}).*(@.*)$/, '$1…$2') : '';
   let cls = 'off', lg = 'Not synced · Sign in with Google', mark = '<path d="M5 4l14 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
