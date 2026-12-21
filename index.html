@@ -1718,6 +1718,12 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 [data-style="cute"] .hero .bigz{width:92px;height:92px;font-size:48px}
 [data-style="cute"] .hero-pd{position:absolute;left:calc(50% - 58px);bottom:calc(100% - 20px);width:116px;height:116px;pointer-events:none;z-index:2;transform-origin:50% 92%;animation:pdSway 3.6s ease-in-out infinite}
 [data-style="cute"] .hero-pd svg{width:100%;height:100%;display:block}
+/* 1.5.0: the hero panda can be tapped; in Classic it sits at the foot of the big character with its brush */
+.hero-pd svg{pointer-events:auto}
+[data-style="classic"] .hero{position:relative}
+[data-style="classic"] .hero-pd{position:absolute;right:6px;bottom:14px;width:84px;height:84px;z-index:2;pointer-events:none;transform-origin:50% 92%;animation:pdSway 3.6s ease-in-out infinite}
+[data-style="classic"] .hero-pd svg{width:100%;height:100%;display:block}
+@media (max-width:760px){[data-style="classic"] .hero-pd{width:64px;height:64px;right:0;bottom:16px}}
 @keyframes pdSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @media (max-width:760px){[data-style="cute"] .hero .bigz{width:72px;height:72px;font-size:38px}[data-style="cute"] .hero-pd{width:94px;height:94px;left:calc(50% - 47px);bottom:calc(100% - 16px)}}
 @media (prefers-reduced-motion:reduce){.hero-pd{animation:none}}
@@ -6179,9 +6185,9 @@ const PINK_HERO = '<circle cx="40" cy="46" r="19" fill="#2B2B2B"/><circle cx="16
   + '<g transform="translate(76 2) scale(1.2)"><path d="M18 15L12 30L17 27L19.5 31ZM22 15L28 30L23 27L20.5 31Z" fill="#FF7EB3" stroke="#2B2B2B" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 14C11 1 1 4 2 13C3 23 14 20 20 14ZM20 14C29 1 39 4 38 13C37 23 26 20 20 14Z" fill="#FF7EB3" stroke="#2B2B2B" stroke-width="2.4" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.8" fill="#fff"/><circle cx="31" cy="10" r="1.8" fill="#fff"/><ellipse cx="20" cy="14" rx="5" ry="5.6" fill="#E8559A" stroke="#2B2B2B" stroke-width="2.4"/></g>'
   + '<path d="M156 66C151 62.5 149 60 149 57.6C149 55.6 150.5 54.2 152.4 54.2C153.9 54.2 155.2 55 156 56.2C156.8 55 158.1 54.2 159.6 54.2C161.5 54.2 163 55.6 163 57.6C163 60 161 62.5 156 66Z" fill="#FF6FA8" stroke="#2B2B2B" stroke-width="1.8"/>';
 function pandaHero() {
-  if (!isCute()) return '';
+  if (!isCute()) return pandaSvg('happy', 'hero-pds');   // 1.5.0 Classic: the panda with its brush, as if it had just written the character
   if (!isPink()) return pandaSvg('happy', 'hero-pds');   // with its bamboo
-  return `<svg class="panda hero-pds" viewBox="0 0 200 200" aria-hidden="true">${PINK_HERO}</svg>`;
+  return `<svg class="panda hero-pds" viewBox="0 0 200 200" aria-hidden="true" data-nomood>${PINK_HERO}</svg>`;
 }
 function pandaSvg(mood, cls = '', id = '', noSeal = false) {
   return `<svg class="panda ${cls}"${id ? ` id="${id}"` : ''} viewBox="0 0 200 200" style="--bd:${(Math.random() * 4).toFixed(1)}s" aria-hidden="true"${noSeal ? ' data-noseal' : ''}>${pandaInner(mood, !noSeal)}</svg>`;
@@ -6195,7 +6201,8 @@ document.addEventListener('click', e => {
   let k; do { k = Math.floor(Math.random() * PD_TAP.length); } while (PD_TAP.length > 1 && k === svg._pdK); svg._pdK = k;
   const [cls, mood, snd] = PD_TAP[k], was = svg.innerHTML;
   PD_TAP.forEach(x => svg.classList.remove(x[0])); void svg.getBoundingClientRect(); svg.classList.add(cls);
-  setMood(svg, mood); const mine = svg.innerHTML;
+  if (svg.dataset.nomood === undefined) setMood(svg, mood);   // the round Sweet pink panda keeps its own face
+  const mine = svg.innerHTML;
   sfx(snd, 0, 1, true); buzz(12);
   setTimeout(() => { svg.classList.remove(cls); if (svg.innerHTML === mine) svg.innerHTML = was; }, 1100);
 });
@@ -7844,7 +7851,7 @@ function lUnitNext(u) { const prog = S.learn || {}, lvs = LEVELS.filter(l => l.u
 function lHeroInner(u) {
   const prog = S.learn || {}, { lvs, next, h } = lUnitNext(u), rec = lRec();
   const cap = next ? `${LEVELS.indexOf(h) ? 'Next lesson' : 'Start here'} · level ${lvs.indexOf(h) + 1} of ${lvs.length}` : rec ? `Unit ${u} complete · next lesson in Unit ${rec.unit}` : 'All levels done';
-  const html = `<span class="hero-z">${isCute() ? `<span class="hero-pd" aria-hidden="true">${pandaHero()}</span>` : ''}<span class="bigz hzf wipe" aria-hidden="true">${esc(h.icon)}</span></span><div class="hero-tx">
+  const html = `<span class="hero-z"><span class="hero-pd" aria-hidden="true">${pandaHero()}</span><span class="bigz hzf wipe" aria-hidden="true">${esc(h.icon)}</span></span><div class="hero-tx">
         <div class="cap red">${String(cap).split(' · ').map(s => `<span class="nw">${s}</span>`).join(' · ')}</div><div class="hero-t">${esc(h.title)}</div>
         <div class="hero-s">Unit ${h.unit}: ${esc(LUNITS[h.unit] || '')}. About ${lvMins(h)} minutes.</div>
         <button type="button" class="btn primary big" data-lstart="${h.id}">${prog[h.id] ? 'Play again' : beginWord()}</button></div>`;
