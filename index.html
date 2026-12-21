@@ -226,6 +226,8 @@ select.in{font-family:var(--hz),var(--ui);padding-right:28px}
 .wl tr.wl-r:active{background:var(--line-2)}
 .wl tr.wl-grp th{padding:18px 6px 6px;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:0;text-transform:none;border-bottom:1.5px solid var(--line-2)}
 .wl-seg{margin-left:auto}
+.wl-jump{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}.wl-jump .chip{min-width:44px;justify-content:center}
+.wl tr.wl-grp{scroll-margin-top:72px}
 .table-wrap{overflow-x:auto}
 table.wl{width:100%;border-collapse:collapse;font-size:16px}
 .wl th{text-align:left;font-weight:500;color:var(--muted);font-size:13px;padding:6px;border-bottom:1px solid var(--line-2)}
@@ -5214,10 +5216,10 @@ function wlRow(v, where) {
 function wlGrouped(rows) {
   const ti = t => Math.max(0, WL_TAGS.findIndex(x => x[0] === t)), lk = u => u.split('.').map(Number);
   const sorted = rows.map((v, i) => ({ v, i })).sort((a, b) => { const x = lk(a.v.u), y = lk(b.v.u); return (x[0] - y[0]) || ((x[1] || 0) - (y[1] || 0)) || (ti(a.v.tag) - ti(b.v.tag)) || (a.i - b.i); });
-  let last = '', out = '';
+  let last = '', lastU = '', out = '';
   for (const { v } of sorted) {
     const k = v.u + '|' + ti(v.tag);
-    if (k !== last) { last = k; const t = WL_TAGS[ti(v.tag)][1]; out += `<tr class="wl-grp"><th colspan="6" scope="colgroup">${v.u === '0' ? 'Unit 0' : 'Text ' + esc(v.u)}${t ? `<span class="muted"> · ${t}</span>` : ''}</th></tr>`; }
+    if (k !== last) { last = k; const t = WL_TAGS[ti(v.tag)][1], first = v.u !== lastU; lastU = v.u; out += `<tr class="wl-grp"${first ? ` id="wl-g-${esc(v.u.replace('.', '-'))}"` : ''}><th colspan="6" scope="colgroup">${v.u === '0' ? 'Unit 0' : 'Text ' + esc(v.u)}${t ? `<span class="muted"> · ${t}</span>` : ''}</th></tr>`; }
     out += wlRow(v, false);
   }
   return out;
@@ -5227,6 +5229,7 @@ function renderList() {
   const q = C.search.trim().toLowerCase(), byL = wlByLesson();
   const rows = list.filter(v => !q || v.h.includes(q) || v.e.toLowerCase().includes(q) || normPy(v.p, false).includes(normPy(q, false)));
   st.innerHTML = `<div class="list-head"><input id="c-search" class="in" type="search" placeholder="Search: 学, xue or study" value="${esc(C.search)}" aria-label="Search"><span class="muted">${rows.length} items</span><div class="seg wl-seg" role="group" aria-label="Show the words"><button type="button" data-wlgroup="all" aria-pressed="${!byL}">All</button><button type="button" data-wlgroup="lesson" aria-pressed="${byL}">By lesson</button></div></div>
+    ${byL && rows.length ? `<nav class="wl-jump" aria-label="Jump to a lesson">${[...new Set(rows.map(v => v.u))].sort((a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return (x[0] - y[0]) || ((x[1] || 0) - (y[1] || 0)); }).map(u => `<button type="button" class="chip" data-wljump="${esc(u)}">${u === '0' ? 'Unit 0' : esc(u)}</button>`).join('')}</nav>` : ''}
     <div class="table-wrap"><table class="wl${byL ? ' wl-byl' : ''}"><thead><tr><th><span class="sr">Favourite</span></th><th>Chinese</th><th>Pinyin</th><th>English</th>${byL ? '' : '<th>Where</th>'}<th><span class="sr">Audio</span></th><th>Your record</th></tr></thead><tbody>
     ${byL ? wlGrouped(rows) : rows.map(v => wlRow(v, true)).join('')}
     </tbody></table></div>`;
@@ -8555,6 +8558,8 @@ function closeModal() {
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-wlgroup]');
   if (g) { S.settings.wlGroup = g.dataset.wlgroup === 'lesson' ? 'lesson' : 'all'; save(); renderList(); return; }
+  const j = e.target.closest('[data-wljump]');
+  if (j) { const h = document.getElementById('wl-g-' + j.dataset.wljump.replace('.', '-')); if (h) h.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
   if (e.target.closest('button, a, input, label')) return;
   const r = e.target.closest('tr[data-wrow]'); if (r) openWord(r.dataset.wrow);
 });
