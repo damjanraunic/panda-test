@@ -2819,6 +2819,22 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.85,.2,1)}
 :root .modal.st-nav .qs-grp .card-actions,:root .modal .st-nav .qs-grp .card-actions,:root .qs-grp>.card-actions{justify-content:flex-start;margin:14px 0 22px}
 @media (max-width:760px){:root .qs-grp>.card-actions .btn.primary{flex:1 1 100%;justify-content:center;min-height:52px}}
 
+/* ===================== what you open is always in sight ===================== */
+main{border-bottom:var(--pk-room,0) solid transparent}
+/* a card higher than the screen scrolls inside, with Done always at its bottom edge */
+:root .pk.open .pk-c{display:flex;flex-direction:column;max-height:var(--pk-max,none)}
+.pk-h{flex:none}
+.pk.open .pk-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:0}
+.pk-f{position:sticky;bottom:0;margin:0 -18px;padding:10px 18px 16px;background:linear-gradient(transparent,var(--surface) 10px)}
+:root[data-style="cute"] .pk-f{background:linear-gradient(transparent,var(--card) 10px)}
+:root .pk-b .pk-ok{margin:0}
+.w-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* a choice keeps its width when the tick comes, so the buttons after it stay where they are */
+:root .chip:not(.hzf):not(:has(.hrt)){padding-inline:11px}
+:root .chip[aria-pressed="false"]:not(.hzf):not(:has(.hrt)){padding-inline:20px}
+html{scroll-padding-bottom:96px}
+:root .w-bar i{min-width:6px;border-radius:3px}
+
 /* ===== 1.6.0: the frame around everything you answer, and the results (player.js) ===== */
 :root{--sel:var(--ink);--sel-bg:var(--paper2);--sel-ink:var(--ink)}
 :root[data-style="cute"]{--sel:#E0A526;--sel-bg:#FFF6DC;--sel-ink:#3B2F2A}
@@ -6021,8 +6037,7 @@ function charFilters() {
   return pickCard('c', `<b>${unitsText(C.units, [0, 1, 2, 3, 4, 5])}</b><small>${kt ? kt[0].toUpperCase() + kt.slice(1) + ' words' : 'No words'}${only.length ? `, only ${only.join(' and ')}` : ''}</small>`,
     `<div class="frow"><span class="flabel">Units</span>${unitChips([0, 1, 2, 3, 4, 5], u => C.units.has(u), 'cunit')}</div>
       <div class="frow"><span class="flabel">Include</span>${chip('Core', C.core, 'data-cf="core"')}${chip('Extension', C.ext, 'data-cf="ext"')}${chip('Unit 0 phrases', C.ph, 'data-cf="ph"')}${chip('Names', C.names, 'data-cf="names"')}</div>
-      <div class="frow"><span class="flabel">Only</span>${chip(HEART + ' Favourites', C.fav, 'data-cf="fav"')}${chip('Words I missed', C.weak, 'data-cf="weak"')}</div>
-      <div class="frow"><span class="flabel">Or</span>${chip('My word lists…', false, 'data-wlopen')}</div>`);
+      <div class="frow"><span class="flabel">Only</span>${chip(HEART + ' Favourites', C.fav, 'data-cf="fav"')}${chip('Words I missed', C.weak, 'data-cf="weak"')}</div>`);
 }
 function renderChars() {
   if (C.screen === 'menu') {
@@ -6229,7 +6244,7 @@ const G = { id: null };
 function renderGrammar() {
   if (!G.id) {
     const sumOn = G.mode === 'sum', rowsOf = u => GRAMMAR.filter(g => g.u === u && (!G.fav || favUnitsOf(g.drill).some(x => isFav(x.key)))).map(g => { const st = S.sets['gd-' + g.id]; return `<button type="button" class="set-row g-row" data-gram="${g.id}"><span class="g-zh">${esc(g.zh)}</span><span class="set-src">${esc(g.title)}</span>${st ? `<span class="badge ${st.got === st.max ? 'full' : ''}">${st.got}/${st.max}</span>` : '<i class="go-i" aria-hidden="true"></i>'}</button>`; }).join('');
-    main.innerHTML = `${pageHead('Grammar', { cap: sumOn ? 'Each unit on one page' : '', how: 'h2' })}${howto('h2', `<p>Each page explains one rule from the language points in 1.3 and 2.3 and the notes after the texts. You get the rule in plain words, examples with pinyin and English (tap the speaker to hear them), the typical mistakes marked in red, and a short drill at the bottom.</p><p>The drill works like the book exercises: type your answers, then “Check answers”. Use the buttons at the bottom of a page to go to the previous or next point.</p><p><b>Summary</b> shows the grammar of a unit on one page: every rule in a line or two with an example, and the usual mistakes under “Watch out”. You can print it.</p>`)}
+    main.innerHTML = `${pageHead('Grammar', { how: 'h2' })}${howto('h2', `<p>Each page explains one rule from the language points in 1.3 and 2.3 and the notes after the texts. You get the rule in plain words, examples with pinyin and English (tap the speaker to hear them), the typical mistakes marked in red, and a short drill at the bottom.</p><p>The drill works like the book exercises: type your answers, then “Check answers”. Use the buttons at the bottom of a page to go to the previous or next point.</p><p><b>Summary</b> shows the grammar of a unit on one page: every rule in a line or two with an example, and the usual mistakes under “Watch out”. You can print it.</p>`)}
       <div class="frow"><span class="flabel">Show</span><div class="seg" role="group" aria-label="Show"><button type="button" aria-pressed="${!sumOn}" data-gmode="drills">Drills</button><button type="button" aria-pressed="${sumOn}" data-gmode="sum">Summary</button></div>${sumOn ? '' : chip(HEART + ' Only favourites', !!G.fav, 'data-gfav')}</div>
       ${sumOn ? gsumHtml() : [1, 2, 3, 4, 5].map(u => { const rows = rowsOf(u); if (G.fav) return `<section class="cat"><h2>${UNIT_NAMES[u]}</h2>${rows}</section>`; const n = GRAMMAR.filter(g => g.u === u).length; return foldUnit('g', u, `<div class="cat">${rows}</div>`, `${n} rules`); }).join('')}`;
     return;
@@ -6739,8 +6754,8 @@ function mkMenu() {
     <p class="lead mk-lead">Just like the midterm: 50 questions, 100 points, about 45–60 minutes.</p>
     <div class="setup">
       <div class="frow"><span class="flabel">Timer</span><div class="seg">${[0, 45, 60, 90].map(m => `<button type="button" aria-pressed="${MK.timerMin === m}" data-mktmin="${m}">${m ? m + ' min' : 'No timer'}</button>`).join('')}</div></div>
-      ${MK.timerMin ? '<p class="onscreen">The exam is submitted automatically when the time runs out.</p>' : ''}</div>
-    <div class="go-row"><button type="button" class="btn primary big" data-mkstart>Start exam</button><span class="go-sub">50 questions · ${MK.timerMin ? `${MK.timerMin} min` : 'no timer'}</span></div>
+      </div>
+    <div class="go-row"><button type="button" class="btn primary big" data-mkstart>Start exam</button><span class="go-sub">50 questions · ${MK.timerMin ? `ends by itself after ${MK.timerMin} min` : 'no timer'}</span></div>
     ${Object.keys(S.favs || {}).some(k => k.startsWith('m:')) ? `<p><button type="button" class="btn" data-mkfavs>Practise your saved mock questions (${Object.keys(S.favs).filter(k => k.startsWith('m:')).length})</button></p>` : ''}
     ${MK.hist.length ? `<div class="mk-hist"><h2>Your mock exams on this device</h2><table>${MK.hist.slice(0, 10).map(h => `<tr><td>${esc(h.when)}</td><td>${h.got} / ${h.max || 100}${h.pending ? ` <span class="muted small">(${h.pending} pts not graded)</span>` : ''}</td></tr>`).join('')}</table></div>` : ''}`;
   resSide('mock');
@@ -10765,7 +10780,7 @@ document.addEventListener('click', e => {
     W.stripOpen = !W.stripOpen; const s = $('#w-strip');
     s.classList.toggle('open', W.stripOpen); s.classList.toggle('row', !W.stripOpen);
     t.textContent = W.stripOpen ? 'Show less' : 'Show all';
-    if (isPhone() && W.stripOpen) setTimeout(() => s.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    if (W.stripOpen) keepSeen(t, s);
     return wCenterStrip();
   }
   if (d.wmenu !== undefined) { W.screen = 'menu'; setFocus(false); return renderWriting(); }
@@ -13106,10 +13121,11 @@ const wBar = list => { const n = [0, 0, 0, 0]; list.forEach(v => n[wBand(v.h)]++
   return `<div class="bar4 w-bar" role="img" aria-label="${n[3]} known, ${n[2]} getting there, ${n[1]} weak, ${n[0]} not practised">${[[3, 'var(--ink)'], [2, 'var(--muted)'], [1, 'var(--red)'], [0, 'var(--line)']].map(([k, c]) => n[k] ? `<i style="flex:${n[k]};background:${c}"></i>` : '').join('')}</div>`; };
 const W_BAND = ['not practised', 'weak', 'getting there', 'known'];
 function wStatHtml(list) {
-  if (!list.length) return '';
+  const lists = '<button type="button" class="btn sm" data-wlopen>My lists</button>';
+  if (!list.length) return `<div class="w-stat"><div class="w-acts">${lists}</div></div>`;
   const known = list.filter(v => wKnown(v.h)).length, seen = list.some(v => wLevel(v.h) >= 0);
   return `<div class="w-stat"><div class="w-stat-t"><b class="bn">${known}</b> <span class="box-s">of ${list.length} words known</span></div>${wBar(list)}
-    ${seen ? '' : '<p class="small muted">Practise a few words and the bar starts to fill in.</p>'}<button type="button" class="btn sm" data-wweak="10">Practise my weakest words</button></div>`;
+    ${seen ? '' : '<p class="small muted">Practise a few words and the bar starts to fill in.</p>'}<div class="w-acts"><button type="button" class="btn sm" data-wweak="10">Practise my weakest words</button>${lists}</div></div>`;
 }
 // questions about one word (Daily practice and “Practise my weakest words”): weak words get the easier kinds
 function wordQ(v) {
@@ -13169,8 +13185,8 @@ function wlParse(txt) {
 }
 function openLists() {
   const ls = wlAll(), on = S.wlistOn, m = $('#modal'); m.classList.remove('sheet');
-  m.innerHTML = `<div class="modal-box help-box wl-box" role="dialog" aria-modal="true" aria-label="My word lists"><button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
-    <h1 class="view-title">My word lists</h1>
+  m.innerHTML = `<div class="modal-box help-box wl-box" role="dialog" aria-modal="true" aria-label="My lists"><button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
+    <h1 class="view-title">My lists</h1>
     <p class="muted">Your own lists of words, for example the words for your next dictation. Practise them in any way in Words and Writing, or print them.</p>
     ${ls.length ? `<div class="wl-ls">${ls.map(([id, l]) => `<div class="wl-li${id === on ? ' on' : ''}"><div class="wl-lt"><b>${esc(l.n)}</b><small>${l.w.length} word${l.w.length === 1 ? '' : 's'}${id === on ? ' · in use' : ''}</small><span class="hzf wl-prev">${esc(l.w.slice(0, 8).join(' '))}${l.w.length > 8 ? ' …' : ''}</span></div>
       <div class="wl-la">${id === on ? `<button type="button" class="btn sm" data-wluse="">Stop using</button>` : `<button type="button" class="btn sm primary" data-wluse="${id}">Use</button>`}<button type="button" class="btn sm" data-wledit="${id}">Edit</button><button type="button" class="btn sm" data-wlprint="${id}">Print</button></div></div>`).join('')}</div>` : '<p class="empty">No lists yet.</p>'}
@@ -13184,7 +13200,7 @@ function openListEdit(id, add) {
   WLS.q = ''; if (WLS.unit === null) WLS.unit = lCurUnit();
   const m = $('#modal'); m.classList.remove('sheet');
   m.innerHTML = `<div class="modal-box help-box wl-box wl-ed" role="dialog" aria-modal="true" aria-label="${l ? 'Edit list' : 'New list'}"><button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
-    <button type="button" class="link bk st-back" data-wllists>${BACK}My word lists</button>
+    <button type="button" class="link bk st-back" data-wllists>${BACK}My lists</button>
     <h1 class="view-title">${l ? 'Edit list' : 'New list'}</h1>
     <h2 class="cap">Name</h2><input class="in wl-nm" id="wl-name" maxlength="40" aria-label="List name" value="${esc(WLS.edit.n)}">
     <h2 class="cap">Paste or type words</h2>
@@ -13272,7 +13288,7 @@ document.addEventListener('click', e => {
 function wlWordHtml(h) {
   if (!VALL[h]) return '';
   const ls = wlAll(), inN = ls.filter(([, l]) => l.w.includes(h)).length;
-  return `<details class="more wm-lists"><summary>Add to a word list${inN ? ` · in ${inN}` : ''}</summary><div class="frow wrap">${ls.map(([id, l]) => `<button type="button" class="chip" data-wltog="${id}" data-h="${esc(h)}" aria-pressed="${l.w.includes(h)}">${esc(l.n)}</button>`).join('')}<button type="button" class="chip" data-wlnew="${esc(h)}">+ New list</button></div></details>`;
+  return `<details class="more wm-lists"><summary>Add to my lists${inN ? ` · in ${inN}` : ''}</summary><div class="frow wrap">${ls.map(([id, l]) => `<button type="button" class="chip" data-wltog="${id}" data-h="${esc(h)}" aria-pressed="${l.w.includes(h)}">${esc(l.n)}</button>`).join('')}<button type="button" class="chip" data-wlnew="${esc(h)}">+ New list</button></div></details>`;
 }
 
 /* ----- Dictation on paper: the app says the words one by one, you write them by hand, then check them ----- */
@@ -13285,7 +13301,7 @@ function dcSetup() {
   const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" aria-pressed="${String(DC[k]) === String(v)}" data-dcset="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   st.innerHTML = `<div class="dc-box">
     <p><b>${n} word${n === 1 ? '' : 's'}</b>${L ? ` from “${esc(L.n)}”` : ''} · about ${mins} min. Get a pen and paper: the app says each word, you write it in characters. At the end you check your answers.</p>
-    ${n > 40 ? `<p class="small">That’s a long dictation. Tip: make a word list with just the words you need (<button type="button" class="link" data-wlopen>My lists</button>).</p>` : ''}
+    ${n > 40 ? `<p class="small">That’s a long dictation. Tip: make a list with just the words you need (<button type="button" class="link" data-wlopen>My lists</button>).</p>` : ''}
     <div class="qs-line"><b>Order</b>${seg('order', [['list', L ? 'List order' : 'Book order'], ['random', 'Random']])}</div>
     <div class="qs-line"><b>Say each word</b>${seg('twice', [['false', 'Once'], ['true', 'Twice']])}</div>
     <div class="qs-line"><b>Time to write</b>${seg('wait', [[5, '5 s'], [8, '8 s'], [12, '12 s'], [20, '20 s']])}</div>
@@ -13637,6 +13653,47 @@ function growOut(p) {
   }
 }
 
+/* ----- what you open is always in sight: the page glides just far enough, and the line you tapped never leaves the screen ----- */
+const SEEN = { raf: 0 };
+// the bottom of what can be seen: above the tab bar on a phone
+function seenLow() { const tb = $('#tabbar'), r = tb && tb.offsetHeight ? tb.getBoundingClientRect() : null; return r && r.top > innerHeight / 2 ? r.top : innerHeight; }
+function seenBox(el) {
+  for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowY) && p.scrollHeight > p.clientHeight) return p;
+  return null;
+}
+const seenStop = () => cancelAnimationFrame(SEEN.raf);
+// a touch, the wheel or a key takes over at once
+['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(t => window.addEventListener(t, seenStop, { passive: true, capture: true }));
+function glide(box, dy, ms, done) {
+  seenStop();
+  const y0 = box ? box.scrollTop : scrollY, to = y => { if (box) box.scrollTop = y; else window.scrollTo(0, y); };
+  if (uiStill() || !ms) { to(y0 + dy); if (done) done(); return; }
+  const t0 = performance.now(), at = () => box ? box.scrollTop : scrollY; let last = y0;
+  const step = now => {
+    if (Math.abs(at() - last) > 2) { if (done) done(); return; }   // another page, or you scrolled: leave it
+    const t = Math.min(1, Math.max(0, now - t0) / ms); to(y0 + dy * (1 - Math.pow(1 - t, 3))); last = at();
+    if (t < 1) SEEN.raf = requestAnimationFrame(step); else { if (done) done(); }
+  };
+  SEEN.raf = requestAnimationFrame(step);
+}
+// how far to move so that everything from the tapped line (top) to the end of what opened (bottom) can be seen
+function seenBy(top, bottom, box) {
+  const b = box && box.getBoundingClientRect(), lo = (b ? Math.max(0, b.top) : 0) + 10, hi = Math.min(b ? b.bottom : innerHeight, seenLow()) - 12;
+  return top < lo ? top - lo : bottom > hi ? Math.min(bottom - hi, top - lo) : 0;
+}
+function keepSeen(line, body) {
+  requestAnimationFrame(() => {
+    if (!line.isConnected || !body.isConnected) return;
+    const box = seenBox(line), last = body.lastElementChild || body, end = Math.max(last.getBoundingClientRect().bottom, line.getBoundingClientRect().bottom) + 8;
+    const dy = seenBy(line.getBoundingClientRect().top, end, box); if (Math.abs(dy) > 2) glide(box, dy, 280);
+  });
+}
+// units, "More", "Read the conversation again" and every other line that unfolds
+document.addEventListener('click', e => {
+  const s = e.target.closest('summary'), d = s && s.parentElement; if (!d || d.open || d.tagName !== 'DETAILS') return;
+  requestAnimationFrame(() => { if (d.open) keepSeen(s, d); });
+}, true);
+
 /* ----- the window (#modal) and the message panel ----- */
 const GR_W = { on: false, copy: null, box: null };
 // called by closeModal before the window is emptied; if another window opens in its place, nothing moves
@@ -13655,29 +13712,50 @@ function umPlace(w) {
     m.style.animation = 'none'; UM.y = Math.round(Math.max(10, Math.min(r.top - 8, low - m.offsetHeight - 10)));
     w.style.setProperty('--um-y', UM.y + 'px');
   }
+  // a list under a button low on a computer screen moves up until all of it can be seen
+  else { m.style.top = ''; m.style.animation = 'none'; const over = m.getBoundingClientRect().bottom - innerHeight + 12; if (over > 0) m.style.top = m.offsetTop - Math.min(over, m.getBoundingClientRect().top - 12) + 'px'; }
   GR.el = b; GR.at = performance.now(); growIn('menu', m);
 }
 
 /* ----- one line that says what is chosen, and opens into a card with all the choices (Words, Writing, Book exercises) ----- */
-const PK = { open: null };
+const PK = { open: null, back: null, end: null };
+let pkScroll = 0;
 function pickCard(id, sum, body) {
-  const on = PK.open === id;
+  const on = PK.open === id, old = on && $('.pk.open .pk-b');
+  if (old && (pkScroll = old.scrollTop)) queueMicrotask(() => { const b = $('.pk.open .pk-b'); if (b) b.scrollTop = pkScroll; });   // a choice draws the page again
   return `<div class="pk${on ? ' open' : ''}" data-pk="${id}"><div class="pk-c"><button type="button" class="pk-h" data-pkbtn aria-expanded="${on}"><span class="pk-s">${sum}</span>${CHEV}</button>
-    <div class="pk-b"${on ? '' : ' inert'}>${body}<button type="button" class="btn primary pk-ok" data-pkbtn>Done</button></div></div></div>`;
+    <div class="pk-b"${on ? '' : ' inert'}>${body}<div class="pk-f"><button type="button" class="btn primary pk-ok" data-pkbtn>Done</button></div></div></div></div>`;
 }
 function pkSet(id) {
   const was = PK.open; if (was === id) return; PK.open = id;
+  let high = 0; if (id) document.body.style.setProperty('--pk-max', Math.round(seenLow() - 22) + 'px');
   [was, id].forEach(k => {
     const p = k && $(`.pk[data-pk="${k}"]`); if (!p) return;
     const on = k === id, c = $('.pk-c', p), b = $('.pk-b', p), h0 = c.offsetHeight;
     p.classList.toggle('open', on); b.inert = !on; $('.pk-h', p).setAttribute('aria-expanded', on);
-    const h1 = c.offsetHeight; if (uiStill()) return;
+    const h1 = c.offsetHeight; if (on) high = h1; if (uiStill()) return;
     p.classList.add('mv');
     c.getAnimations().forEach(a => a.cancel());
     c.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: on ? 260 : 170, easing: on ? GR_IN : GR_OUT }).onfinish = () => p.classList.remove('mv');
     b.animate(on ? [{ opacity: 0 }, { opacity: 0, offset: .15 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: on ? 220 : 80, fill: on ? 'none' : 'both' }).onfinish = e => { if (!on) setTimeout(() => e.target.cancel(), 120); };
   });
   document.body.classList.toggle('pkon', !!PK.open);
+  pkSeen(id, high);
+}
+// the whole card is in sight while it is open; closing takes the page back to where it was, unless you scrolled yourself
+function pkSeen(id, h) {
+  const B = document.body, room = px => B.style.setProperty('--pk-room', px + 'px');
+  if (!id) {
+    const mine = PK.back !== null && Math.abs(scrollY - PK.end) < 3, max = document.documentElement.scrollHeight - innerHeight - (parseFloat(B.style.getPropertyValue('--pk-room')) || 0);
+    const to = mine ? PK.back : Math.min(scrollY, Math.max(0, max)); PK.back = null;
+    if (Math.abs(to - scrollY) > 1) glide(null, to - scrollY, 200, () => room(0)); else room(0);
+    return;
+  }
+  const p = $(`.pk[data-pk="${id}"]`); if (!p) return;
+  const top = p.getBoundingClientRect().top;
+  const dy = seenBy(top, top + h, null), y0 = scrollY;
+  const max = document.documentElement.scrollHeight - innerHeight - y0; if (dy > max) room(Math.ceil(dy - max));
+  if (Math.abs(dy) > 2) { PK.back = y0; PK.end = Math.round(y0 + dy); glide(null, dy, 260); } else PK.back = null;
 }
 const pkClose = () => pkSet(null);
 document.addEventListener('click', e => {
@@ -13770,7 +13848,9 @@ function navTo(v) {
   const lvl = nbLevel();
   if (lvl > 0 && !TUT.on) { clearTimeout(nbT); NB.skip++; NB.after = doIt; history.go(-lvl); } else doIt();
 }
-function nbPush(from, to) { for (let k = from + 1; k <= to; k++) history.pushState({ lid: NB.lid, ov: k }, ''); }
+// an open choice card scrolls the page back by itself; the browser must not put it where it was when the step was made
+const nbScroll = m => { try { history.scrollRestoration = m; } catch (e) { /* ignore */ } };
+function nbPush(from, to) { if (document.body.classList.contains('pkon')) nbScroll('manual'); for (let k = from + 1; k <= to; k++) history.pushState({ lid: NB.lid, ov: k }, ''); }
 let nbT = 0;
 function nbSync() {
   clearTimeout(nbT);
@@ -13788,6 +13868,7 @@ function nbSessExit() {
   if (b) b.click(); else { setFocus(false); setLesson(false); go(); }
 }
 window.addEventListener('popstate', e => {
+  if (history.scrollRestoration === 'manual') setTimeout(() => nbScroll('auto'), 60);
   const st = e.state;
   if (NB.exiting) { history.back(); return; }
   if (NB.skip) { NB.skip--; if (!NB.skip && NB.after) { const f = NB.after; NB.after = null; f(); } return; }
