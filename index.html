@@ -5828,12 +5828,15 @@ const recCtx = () => acWake(REC);
 const acBack = () => { if (!document.hidden) [REC, SFX].forEach(H => { if (H.ctx) { H.check = true; acWake(H); acRuns(H, 1000); } }); };
 document.addEventListener('visibilitychange', acBack);
 window.addEventListener('pageshow', e => { if (e.persisted) acBack(); });
+// 1 in a telephone number is said yāo: 电话：…, 传真：… and 电话号码是… are spoken with 幺 (the text on the screen stays the same)
+const telSay = t => String(t).replace(/(电话：|传真：|电话号码是)([\d\-零一二三四五六七八九，()\s]+)/g, (m, a, n) => /[1一]/.test(n)
+  ? a + n.replace(/[()]/g, '').trim().replace(/\s+/g, '，').replace(/-/g, '，').replace(/\d/g, d => DIG[d]).replace(/一/g, '幺') : m);
 // A dialogue line has its own clip, spoken in the voice of its character (key: "spk:<name>|<text>").
 function recClip(text, spk) {
   const r = voiceRate(), sp = r <= 0.7 ? 's' : r < 1 ? 'm' : 'n', t = String(text).trim(), k = fnv(t), cl = REC.idx.clips;
   const kd = spk ? fnv(`spk:${spk}|${t}`) : null;
   const c = (kd && (cl[sp] || {})[kd]) || (!spk && (cl.t || {})[k]) || (sp === 's' && (cl.v || {})[k]) || (cl[sp] || {})[k] || (cl.n || {})[k];
-  // 幺 (1 in phone numbers, yāo) that is not recorded yet: the older recording with 一
+  // 幺 that is not recorded yet: the older recording with 一
   if (!c && t.includes('幺')) return recClip(t.replace(/幺/g, '一'), spk);
   return c ? { file: REC.idx.files[c[0]], a: c[1] / 1000, z: c[2] / 1000, rate: 1 } : null;
 }
@@ -5866,16 +5869,16 @@ function ttsOne(text, done) {
 function sayOne(text, tok, spk) {
   text = String(text).trim();
   return new Promise(done => {
-    const ctx = recOn() && recCtx(), c = ctx && recClip(text, spk);
+    const tel = telSay(text), ctx = recOn() && recCtx(), c = ctx && ((tel !== text && recClip(tel, spk)) || recClip(text, spk));
     if (!c) {
       if (recWanted() && REC.st === 'none') voiceWarn('weak');
       else if (recOn() && !ctx) voiceWarn('play', 'no Web Audio');
-      return ttsOne(text, done);
+      return ttsOne(tel, done);
     }
     // a slow connection: after 4 s the device's voice speaks; the recording keeps loading for next time
     let late = false, t = 0;
-    const fallback = why => { voiceWarn(why === 'play' ? 'play' : 'weak', why === 'play' ? 'cannot play ' + c.file : ''); if (tok === seqTok) ttsOne(text, done); else done(); };
-    const device = () => { if (tok === seqTok) ttsOne(text, done); else done(); };
+    const fallback = why => { voiceWarn(why === 'play' ? 'play' : 'weak', why === 'play' ? 'cannot play ' + c.file : ''); if (tok === seqTok) ttsOne(tel, done); else done(); };
+    const device = () => { if (tok === seqTok) ttsOne(tel, done); else done(); };
     const play = again => acLive(REC).then(live => {
       if (tok !== seqTok) return done();
       if (!live) return device();   // the phone gives no sound without a tap: the next tap opens it again
