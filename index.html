@@ -2774,6 +2774,13 @@ main{border-bottom:var(--pk-room,0) solid transparent}
 html{scroll-padding-bottom:96px}
 :root .w-bar i{min-width:6px;border-radius:3px}
 
+/* the way back (place.js): in a window opened from another one "← name" is the way out, so there is no second button beside it */
+:root .modal-box.st-ret>.modal-x,:root .modal-box.st-sub:not(.st-dir)>.modal-x{display:none}
+:root .crumbs.pl-back{margin:0 0 10px}
+@media (max-width:760px){:root .crumbs.pl-back .bk{width:auto;height:36px;font-size:15px;gap:4px;padding:0 14px 0 8px}}
+:root .modal-box.st-ret>.st-back{display:flex;width:fit-content;margin:0 auto 8px 0;justify-self:start}
+body.pl-go main{visibility:hidden}
+
 /* ===== 1.6.0: the frame around everything you answer, and the results (player.js) ===== */
 :root{--sel:var(--ink);--sel-bg:var(--paper2);--sel-ink:var(--ink)}
 :root[data-style="cute"]{--sel:#E0A526;--sel-bg:#FFF6DC;--sel-ink:#3B2F2A}
@@ -6499,7 +6506,7 @@ document.addEventListener('click', e => {
   if (d.gsu) { G.su = +d.gsu; return renderGrammar(); }
   if (d.gsprint !== undefined) return gsumPrint();
   if (d.gsum) { G.mode = 'sum'; G.id = null; G.su = +d.gsum; setFocus(false); if (view === 'grammar') { renderGrammar(); window.scrollTo({ top: 0 }); } else navTo('grammar'); return; }
-  if (d.gslv) { const lv = LEVELS.find(l => l.id === d.gslv); if (!lv) return; if (view !== 'learn') { navTo('learn'); setTimeout(() => lOpen(lv.id), 150); } else { lPath(); lOpen(lv.id); } return; }
+  if (d.gslv) { return lOpen(d.gslv); }
 });
 
 /* ----- your last results (1.2.0): Practice test and Quick challenge results are kept in S.res (newest first, at most 30);
@@ -9756,16 +9763,16 @@ document.addEventListener('click', e => {
   const r = e.target.closest('tr[data-wrow]'); if (r) openWord(r.dataset.wrow);
 });
 document.addEventListener('click', e => {
-  if (e.target.id === 'modal') return closeModal();
+  if (e.target.id === 'modal') return plTyped(plBox()) ? undefined : winUp();
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
   if (d.wordopen) return openWord(d.wordopen);
-  if (d.modalclose !== undefined) return closeModal();
+  if (d.modalclose !== undefined) return winUp();
   if (d.wmreplay !== undefined) return wmPlay();
   if (d.wmpractise) { const ch = d.wmpractise; closeModal(); W.sel = new Set(wGroups().map(g => g.id)); W.mode = 'trace'; W.screen = 'session'; W.i = Math.max(0, wList().indexOf(ch)); setFocus(true); if (location.hash === '#writing') renderWriting(); else navTo('writing'); return; }
   if (d.settings !== undefined) return openSettings();
   if (d.voicemore !== undefined) { const v = $('#voice-more'); v.hidden = !v.hidden; t.textContent = v.hidden ? 'Details' : 'Hide'; }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) winUp(); });
 // Windows and the keyboard: while a window is open the page behind it is inert (Tab and screen readers stay in the window);
 // when it closes, focus goes back to where it was
 var MA = { open: false, back: null }; // var: closeModal may run before this line
@@ -10354,9 +10361,9 @@ document.addEventListener('click', e => {
 const MSGS = [
   // Keep each message short: one or two sentences, details under "More".
   { id: 'install-1', when: () => !isStandalone(), title: 'Install the app', html: () => `<p>Panda Chinese can now be installed on your phone. It opens like an app and works without internet.</p><p><button type="button" class="btn sm" data-install>How to install</button></p>${msgMore(`<p><b>iPhone and Safari:</b> ${SAFARI_WHY}</p>`)}` },
-  { id: 'voice-1', title: 'The voice is still improving', html: () => `<p>The recorded voice is still being fine-tuned and gets better with every update.</p>${msgMore('<p>Some words or tones may not sound perfect yet. No sound right now? Turn off listening exercises in Settings.</p><p><button type="button" class="btn sm" data-settings>Open Settings</button></p>')}` },
+  { id: 'voice-1', title: 'The voice is still improving', html: () => `<p>The recorded voice is still being fine-tuned and gets better with every update.</p>${msgMore('<p>Some words or tones may not sound perfect yet. No sound right now? Turn off listening exercises in Settings.</p><p><button type="button" class="btn sm" data-stpage="learning">Open Settings</button></p>')}` },
   { id: 'refresh-1', title: 'Getting the newest version', html: () => `<p>If the app looks old, refresh the page.</p>${msgMore(`<ul><li><b>Computer:</b> Ctrl+F5 (Mac: Cmd+Shift+R)</li><li><b>Phone:</b> pull the page down, or close the tab and open the app again</li></ul><p class="small muted">This also applies when you open the app from a bookmark or your Home Screen. You’re on version ${APP_VERSION}.</p>`)}` },
-  { id: 'safari-1', title: 'Keep your progress safe', html: () => `<p>Your progress is saved in this browser. Turn on Sync in Settings (My account), or save a backup now and then.</p><p><button type="button" class="btn sm" data-settings>Save a backup</button></p>${msgMore('<p><b>iPhone, iPad or Mac with Safari?</b> Safari deletes saved progress after 7 days without opening the app.</p><ul><li><b>iPhone and iPad:</b> Share → Add to Home Screen, and open the app from there.</li><li><b>Mac:</b> use Chrome, Edge or Firefox.</li></ul>')}` }
+  { id: 'safari-1', title: 'Keep your progress safe', html: () => `<p>Your progress is saved in this browser. Turn on Sync in Settings (My account), or save a backup now and then.</p><p><button type="button" class="btn sm" data-stpage="progress">Save a backup</button></p>${msgMore('<p><b>iPhone, iPad or Mac with Safari?</b> Safari deletes saved progress after 7 days without opening the app.</p><ul><li><b>iPhone and iPad:</b> Share → Add to Home Screen, and open the app from there.</li><li><b>Mac:</b> use Chrome, Edge or Firefox.</li></ul>')}` }
 ];
 function msgMore(html) { return `<details class="msg-more"><summary>More</summary>${html}</details>`; }
 const msgList = () => MSGS.filter(m => !m.when || m.when());
@@ -10383,9 +10390,10 @@ document.addEventListener('click', e => {
   const p = $('#msg-panel'); if (!p) return;
   if (e.target.closest('[data-msgs]')) { toggleMsgs(); return; }
   if (e.target.closest('[data-msgclose]')) { toggleMsgs(false); return; }
-  if (!p.hidden && (!e.target.closest('#msg-panel') || e.target.closest('[data-settings]'))) toggleMsgs(false);
+  // a window opened from a message lies over the panel; closing it comes back to the messages
+  if (!p.hidden && !e.target.closest('#msg-panel') && !(plSnaps.get(e) || {}).win) toggleMsgs(false);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = $('#msg-panel'); if (p && !p.hidden) toggleMsgs(false); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !(plSnaps.get(e) || {}).win) { const p = $('#msg-panel'); if (p && !p.hidden) toggleMsgs(false); } });
 
 /* ----- voice settings ----- */
 const VOICE_RATES = [['Slow', 0.6], ['Medium', 0.85], ['Normal', 1]];
@@ -10507,11 +10515,9 @@ function srRender(raw) {
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-srgram],[data-srlv]'); if (!t) return;
+  if (t.dataset.srlv) return lOpen(t.dataset.srlv);
   closeModal();
   if (t.dataset.srgram) { G.id = t.dataset.srgram; setFocus(true); if (view !== 'grammar') navTo('grammar'); else renderGrammar(); return; }
-  const lv = LEVELS.find(l => l.id === t.dataset.srlv); if (!lv) return;
-  LN.unit = lv.unit; LN.phase = 'path'; setFocus(false);
-  if (view !== 'learn') { navTo('learn'); setTimeout(() => lOpen(lv.id), 120); } else { lPath(); lOpen(lv.id); }
 });
 document.addEventListener('keydown', e => {
   const a = document.activeElement, typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable);
@@ -10607,6 +10613,7 @@ const VIEWS = { mistakes: renderMistakes, learn: renderLearn, challenge: renderQ
 let view = 'learn';
 function go() {
   const h = location.hash.replace('#', '').split('?')[0], prevView = view;
+  if (PL.redir) { const t = PL.redir; PL.redir = null; if (h === 'learn') { PL.give = t; if (t.sess) setFocus(true); location.hash = t.view; return; } }
   view = VIEWS[h] ? h : 'learn';
   document.body.dataset.view = view;
   if (view !== 'learn') setLesson(false);
@@ -10617,6 +10624,7 @@ function go() {
   if (!quiet) main.classList.remove('sw-noanim');
   VIEWS[view](); gcView(view);
   if (!quiet) window.scrollTo(0, 0);
+  plArrive();
   if (!quiet && !document.body.classList.contains('lesson')) {
     const po = SECTIONS.flatMap(s => s.pages.map(p => p[0])), a = po.indexOf(prevView), b = po.indexOf(view);
     main.classList.remove('enter', 'from-r', 'from-l'); void main.offsetWidth; main.classList.add('enter');
@@ -12095,8 +12103,6 @@ function quickSettingsHtml() {
 }
 // the settings button: Settings (see settings.js)
 function openQuick() { openSettings(); }
-// a button under "More" first closes the sheet; then its own handler opens what it should
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.qs-more button, .qs-ver button')) closeModal(); }, true);
 function qsUpdate() { $$('[data-qset]').forEach(b => { const k = b.dataset.qset, on = k === 'listen' ? !noListenOn() : k === 'rec' ? recWanted() : k === 'sfx' ? sfxOn() : k === 'tc' ? !!S.settings.toneCol : !!S.settings[k]; b.setAttribute('aria-checked', String(on)); }); }
 document.addEventListener('click', e => {
   const q = e.target.closest('[data-qset]');
@@ -12170,7 +12176,7 @@ function pwaMaybe(ms = 350) {
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-install],[data-installgo],[data-voicedl]'); if (!t) return;
-  if (t.dataset.install !== undefined) { closeModal(); return openInstall(); }
+  if (t.dataset.install !== undefined) return openInstall();
   if (t.dataset.installgo !== undefined && PWA.prompt) {
     const p = PWA.prompt; p.prompt();
     p.userChoice.then(c => {
@@ -12497,8 +12503,9 @@ function openSettings(page) {
   const old = !m.hidden && $('.st-box', m);
   if (old && !old.classList.contains('st-sub') && pg) STN.y = old.scrollTop;
   if (!old) { STN.y = 0; ST.q = ''; }
+  const dir = pg && (!old || (old.classList.contains('st-sub') && (ST.page !== pg[0] || old.classList.contains('st-dir'))));   // not opened from the first page of Settings: closing it doesn’t go there
   ST.page = pg ? pg[0] : '';
-  m.innerHTML = `<div class="modal-box help-box qs-box set-box st-box${pg ? ' st-sub' : ''}" role="dialog" aria-modal="true" aria-label="${pg ? pg[2] : 'Settings'}">
+  m.innerHTML = `<div class="modal-box help-box qs-box set-box st-box${pg ? ' st-sub' : ''}${dir ? ' st-dir' : ''}" role="dialog" aria-modal="true" aria-label="${pg ? pg[2] : 'Settings'}">
     <button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
     ${pg ? `<button type="button" class="link bk st-back" data-stpage="">${BACK}Settings</button><h1 class="view-title">${pg[2]}</h1>${stPage(pg[0])}` : `<h1 class="view-title">Settings</h1>
     <div class="st-sr"><span class="st-sr-i" aria-hidden="true">${IC.search}</span><input class="in" id="st-q" type="search" placeholder="Search settings" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search settings" value="${esc(ST.q)}"></div>
@@ -12514,7 +12521,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.i
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.st-box [data-favs]')) closeModal(); }, true);
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-stfind]'); if (!f) return;
-  const q = ST.q.trim(); closeModal(); openSearch(); const i = $('#sr-in'); if (i) { i.value = q; srRender(q); }
+  const q = ST.q.trim(); openSearch(); const i = $('#sr-in'); if (i) { i.value = q; srRender(q); }
 });
 document.addEventListener('click', e => {
   const p = e.target.closest('[data-stpage]'); if (p) { openSettings(p.dataset.stpage); return; }
@@ -12524,20 +12531,6 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'opt-name' && e.target.closest('.st-box')) { e.preventDefault(); const ok = $('[data-stnameok]'); if (ok) ok.click(); } });
 
-// Info, Report a mistake, Install, What's new and About opened from Settings: "← back" (and the phone's back button) return to Settings
-const ST_RET = '[data-help],[data-report],[data-install],[data-notes],[data-about]';
-document.addEventListener('click', e => {
-  const t = e.target.closest && e.target.closest(ST_RET); if (!t || !t.closest('.st-box')) return;
-  ST.ret = ST.page;
-  setTimeout(() => {
-    const m = $('#modal'), b = $('.modal-box', m); if (m.hidden || !b || b.classList.contains('st-box')) return;
-    const pg = ST_PAGES.find(x => x[0] === ST.ret);
-    b.classList.add('st-ret');
-    const x = $('.modal-x', b), html = `<button type="button" class="link bk st-back" data-stret>${BACK}${pg ? pg[2] : 'Settings'}</button>`;
-    if (x) x.insertAdjacentHTML('afterend', html); else b.insertAdjacentHTML('afterbegin', html);
-  });
-}, true);
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-stret]')) openSettings(ST.ret || ''); });
 
 /* ----- Sync across devices (from 1.1.0): sign in with Google (Firebase Authentication), the progress goes to Cloud Firestore.
    The progress on the device stays the main copy: everything is saved on the device first, the server copy only carries it to other devices.
@@ -13322,7 +13315,7 @@ document.addEventListener('touchend', () => {
   const fast = SD.dy / Math.max(1, Date.now() - SD.t) > 0.5;
   if (SD.dy > Math.min(140, b.offsetHeight * 0.3) || (fast && SD.dy > 40)) {
     b.style.transition = 'transform .2s ease-in'; b.style.transform = `translateY(${b.offsetHeight}px)`;
-    setTimeout(() => { GR.skip = true; b.style.transform = ''; b.style.transition = ''; closeModal(); GR.skip = false; }, 190);
+    setTimeout(() => { GR.skip = true; b.style.transform = ''; b.style.transition = ''; winUp(); GR.skip = false; }, 190);
   } else { b.style.transition = 'transform .2s cubic-bezier(.2,.85,.2,1)'; b.style.transform = ''; setTimeout(() => { b.style.transition = ''; }, 220); }
 }, { passive: true });
 
@@ -13824,7 +13817,6 @@ const TV_LIST = '<ul>' + [['学', 'Learn', 'lessons, step by step'], ['练', 'Pr
 function tutStart() {
   if (TUT.on) return;
   TUT.on = true; TUT_PENDING = false; S.tutSeen = true; save();
-  closeModal();
   const ui = document.createElement('div'); ui.id = 'tut'; ui.className = 'tut'; ui.style.background = tvBg(styleOf());
   ui.setAttribute('role', 'dialog'); ui.setAttribute('aria-modal', 'true'); ui.setAttribute('aria-label', 'Tutorial');
   ui.innerHTML = '<div class="tut-top"><button type="button" class="tut-x" data-tutskip aria-label="Close">✕</button></div><div class="tut-v"></div><div class="tut-end"><button type="button" class="btn big" data-tutdone>Let’s go!</button></div>';
@@ -14241,6 +14233,167 @@ document.addEventListener('keydown', e => {
   e.preventDefault(); IT.focus = true; itGo(Math.round(IT.to) + d);
 });
 
+/* ===== the way back: whatever you leave, you are where you were =====
+   ✕, "← back", the phone's back button, Esc and a tap beside a window all do the same thing: one step back, to the place that
+   opened this one, scrolled as it was and with the same window open. Three kinds of steps:
+   - a window opened from a window (Search › a word, Settings › Info): PL.wins holds the ones below, as they were;
+   - an exercise, a list or a game on the same page: PL.here is where on the page you were;
+   - another page, opened by a link (not by the tabs): PL.from. A plain page then has "← name" at the top.
+   The place is taken down in the capture phase of every click and key, before anything changes, and compared after it. */
+const PL = { n: 0, pre: null, live: false, box: null, wins: [], here: null, from: [], nav: null, give: null, redir: null, ret: false, ly: 0 };
+const plAct = () => document.body.classList.contains('lesson') || document.body.classList.contains('sess') || nbSub();
+const plBox = () => { const m = $('#modal'); return m.hidden ? null : m.firstElementChild; };
+const plIs = b => b.classList.contains('st-dir') ? 'Settings: ' + b.getAttribute('aria-label') : b.classList.contains('st-box') ? 'Settings' : b.classList.contains('lo-box') ? 'level' : b.getAttribute('aria-label') || b.getAttribute('aria-labelledby') || '';
+const plSub = b => b.classList.contains('st-sub') && !b.classList.contains('st-dir');   // a page of Settings reached from Settings
+const plDepth = () => PL.wins.reduce((n, w) => n + 1 + (plSub(w.box) ? 1 : 0), 0);
+const plPage = v => { const p = SECTIONS.flatMap(s => s.pages).find(x => x[0] === v); return p ? p[1] : 'Back'; };
+function plName(p) {
+  if (!p.win) return plPage(p.view);
+  const b = p.win.box; if (b.classList.contains('st-sub')) return b.getAttribute('aria-label');
+  return plIs(b) === 'level' ? plPage(p.view || 'learn') : plIs(b);
+}
+function plWin(box, tgt) {
+  const inner = tgt && box.contains(tgt) ? [...box.querySelectorAll('*')].filter(x => x.scrollTop > 0).map(x => [x, x.scrollTop]) : [];
+  return { box, y: box.scrollTop, inner, cls: $('#modal').className, mw: MODAL_W, st: box.classList.contains('st-box') ? { page: ST.page, q: ST.q, y: STN.y } : null, el: tgt && box.contains(tgt) ? tgt : null };
+}
+function plSnap(tgt) {
+  const b = plBox(), c = document.body.classList; if (b !== PL.box) { PL.box = b; PL.wins = []; }   // a window that opened or closed by itself
+  const link = !!(tgt.closest && tgt.closest('main, #modal, #msg-panel') && !tgt.closest('.mtop, .subtabs, .side, .tabbar'));
+  return { n: PL.n, tgt, link, view, y: scrollY, act: plAct(), lesson: c.contains('lesson'), sess: c.contains('sess'), done: LN.phase === 'done',
+    win: b ? plWin(b, tgt) : null, wins: PL.wins.slice(), msg: !$('#msg-panel').hidden, pk: c.contains('pkon'), game: view === 'games' && ['run', 'shop'].includes(GM.screen) };
+}
+const plSnaps = new WeakMap();
+['click', 'keydown'].forEach(t => {
+  window.addEventListener(t, e => {
+    const p = plSnap(e.target instanceof Element ? e.target.closest('button, a, [data-wrow], summary') || e.target : document.body);
+    plSnaps.set(e, p); PL.pre = p; PL.live = true; setTimeout(() => { if (PL.pre === p) PL.live = false; });
+  }, true);
+  window.addEventListener(t, e => { const p = plSnaps.get(e); if (p && p.n === PL.n) plAfter(p); });
+});
+// a level's window only asks "Start?": leaving the lesson goes back to what opened it
+const plTrim = p => p.win && plIs(p.win.box) === 'level' ? { ...p, win: p.wins[p.wins.length - 1] || null, wins: p.wins.slice(0, -1) } : p;
+function plAfter(p) {
+  const b = plBox();
+  if (b !== PL.box) {
+    if (b && p.win) {
+      const id = plIs(b), up = !!(p.tgt.closest && p.tgt.closest('.st-back')), k = PL.wins.findIndex(w => plIs(w.box) === id);
+      if (id && id === plIs(p.win.box)) { /* the same window drawn again */ }
+      else if (k >= 0) { PL.wins.length = k; plSlide(b, -1); }
+      else if (!up) { PL.wins.push(p.win); plSlide(b, 1); }
+    } else PL.wins = [];
+    PL.box = b;
+  }
+  plMark();
+  if (PL.nav || view !== p.view) return;   // another page: go() finishes it
+  const act = plAct();
+  if (!p.act && act) PL.here = plTrim(p);
+  else if (p.act && !act) {
+    PL.n++;
+    const t = PL.from[PL.from.length - 1], h = PL.here; PL.here = null;
+    if (t && t.to === view && t.act) plReturn(p.done); else if (h && h.view === view) plGive(h, p.done);
+  }
+}
+function plSlide(box, dir) {
+  box.style.animation = 'none'; if (uiStill()) return;
+  box.animate([{ opacity: .35, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 190, easing: 'cubic-bezier(.2,.85,.2,1)' });
+}
+// a window from before, exactly as it was
+function plShow(w, wins, still) {
+  const m = $('#modal'); wmTok++; stopAudio();
+  m.replaceChildren(w.box); m.className = w.cls; m.hidden = false; document.body.classList.add('modal-open');
+  w.box.classList.remove('gr-in', 'st-nav', 'st-fwd', 'st-bk'); w.box.style.transform = w.box.style.transition = '';
+  MODAL_W = w.mw; if (w.st) { ST.page = w.st.page; ST.q = w.st.q; STN.y = w.st.y; }
+  w.box.scrollTop = w.y; w.inner.forEach(([el, y]) => { el.scrollTop = y; });
+  $$('[data-fav]', w.box).forEach(f => { const on = isFav(f.dataset.fav); f.classList.toggle('on', on); f.setAttribute('aria-pressed', String(on)); });
+  if (still) w.box.style.animation = 'none'; else plSlide(w.box, -1);
+  PL.box = w.box; PL.wins = wins; plMark();
+  const el = w.el && w.el.isConnected ? w.el : w.box; if (el === w.box) el.setAttribute('tabindex', '-1');
+  try { el.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+}
+// one step up from the window on the screen
+function winUp() {
+  const b = plBox(); if (!b || IT.on || b.classList.contains('sp-box')) return closeModal();
+  PL.n++;
+  if (plSub(b)) { openSettings(); PL.box = plBox(); plMark(); return; }
+  if (b === PL.box && PL.wins.length) { const w = PL.wins[PL.wins.length - 1]; return plShow(w, PL.wins.slice(0, -1)); }
+  PL.wins = []; closeModal(); PL.box = plBox();
+}
+// a tap beside a window does nothing while it would throw away what you typed
+function plTyped(b) {
+  if (!b) return false;
+  if ($$('textarea', b).some(x => x.value.trim() && !x.readOnly)) return true;
+  if (!b.classList.contains('wl-ed') || !WLS.edit) return false;
+  const e = WLS.edit, l = e.id && (S.wlists || {})[e.id];
+  return l ? e.n !== l.n || e.w.join() !== l.w.join() : e.w.length > 0;
+}
+
+/* ----- pages ----- */
+// navTo() is about to change the page
+function plNav(v) {
+  const p = PL.pre; PL.here = null; PL.nav = v;
+  if (PL.ret) return;
+  const link = PL.live && p.link && p.view === view && v !== view && !p.lesson;
+  if (link) { PL.from.push({ ...p, to: v, act: null }); if (PL.from.length > 6) PL.from.shift(); } else PL.from = [];
+  if (view === 'learn') PL.ly = p && PL.live ? p.y : scrollY;
+}
+// the page is drawn (the end of go())
+function plArrive() {
+  PL.nav = null;
+  const g = PL.give; PL.give = null; document.body.classList.remove('pl-go');
+  if (g && g.view === view) { plGive(g); return; }
+  const t = PL.from[PL.from.length - 1];
+  if (t && t.to !== view) PL.from = [];
+  else if (t && t.act === null) { t.act = plAct(); if (t.act) Object.assign(t, plTrim(t)); }
+  plMark();
+}
+function plGive(g, done) {
+  ydFix(); window.scrollTo(0, g.y);   // the side column first: it can make the page longer
+  if (g.msg && !done) toggleMsgs(true);
+  if (g.win && !done) plShow(g.win, g.wins, true);
+  plMark();
+}
+function plReturn(done) {
+  const t = PL.from.pop(); if (!t) return;
+  PL.give = done ? { ...t, win: null, msg: false } : t; PL.ret = true;
+  document.body.classList.add('pl-go'); setTimeout(() => document.body.classList.remove('pl-go'), 500);   // nothing of the page in between shows
+  if (t.sess) setFocus(true);
+  navTo(t.view); PL.ret = false;
+}
+// the phone's back button left a page: to where its link was, or to Learn as you left it
+function plHome() {
+  const t = PL.from.pop();
+  if (!t) PL.give = { view: 'learn', y: PL.ly }; else if (t.view === 'learn') PL.give = t; else PL.redir = t;
+}
+
+/* ----- the signs: "← name" ----- */
+function plMark() {
+  const b = plBox();
+  if (b && PL.box === b && PL.wins.length && !plSub(b) && !b.querySelector('[data-plup]')) {
+    const old = $('.st-back', b); if (old) old.remove();
+    const x = $('.modal-x', b), h = `<button type="button" class="link bk st-back" data-plup>${BACK}${esc(plName({ win: PL.wins[PL.wins.length - 1] }))}</button>`;
+    b.classList.add('st-ret'); if (x) x.insertAdjacentHTML('afterend', h); else b.insertAdjacentHTML('afterbegin', h);
+  }
+  const t = PL.from[PL.from.length - 1], act = plAct(), on = t && t.to === view && !PL.nav, old = $('.pl-back', main);
+  if (on && !t.act && !act) { if (!old) main.insertAdjacentHTML('afterbegin', `<nav class="crumbs pl-back" aria-label="Back"><button type="button" class="link bk" data-plback>${BACK}${esc(plName(t))}</button></nav>`); } else if (old) old.remove();
+  // the way out of an exercise says where it goes
+  const p = act ? (on && t.act ? t : PL.here && PL.here.view === view && PL.here.win ? PL.here : null) : null, k = p && $$(NB_BACK, main).find(x => x.classList.contains('bk'));
+  if (k && !k.dataset.pl) { k.dataset.pl = '1'; k.innerHTML = BACK + esc(plName(p)); }
+}
+new MutationObserver(plMark).observe(main, { childList: true });
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-plup],[data-plback]'); if (!t) return;
+  if (t.dataset.plup !== undefined) winUp(); else plReturn();
+});
+// Esc leaves an open exercise or list the way its "← back" does (in a text field it first leaves the field)
+document.addEventListener('keydown', e => {
+  const p = plSnaps.get(e);
+  if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || !p || p.n !== PL.n || !p.act || p.lesson || p.win || p.msg || p.pk || p.game || TUT.on || document.body.classList.contains('player') || $('.um.open')) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.readOnly) { e.target.blur(); return; }
+  const b = vis(NB_BACK); if (b) { e.preventDefault(); b.click(); }
+});
+// the app puts every page back itself; the browser does it only for a reload
+setTimeout(() => nbScroll('manual')); window.addEventListener('pagehide', () => nbScroll('auto')); window.addEventListener('pageshow', () => nbScroll('manual'));
+
 renderVoice();
 let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (view === 'writing') { const b = $('#w-box'); if (b && Math.abs(b.clientWidth - W.size) > 8 && W.mode !== 'free') mountWriter(); } }, 200); });
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); if (view === 'writing') renderWriting(); }); } catch (e) { /* old browser */ }
@@ -14254,13 +14407,14 @@ const nbMine = st => !!(st && st.lid === NB.lid);
 const NB_BACK = '[data-cmenu], [data-back-book], [data-back-gram], [data-wmenu], [data-favback], [data-t="quit"], [data-mkact="quit"], [data-qc="end"], [data-qc="menu"], [data-gm="menu"]';
 const nbSub = () => !document.body.classList.contains('lesson') && !!main.querySelector(NB_BACK);
 // a page of Settings (Learning, Voice…) is one more step: back returns to Settings
-const nbLayers = () => { const b = document.body.classList; return (b.contains('lesson') || b.contains('sess') || nbSub() ? 1 : 0) + ((!$('#modal').hidden || !$('#msg-panel').hidden) ? 1 : 0) + (!$('#modal').hidden && $('#modal .st-sub') ? 1 : 0) + (b.contains('pkon') ? 1 : 0); };
+const nbLayers = () => { const b = document.body.classList; return (b.contains('lesson') || b.contains('sess') || nbSub() ? 1 : 0) + ($('#modal').hidden ? 0 : 1) + ($('#msg-panel').hidden ? 0 : 1) + ($('#modal').hidden ? 0 : ($('#modal .st-sub:not(.st-dir)') ? 1 : 0) + plDepth()) + (b.contains('pkon') ? 1 : 0); };
 const nbLevel = () => (nbMine(history.state) && history.state.ov) || 0;
 // Changing page. From Learn it is a new step (back returns to Learn); between pages the step is replaced,
 // so back never walks through the tabs: from any page it goes to Learn, and from Learn it leaves.
 // An open sub-page or exercise step is taken off first.
 function navTo(v) {
   if (location.hash === '#' + v) { if (view !== v) go(); return; }
+  plNav(v);
   const doIt = () => {
     if (view === 'learn' && !NB.learnRep) { NB.learnRep = false; location.hash = v; return; }
     NB.learnRep = v === 'learn';
@@ -14269,9 +14423,9 @@ function navTo(v) {
   const lvl = nbLevel();
   if (lvl > 0 && !TUT.on) { clearTimeout(nbT); NB.skip++; NB.after = doIt; history.go(-lvl); } else doIt();
 }
-// an open choice card scrolls the page back by itself; the browser must not put it where it was when the step was made
+// the app itself puts a page back where it was (place.js); the browser must not
 const nbScroll = m => { try { history.scrollRestoration = m; } catch (e) { /* ignore */ } };
-function nbPush(from, to) { if (document.body.classList.contains('pkon')) nbScroll('manual'); for (let k = from + 1; k <= to; k++) history.pushState({ lid: NB.lid, ov: k }, ''); }
+function nbPush(from, to) { for (let k = from + 1; k <= to; k++) history.pushState({ lid: NB.lid, ov: k }, ''); }
 let nbT = 0;
 function nbSync() {
   clearTimeout(nbT);
@@ -14289,7 +14443,6 @@ function nbSessExit() {
   if (b) b.click(); else { setFocus(false); setLesson(false); go(); }
 }
 window.addEventListener('popstate', e => {
-  if (history.scrollRestoration === 'manual') setTimeout(() => nbScroll('auto'), 60);
   const st = e.state;
   if (NB.exiting) { history.back(); return; }
   if (NB.skip) { NB.skip--; if (!NB.skip && NB.after) { const f = NB.after; NB.after = null; f(); } return; }
@@ -14298,10 +14451,11 @@ window.addEventListener('popstate', e => {
   if (st.home && NB.learnRep && nbMine(st)) { NB.learnRep = false; history.back(); return; }
   if (!nbMine(st)) { NB.exiting = true; setTimeout(() => { NB.exiting = false; }, 1500); history.back(); return; }   // a step from an earlier visit: we are leaving
   if (TUT.on) { tutEnd(); NB.skip++; history.go(1); return; }   // back closes the film
+  if (st.home && view !== 'learn') { plHome(); return; }   // go() draws the page
   const lvl = st.ov || 0;
   let have = nbLayers();
   if (lvl < have) {
-    if (!$('#msg-panel').hidden) toggleMsgs(false); else if (IT.on) { if (!itBack()) { NB.exiting = true; setTimeout(() => { NB.exiting = false; }, 1500); history.back(); return; } } else if (!$('#modal').hidden) { if ($('#modal .st-sub')) openSettings(); else if ($('#modal .st-ret')) openSettings(ST.ret || ''); else closeModal(); } else if (document.body.classList.contains('pkon')) { umClose(); pkClose(); } else nbSessExit();
+    if (!$('#msg-panel').hidden && $('#modal').hidden) toggleMsgs(false); else if (IT.on) { if (!itBack()) { NB.exiting = true; setTimeout(() => { NB.exiting = false; }, 1500); history.back(); return; } } else if (!$('#modal').hidden) { winUp(); } else if (document.body.classList.contains('pkon')) { umClose(); pkClose(); } else nbSessExit();
     have = nbLayers();
     if (have > lvl) nbPush(lvl, have);   // it asks first (e.g. leaving the Mock exam) or could not close: the step comes back
     return;
