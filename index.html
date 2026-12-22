@@ -9687,7 +9687,7 @@ function openAbout() {
     <h1 class="view-title">About this app</h1>
     <p><b>Panda Chinese</b> is a free study app for <i>Contemporary Chinese 1</i>. Version ${APP_VERSION}, ${NOTES[0].date}. <button type="button" class="link" data-notes>What’s new</button></p>
     <div class="ab-thanks"><span class="ab-hz" aria-hidden="true">谢谢</span><div><b>Special thanks to Zhang Xinyue</b><p>She recorded words for this app in her own voice, so you can hear the tones the way she says them in class. 谢谢老师！</p></div></div>
-    <h2>Privacy</h2><p>Your progress stays in your own browser. If you sign in with Google to sync, your progress is also saved in the EU (Frankfurt), and your Google name and email are kept by Google sign-in in the USA. Visits are counted without cookies and without storing who you are (GoatCounter). <a href="privacy.html">How your data is handled</a></p>
+    <h2>Privacy</h2><p>Your progress stays in your own browser. If you sign in to sync, your progress is also saved in the EU (Frankfurt), and your Google name and email are kept by Google sign-in in the USA. Visits are counted without cookies and without storing who you are (GoatCounter). <a href="privacy.html">How your data is handled</a></p>
     <h2>Content</h2><p>The exercises in Book exercises and the vocabulary follow the textbook <i>Contemporary Chinese</i> (当代中文); all rights to the textbook belong to its authors and publisher. The Learn levels, the Test questions, the grammar explanations and the practice tests were written for this app. Some single words are recorded by Zhang Xinyue; the other Chinese voice recordings were made with Microsoft Azure text-to-speech.</p>
     <h2>Credits</h2><p>Made by <b>Damjan Raunić</b> (draunic@gmail.com). Stroke animations: <b>Hanzi Writer</b> by David Chanin (MIT License). Stroke data: <b>hanzi-writer-data</b>, based on <b>Make Me a Hanzi</b> (Arphic Public License). Fonts: <b>Lexend</b>, <b>Inter</b>, <b>Nunito</b>, <b>Noto Serif SC</b> and <b>ZCOOL KuaiLe</b> (SIL Open Font License). If the recordings can’t load, the app uses your device’s built-in voice.</p>
   </div>`;
@@ -12143,7 +12143,7 @@ function installHtml(kind) {
     <div class="in-pc">${qrSvg()}<div><p><b>On this computer:</b> ${PWA.prompt ? 'tap <b>Install</b> below.' : 'in Chrome or Edge, click the install icon at the right of the address bar, or open the menu and choose <b>Install Panda Chinese</b>.'} Or simply keep using it in the browser.</p>
     <p><b>On your phone:</b> open <b>${APP_URL.replace(/^https:\/\/|\/$/g, '')}</b> (or scan this code) and add it to your home screen.</p></div></div>
     ${isMacSafari ? `<p class="small"><b>Using Safari?</b> ${SAFARI_WHY.replace('From the Home Screen it stays.', 'Use Chrome, Edge or Firefox, or in Safari: File → Add to Dock.')}</p>` : ''}
-    <p class="small muted">To have the same progress on your phone and here, sign in with Google in Settings › My account.</p>`;
+    <p class="small muted">To have the same progress on your phone and here, sign in under Settings › My account.</p>`;
 }
 function openInstall() {
   const kind = pwaKind(), m = $('#modal');
@@ -12776,7 +12776,7 @@ function syAskOther(force) {
   m.innerHTML = `<div class="modal-box help-box nt-box sy-other" role="dialog" aria-modal="true" aria-labelledby="syo-h">
     <button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
     <h1 class="view-title" id="syo-h">Whose progress is on this device?</h1>
-    <p>Another Google account was synced here before. You’re now signed in as <b>${esc(SY.st.email || 'a different account')}</b>.</p>
+    <p>Another account was synced here before. You’re now signed in as <b>${esc(SY.st.email || 'a different account')}</b>.</p>
     <div class="sy-opt"><button type="button" class="btn primary" data-sy="only">Use only this account’s progress</button><p class="small muted">For a shared computer. The progress on this device is removed from it. The other account keeps everything it had synced.</p></div>
     <div class="sy-opt"><button type="button" class="btn" data-sy="join">Add this device’s progress to this account</button><p class="small muted">If both accounts are yours.</p></div>
     <p><button type="button" class="link" data-sy="out">Sign out and change nothing</button></p></div>`;
@@ -12918,11 +12918,11 @@ function syLine() {
   if (s === 'big') return 'Your progress is too big to sync. It is saved on this device.';
   return SY.st.last ? `Synced ${syAgo(SY.st.last)}.` : 'Connecting…';
 }
-const syShort = () => SY.st.on ? 'On · ' + syLine().replace(/\.$/, '').replace(/^Synced /, 'synced ') : 'Off · sign in with Google';
+const syShort = () => SY.st.on ? 'On · ' + syLine().replace(/\.$/, '').replace(/^Synced /, 'synced ') : 'Off · sign in to sync';
 function syPageHtml() {
   const on = SY.st.on, msg = SY.msg ? `<p class="small bad-l" role="alert">${esc(SY.msg)}</p>` : '';
   const top = on
-    ? `<p>Signed in as <b>${esc(SY.st.email || 'your Google account')}</b></p><p class="small" id="sy-st" aria-live="polite">${esc(syLine())}</p>${msg}
+    ? `<p>Signed in as <b>${esc(SY.st.email || 'your account')}</b></p><p class="small" id="sy-st" aria-live="polite">${esc(syLine())}</p>${msg}
       <div class="card-actions"><button type="button" class="btn primary" data-sy="now">${SY.status === 'ask' ? 'Choose' : 'Sync now'}</button><button type="button" class="btn" data-sy="out">Sign out</button></div>`
     : `<p class="small">Sign in to keep your progress safe and continue on your other phone, tablet or computer. Without signing in, the app works just as before.</p>${SY.st.exp ? '<p class="small">You were signed out. Sign in again to keep syncing.</p>' : ''}${msg}
       <div class="card-actions"><button type="button" class="btn primary" data-sy="in"${SY.status === 'signing' ? ' disabled' : ''}>${SY.status === 'signing' ? 'Signing in…' : 'Sign in with Google'}</button></div>`;
@@ -12980,7 +12980,7 @@ document.addEventListener('click', e => {
 });
 function syBadge() {
   const on = !!(SY && SY.st.on), s = SY ? SY.status : '', em = on && SY.st.email ? SY.st.email.replace(/^(.{3}).*(@.*)$/, '$1…$2') : '';
-  let cls = 'off', lg = 'Not synced · Sign in with Google', mark = '<path d="M5 4l14 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+  let cls = 'off', lg = 'Not synced · Sign in', mark = '<path d="M5 4l14 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
   if (s === 'signing' || (on && s === 'syncing')) { cls = 'busy'; lg = s === 'signing' ? 'Signing in…' : 'Syncing…'; mark = ''; }
   else if (on && s === 'offline') { cls = 'warn'; lg = 'Offline · syncs later'; mark = ''; }
   else if (on && (s === 'paused' || s === 'denied' || s === 'big' || s === 'ask')) { cls = 'warn'; lg = 'Sync paused'; mark = ''; }
@@ -13009,7 +13009,7 @@ function openSyncAsk() {
   m.innerHTML = `<div class="modal-box help-box nt-box sy-ask" role="dialog" aria-modal="true" aria-labelledby="sya-h">
     <button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
     <div class="nt-hero">${pandaSvg('yay', 'nt-panda')}<div><div class="cap red">New</div><h1 class="view-title" id="sya-h">Your progress on all your devices</h1></div></div>
-    <p>Sign in with Google and your levels, stars, words and settings sync between your phone and your computer. If you change phones, nothing is lost.</p>
+    <p>Sign in and your levels, stars, words and settings sync between your phone and your computer. If you change phones, nothing is lost.</p>
     <p>Without signing in, your progress is saved only in this browser on this device.</p>
     <p class="small muted">Only for syncing: your progress in this app is saved in the EU (Frankfurt), and your Google name and email are kept by Google sign-in, also in the USA. You can also sign in later, in Settings › My account.</p>
     <div class="card-actions"><button type="button" class="btn primary" data-syask>Sign in with Google</button><button type="button" class="btn" data-modalclose>Not now</button></div></div>`;
