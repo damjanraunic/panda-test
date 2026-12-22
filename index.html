@@ -583,9 +583,6 @@ td.favc{width:34px;padding:2px}
 }
 .nm-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .nm-in{max-width:240px;flex:1 1 160px;font-family:var(--ui)}
-.wl-name{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px}
-.wl-name .nm-in{max-width:none}
-.wl-inst{margin:16px 0 4px;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:var(--r)}.wl-inst p{margin:6px 0}.wl-h{font-size:17px;margin:0 0 2px}.wl-go{justify-content:flex-end;flex-wrap:wrap}
 .set-line .nm-in{max-width:220px}
 .sh-box{max-width:520px}
 .sh-name{display:flex;align-items:center;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
@@ -747,49 +744,12 @@ button.gm-card:hover{border-color:var(--jade)}
 .zi-w .hzf{font-size:18px}
 :not(.rev)>.pyfade{background:var(--sunk);border-radius:var(--r);min-width:3em}
 :not(.rev)>.pyfade,:not(.rev)>.pyfade span{color:transparent!important}
-.tut{position:fixed;inset:0;z-index:100;pointer-events:none}
 .in-pc{display:flex;gap:16px;align-items:flex-start}.in-qr{width:132px;height:132px;flex:none;border-radius:8px;border:1px solid var(--line)}.in-pc p{margin-top:0}
 @media (max-width:520px){.in-pc{flex-direction:column;align-items:center}}
 .vwarn{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-12px);opacity:0;transition:opacity .25s,transform .25s;z-index:950;width:min(440px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:2px solid var(--line-2);border-radius:var(--r);padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-family:var(--ui);font-size:16px}
 .vwarn.on{opacity:1;transform:translate(-50%,0)}.vwarn-mini{width:auto;max-width:calc(100vw - 24px);padding:7px 14px;border-radius:999px;font-size:14px;cursor:pointer}.vwarn-mini .vw-mini{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vwarn p{margin:0 0 6px}.vw-more{margin:4px 0 8px;font-size:14px}.vw-more ul{margin:6px 0 0;padding-left:1.2em}.vw-act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .skip-l.vw-hl{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
 .vdl{margin:8px 0}.vdl p{margin:6px 0 0}
-.tut-dim{position:fixed;inset:0;width:100%;height:100%}
-.tut-hole{position:fixed;border-radius:var(--r);transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
-@keyframes tutPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.035)}}
-.tut-bub{font-family:var(--ui);position:fixed;left:0;top:0;width:min(360px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border-radius:var(--r);padding:14px 16px 12px;pointer-events:auto;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s,left .35s ease,top .35s ease}
-.tut-bub.wait{visibility:hidden;transition:none}
-.tut-bub.in{opacity:1;transform:none}
-/* 1.5.0: the tour's finger and its timer bar */
-.tut-fing{position:fixed;left:50%;top:60%;width:40px;height:47px;margin:-2px 0 0 -12px;z-index:2;opacity:0;pointer-events:none;transition:left .8s cubic-bezier(.45,.05,.3,1),top .8s cubic-bezier(.45,.05,.3,1),opacity .3s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
-.tut-fing.on{opacity:1}.tut-fing svg{width:100%;height:100%;display:block;transform-origin:30% 10%}
-.tut-fing.tap svg{animation:tutTap .45s ease-out}
-.tut-rip{position:absolute;left:12px;top:2px;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #E0604F;opacity:0}
-.tut-fing.tap .tut-rip{animation:tutRip .6s ease-out}
-@keyframes tutTap{0%,100%{transform:none}40%{transform:scale(.86) translateY(3px)}}
-@keyframes tutRip{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
-.tut-prog{display:block;height:3px;margin:10px -4px -4px;background:var(--line);border-radius:2px;overflow:hidden}.tut-prog i{display:block;height:100%;width:0;background:var(--red)}
-[data-style="cute"] .tut-prog i{background:var(--pri)}
-.tut.paused .tut-prog i{animation-play-state:paused!important}
-@keyframes tutProg{to{width:100%}}
-@media (prefers-reduced-motion:reduce){.tut-fing{transition:opacity .3s}.tut-fing.tap svg,.tut-fing.tap .tut-rip{animation:none}}
-.tut-arr{position:absolute;width:16px;height:16px;background:var(--surface);transform:translateX(-50%) rotate(45deg);display:none}
-.tut-bub[data-side="top"] .tut-arr{display:block;top:-8px;animation:tutBobUp 1.2s ease-in-out infinite}
-.tut-bub[data-side="bottom"] .tut-arr{display:block;bottom:-8px;animation:tutBobDn 1.2s ease-in-out infinite}
-@keyframes tutBobUp{0%,100%{margin-top:0}50%{margin-top:-4px}}
-@keyframes tutBobDn{0%,100%{margin-bottom:0}50%{margin-bottom:-4px}}
-.tut-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.tut-top b{font-size:18px;flex:1}
-.tut-tx{margin:0 0 12px;line-height:1.5;font-size:16px}
-.tut-ul{margin:6px 0 0;padding-left:1.2em}.tut-ul li{margin:2px 0}.tut-ul+*{margin-top:6px}
-.tut-hint{display:block;margin-top:8px;font-weight:600;color:var(--jade)}
-.tut-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tut-sp{flex:1}
-.tut-act [hidden]{display:none}
-@media (prefers-reduced-motion: reduce){
-  .tut-hole,.tut-bub{transition:none}
-  .tut-arr{animation:none!important}
-}
 /* ===== Ink and paper (v1.0): shared look ===== */
 button{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -943,21 +903,10 @@ details.howto>summary,details.more>summary,.ln-ctx>summary,.msg-more summary,.pa
 .sh-prev{background:var(--paper2)}
 .sh-prev img{width:100%;max-width:380px;height:auto;border-radius:var(--r);border:1.5px solid var(--line-2);aspect-ratio:1080/1350;background:#F3EEE3}
 .nm-card{margin:0;padding:14px 0 4px;border-top:2px solid var(--rule)}
-.wl-name .nm-in{flex:none}
 .set-line .course-sel,.qs-box .course-sel{font-size:16px;color:var(--ink);border:1.5px solid var(--edge);border-radius:var(--r);padding:6px 8px;background:none}
 .qc-hero{align-items:flex-start}
 .qc-hero .hero-tx{flex:1;min-width:0}
 .qc-hero .view-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tut-shade{fill:rgba(12,11,9,.7)}
-.tut-hole{border-radius:var(--r)}
-.tut-hole.ring::after{content:"";position:absolute;inset:-4px;border:3px solid #E0604F;border-radius:8px;animation:tutPulse 1.6s ease-in-out infinite}
-.tut-hole.live::after{border-color:#FFF6E8}
-.tut-bub{border:2px solid var(--rule);background:var(--paper)}
-.tut-arr{background:var(--paper);border-left:2px solid var(--rule);border-top:2px solid var(--rule)}
-.tut-bub[data-side="top"] .tut-arr{top:-10px}
-.tut-bub[data-side="bottom"] .tut-arr{bottom:-10px;transform:translateX(-50%) rotate(225deg)}
-.tut-top .panda{width:34px;height:34px;flex:none}
-.tut-hint{color:var(--red)}
 footer{width:100%;max-width:1180px;margin:0 auto;padding:14px 40px 28px;font-size:13px;color:var(--muted);display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
 footer .link{font-weight:600}
 body.sess footer,body.lesson footer{display:none}
@@ -2624,16 +2573,6 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.85,.2,1)}
 
 :root .w-tool .w-actions .btn{flex:0 1 auto;min-width:0;padding-inline:13px;font-size:14px;white-space:normal;line-height:1.15}
 @media (max-width:760px){:root .w-info>.seg button{flex:1 1 0}:root .bs-stall{max-height:48vh}:root .bs-chip{min-height:66px}}
-/* ===== the tour: one row of buttons, a softer frame ===== */
-:root .tut-bub{border:0;border-radius:22px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
-:root .tut-arr{border:0}
-:root .tut-bub[data-side="top"] .tut-arr{top:-7px}:root .tut-bub[data-side="bottom"] .tut-arr{bottom:-7px}
-:root .tut-hole.ring::after{border:2px solid rgba(255,255,255,.85);border-radius:19px}
-:root .tut-act{flex-wrap:nowrap;gap:6px}
-:root .tut-act .btn{white-space:nowrap}
-:root .tut-act .btn.sm{border-color:transparent;background:var(--track);min-height:42px;box-shadow:none}
-:root .tut-act .tut-skip{text-decoration:none;color:var(--muted);font-weight:700;padding:10px 8px 10px 0}
-:root .tut-prog{height:4px;border-radius:4px;margin:14px 0 0}
 @media (hover:none){:root kbd{display:none}}
 :root .ln-mt:not(.sel,.right,.wrong,.ok,.bad,.done){background:var(--surface)}
 .t-result~.tq .ln-ask{padding-right:40px}
@@ -3091,6 +3030,264 @@ body.player .yd{display:none!important}
 }
 @media (min-width:761px){.pl-q .item:only-child .in.wide{flex:none;height:56px}}
 
+/* ===== the tour film (tutvid.js) ===== */
+.tv{width:100%;height:100%;min-height:0;display:grid;place-items:center;container-type:size}
+.tv-box{position:relative;overflow:hidden;width:100%;height:100%;background:var(--tvc);border-radius:20px;color:#fff;isolation:isolate}
+@supports (width:1cqw){.tv-box{width:min(100cqw,100cqh*var(--tvr));height:auto;aspect-ratio:var(--tvr)}}
+.tv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.tv button{font-family:var(--ui);cursor:pointer}
+.tv .tv-tap{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:#fff;display:grid;place-items:center;border-radius:inherit}
+.tv .tv-tap:focus-visible{outline-offset:-5px;outline-color:#fff}
+.tv-big{width:76px;height:76px;border-radius:50%;background:rgba(18,22,20,.62);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.3,1.4)}
+.tv-big svg{width:40px;height:40px}
+.tv-box.paused .tv-big{opacity:1;transform:none}
+.tv .tv-snd,.tv .tv-re{position:absolute;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border:0;border-radius:22px;background:rgba(18,22,20,.62);color:#fff;font-size:15px;font-weight:700;transition:opacity .25s}
+.tv .tv-snd{right:12px;bottom:14px;min-width:44px;padding:0 11px;opacity:0;pointer-events:none}
+.tv-snd svg,.tv-re svg{width:22px;height:22px;flex:none}
+.tv-box:is(.show,.muted,.paused) .tv-snd,.tv .tv-snd:focus-visible{opacity:1;pointer-events:auto}
+@media (hover:hover){.tv-box:hover .tv-snd{opacity:1;pointer-events:auto}}
+.tv .tv-re{left:50%;bottom:7%;transform:translateX(-50%);padding:0 18px 0 14px;white-space:nowrap;visibility:hidden;opacity:0}
+.tv-box.ended .tv-re{visibility:visible;opacity:1}
+.tv-box.ended .tv-snd{opacity:0;pointer-events:none}
+.tv-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(18,22,20,.16)}
+.tv-bar i{display:block;height:100%;background:#fff;opacity:.9;transform:scaleX(0);transform-origin:0 50%}
+.tv-box.ended .tv-bar{opacity:0}
+.tv-spin{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;opacity:0;pointer-events:none}
+.tv-box.wait .tv-spin{opacity:1;transition:opacity .2s .5s;animation:tvspin .9s linear infinite}
+@keyframes tvspin{to{transform:rotate(1turn)}}
+/* no internet: what is where, in words */
+.tv-no{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:20px 24px;text-align:center}
+.tv-no .tv-pd{width:92px;height:92px;flex:none}.tv-no h2{margin:0;color:#fff;font-size:26px}
+.tv-no ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;text-align:left}
+.tv-no li{display:flex;gap:12px;align-items:center;font-size:16px;line-height:1.35}.tv-no li b{display:block;font-size:17px}
+.tv-no li i{font-style:normal;font-size:23px;width:44px;height:44px;flex:none;border-radius:14px;background:rgba(255,255,255,.17);display:grid;place-items:center}
+.tv-no p{margin:0;font-size:14px;opacity:.9}
+/* over the whole screen */
+.tut{position:fixed;inset:0;z-index:960;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);animation:tutin .25s ease-out}
+@keyframes tutin{from{opacity:0}}
+body.tut-on{overflow:hidden}
+.tut-top{display:flex;justify-content:flex-end}
+.tut .tut-x{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:19px;cursor:pointer}
+.tut .tut-x:focus-visible,.tut .tut-end .btn:focus-visible,.tv .tv-re:focus-visible,.tv .tv-snd:focus-visible{outline-color:#fff}
+.tut-end{display:grid;place-items:center;min-height:54px}
+.tut .tut-end .btn{visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;background:#fff;color:#22302A;border-color:#fff;box-shadow:none;min-width:200px;justify-content:center;text-align:center}
+.tut.done .tut-end .btn{visibility:visible;opacity:1;transform:none}
+@media (max-height:520px){.tut{grid-template-rows:minmax(0,1fr);padding-block:6px}.tut-top,.tut-end{position:absolute;right:12px;top:10px;z-index:2;min-height:0}.tut-end{top:auto;bottom:12px}}
+@media (prefers-reduced-motion:reduce){.tut,.tv-big,.tut .tut-end .btn{animation:none;transition:none}}
+
+/* ===== the first opening (intro.js): one full screen, three parts named at the bottom, the device and the panda stay while the pages move ===== */
+:root .modal.intro{display:block;padding:0;background:var(--paper);animation:none;bottom:0}
+.modal.intro[hidden]{display:none}
+.it{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--ink);padding-top:env(safe-area-inset-top,0px);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.it h1:focus{outline:none}
+.it-bar{position:relative;z-index:6;flex:none;display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 8px;max-width:1240px;width:100%;margin:0 auto}
+.it-bar button{border:0;background:none;color:var(--ink);font:600 16px/1 var(--ui);min-width:44px;height:44px;padding:0 12px;border-radius:22px;cursor:pointer;transition:opacity .2s,background-color .2s;display:grid;place-items:center}
+.it-bar svg{width:24px;height:24px}
+.it-bar .off{opacity:0;pointer-events:none}
+.it-skip{color:var(--muted)!important}
+@media (hover:hover){.it-bar button:hover{background:var(--track)}}
+
+.it-view{position:relative;z-index:1;flex:1 1 auto;min-height:0;touch-action:pan-y;cursor:grab}
+.it.drag .it-view{cursor:grabbing}
+.it-pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:0 24px;will-change:transform,opacity;z-index:3}
+.it-pg[data-k="style"],.it-pg[data-k="app"],.it-pg[data-k="sign"]{pointer-events:none}
+.it-pg>*{pointer-events:auto}
+.it-tx{flex:none;text-align:center;max-width:460px;padding:2px 0 14px}
+:root .it-tx h1{font-size:clamp(25px,7.2vw,32px);line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+:root[data-style="cute"] .it-tx h1{font-weight:900;letter-spacing:0}
+.it-tx p{margin:0;color:var(--muted);font-size:17px;line-height:1.4;text-wrap:balance}
+.it-slot{flex:1 1 0;min-height:0;width:100%;pointer-events:none!important}
+.it-ctl{flex:none;width:100%;max-width:440px;padding:14px 0 2px;position:relative}
+.it-sun{position:absolute;z-index:0;left:50%;top:46%;width:min(118vmin,760px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--sunk) 0,var(--sunk) 52%,transparent 71%);transform:translate(-50%,-50%) translateX(calc((.5 - var(--sun,0))*90px));pointer-events:none}
+:root[data-style="cute"] .it-sun{background:radial-gradient(circle,var(--pri-soft) 0,transparent 70%);opacity:.75}
+
+/* 你好 */
+.it-hello{display:flex;justify-content:center;gap:2px;margin-top:min(5vh,44px);flex:none}
+.it-hz{width:min(38vw,20vh,190px);height:auto;aspect-ratio:1;overflow:visible}
+.it-sk{fill:none;stroke:var(--ink);stroke-width:190;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.4;stroke-dashoffset:0;animation:itInk .3s cubic-bezier(.5,.1,.4,1) calc(.35s + var(--n)*.135s) backwards}
+@keyframes itInk{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.it-py{margin:2px 0 0;font:600 20px/1.3 var(--ui);color:var(--acc);flex:none;animation:fade .5s 2.1s both}
+.it-ps{max-height:270px;margin:auto 0;min-height:70px;flex:1 1 200px}
+.it-pg[data-k="hello"] .it-tx{padding:6px 0 18px}
+.it-pg[data-k="hello"] .it-tx{animation:rise .5s cubic-bezier(.2,.85,.2,1) .15s backwards}
+
+/* the panda: one svg from the first screen to the last */
+.it-pd{position:absolute;left:0;top:0;width:160px;height:160px;transform-origin:0 0;z-index:4;pointer-events:none;will-change:transform}
+.it-pd>div{width:100%;height:100%;transform-origin:50% 96%}
+.it-pd svg{width:100%;height:100%;display:block;overflow:visible}
+.it[data-k="hello"] .it-pd svg{animation:pd-sway 4s ease-in-out infinite;transform-origin:50% 96%}
+
+/* the device */
+.it-dev{position:absolute;left:0;top:0;padding:40px;transform-origin:0 0;z-index:2;pointer-events:none;will-change:transform;-webkit-mask:linear-gradient(#000 calc(var(--cut) - 90px),transparent var(--cut));mask:linear-gradient(#000 calc(var(--cut) - 90px),transparent var(--cut))}
+.id{position:relative;width:300px;height:620px;border-radius:46px;background:#1B1A17;padding:9px;box-shadow:0 0 0 1.5px #57534B,0 14px 30px rgba(40,30,20,.2)}
+.id.pc{width:720px;height:450px;border-radius:16px;padding:34px 0 0;background:var(--paper2);box-shadow:0 0 0 1.5px var(--line-2),0 14px 30px rgba(40,30,20,.18)}
+.id-scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--paper)}
+.id.pc .id-scr{border-radius:0 0 15px 15px}
+.id-bar{position:absolute;z-index:3}
+.id.ph .id-bar{left:9px;right:9px;top:9px;height:38px;display:flex;align-items:center;padding:4px 26px 0;font:700 13px/1 var(--ui);color:var(--ink)}
+.id.ph .id-bar i{position:absolute;left:50%;top:9px;width:74px;height:21px;margin-left:-37px;border-radius:12px;background:#1B1A17}
+.id.pc .id-bar{left:14px;top:12px;display:flex;gap:7px}.id.pc .id-bar i{width:11px;height:11px;border-radius:50%;background:var(--line-2)}
+.id-l{position:absolute;inset:0}
+.id-l[data-l="0"]{z-index:2;border-radius:inherit;overflow:hidden}
+
+/* the app on its screen */
+.im{position:absolute;inset:0;background:var(--paper);color:var(--ink);padding:46px 14px 0;font:600 11px/1.3 var(--ui);display:flex;flex-direction:column;gap:10px;text-align:left}
+.im b,.im em,.im i{font-style:normal}
+.im-top{display:flex;justify-content:space-between;align-items:center}
+.im-top b{font-size:21px;font-weight:900}
+.im-top span{border:1.5px solid var(--edge);border-radius:var(--rb);padding:5px 12px;font-size:12px;background:var(--surface)}
+.im-hero{position:relative;display:grid;grid-template-columns:78px 1fr;align-items:center;gap:12px;padding:14px 0 12px;border-top:2px solid var(--rule);border-bottom:1px solid var(--line)}
+.im em{color:var(--red);font-weight:700;font-size:11px}
+.im-hero b{display:block;font-size:16px;line-height:1.2;margin:2px 0 7px}
+.im-hero s,.im-map s{display:block;height:6px;border-radius:3px;background:var(--line);margin:5px 0;width:92%}.im-hero s+s{width:60%}
+.im-c{font-size:66px;line-height:1;text-align:center}
+.im-pd{position:absolute;right:0;bottom:8px;width:42px}.im-pd svg{width:100%;height:auto;display:block;animation:none}
+.im-btn{display:inline-block;background:var(--pri);color:var(--onpri);border-radius:var(--r);padding:8px 14px;margin-top:6px;font-weight:700;font-size:12px}
+.im-day{padding:2px 0 10px;border-bottom:1px solid var(--line)}
+.im-day b{display:block;font-size:14px;margin:1px 0 7px}
+.im-day div{display:flex;gap:6px}.im-day i{width:21px;height:21px;display:grid;place-items:center;border:1.5px solid var(--line-2);border-radius:4px;font-size:9.5px;color:var(--muted)}
+.im-day i.on{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.im-tab{position:absolute;left:0;right:0;bottom:0;height:74px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 0;border-top:1.5px solid var(--rule);background:var(--paper)}
+.im-tab span{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:9.5px;height:44px;padding-top:2px}.im-tab b{font-size:19px;line-height:1.2}
+.im-tab .on{color:var(--red)}
+[data-style="cute"] .im{font-weight:700}
+[data-style="cute"] .im b:not(.hzf),[data-style="cute"] .im em,[data-style="cute"] .im-btn{font-weight:900}
+[data-style="cute"] .im-hero{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:38px 12px 14px}
+[data-style="cute"] .im-c{width:62px;height:62px;font-size:33px;display:grid;place-items:center;border-radius:50%;background:var(--pri);color:var(--onpri);justify-self:center;margin-top:34px}
+[data-style="cute"] .im-pd{left:16px;right:auto;top:22px;bottom:auto;width:72px}
+[data-style="cute"] .im em{color:var(--pri-ink)}
+[data-style="cute"] .im-day{background:var(--pinkbg);border:2px solid var(--pink);border-radius:18px;padding:9px 12px 11px}
+[data-style="cute"] .im-day i{border-radius:50%}
+[data-style="cute"] .im-tab .on{background:var(--pri-soft);color:var(--pri-ink);border-radius:14px}
+/* … and in a window on a computer */
+.im.pc{padding:0;flex-direction:row;gap:0}
+.im.pc .im-tab{position:static;width:74px;height:auto;flex:none;display:flex;flex-direction:column;gap:9px;padding:14px 8px;border:0;border-right:1.5px solid var(--rule)}
+.im.pc .im-col{flex:1;padding:14px 20px;display:flex;flex-direction:column;gap:13px;min-width:0}
+.im.pc .im-row{display:grid;grid-template-columns:1fr 178px;gap:16px;align-items:stretch}
+.im.pc .im-hero{grid-template-columns:100px 1fr;padding:16px 10px}.im.pc .im-hero b{font-size:19px}.im.pc .im-c{font-size:80px}
+[data-style="cute"] .im.pc .im-c{font-size:36px;width:66px;height:66px;margin-top:56px}[data-style="cute"] .im.pc .im-pd{width:78px;left:23px;top:8px}[data-style="cute"] .im.pc .im-hero{padding:16px 12px}
+.im.pc .im-day div{flex-wrap:wrap}
+
+/* the home screen, with an empty place where the panda lands */
+.ih{position:absolute;inset:0;background:linear-gradient(165deg,color-mix(in srgb,var(--hw,var(--acc)) 20%,var(--paper)),color-mix(in srgb,var(--hw,var(--acc)) 48%,var(--paper)))}
+.ih-gr{position:absolute;left:17px;right:17px;top:42px;display:grid;grid-template-columns:repeat(4,50px);justify-content:space-between;row-gap:22px}
+.ih-gr i{height:50px;border-radius:13px;background:rgba(255,255,255,.42)}.ih-gr i:nth-child(3n){background:rgba(255,255,255,.27)}.ih-gr .no,.ih-gr i:nth-child(n+13){visibility:hidden}
+.ih-dock{position:absolute;left:12px;right:12px;bottom:12px;height:74px;border-radius:26px;background:rgba(255,255,255,.3);display:flex;justify-content:space-around;align-items:center}.ih-dock i{width:50px;height:50px;border-radius:13px;background:rgba(255,255,255,.5)}
+.ih-app{position:absolute;left:83px;top:114px;width:116px;text-align:center}
+.ih-ic{position:relative;display:block;width:116px;height:116px;border-radius:30px;background:linear-gradient(150deg,#A5DDB6,#2F7D4F);box-shadow:0 8px 18px rgba(20,50,30,.28)}
+.ih-app b{display:block;margin:9px -20px 0;font:700 15px/1.2 var(--ui);color:var(--ink)}
+.ih-ok{position:absolute;right:-13px;top:-13px;width:42px;height:42px;transform:scale(0);transition:transform .45s cubic-bezier(.34,1.5,.64,1)}
+.ih-ok circle{fill:var(--ok);stroke:#fff;stroke-width:1.6}.ih-ok path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .ih-ok circle{fill:#2F7D4F}
+.it.inst .ih-ok{transform:none}
+.it.inst .ih-ic{animation:itPop .5s cubic-bezier(.34,1.5,.64,1)}@keyframes itPop{40%{transform:scale(1.09)}}
+.ih.pc .ih-app{left:300px;top:104px;width:120px}.ih.pc .ih-ic{width:120px;height:120px}
+.ih-bar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.35)}.ih-bar i{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.55)}
+
+:root:not([data-style="cute"]) .ih{--hw:#B08A4A}
+
+/* the video */
+.it-tv{position:absolute;z-index:4;visibility:hidden}.it-tv .tv-box{box-shadow:0 14px 34px -14px rgba(30,24,16,.45)}
+.it-pg[data-k="tour"]{padding:0 14px}
+
+/* style */
+.it-sts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.it-st{border:0;background:none;padding:0;font:600 14px/1.2 var(--ui);color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:color .2s}
+.it-face{display:grid;place-items:center;width:100%;height:84px;border-radius:22px;background:var(--l);box-shadow:inset 0 0 0 1.5px var(--line-2);transition:box-shadow .2s,transform .3s var(--spring)}
+:root[data-theme="dark"] .it-face{background:var(--d)}
+.it-face svg{width:62px;height:62px;overflow:visible;animation:none}
+.it-st:active .it-face{transform:scale(.95)}
+.it-st[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.it-st[aria-pressed="true"] .it-face{box-shadow:inset 0 0 0 3px var(--pri)}
+:root[data-style="classic"] .it-st[aria-pressed="true"] .it-face{box-shadow:inset 0 0 0 3px var(--red)}
+.it .seg button{white-space:nowrap}
+html.it-vt *,html.it-vt *::before,html.it-vt *::after{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* app */
+.it-how{list-style:none;margin:0;padding:0;display:grid;gap:10px;justify-content:center}
+.it-how li{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.35}
+.it-ic{width:42px;height:42px;padding:9px;border-radius:13px;background:var(--acc-soft);color:var(--acc-ink);flex:none}
+.it-qr{display:flex;align-items:center;gap:18px;justify-content:center;font-size:16px;text-align:left}.it-qr .in-qr{width:112px;height:112px;border-radius:12px;flex:none}.it-qr p{margin:0}.it-qr .nw{white-space:nowrap}.it-qr p>b:first-child{display:block;font-size:17px}
+.it-done{text-align:center;font-size:17px;margin:0}.it-done b{color:var(--ok)}
+
+/* signing in */
+.it-sync{position:absolute;width:320px;height:260px;transform-origin:0 0}
+.it-sync svg{position:absolute;inset:0;overflow:visible}
+.it-sync .cl{fill:var(--surface);stroke:var(--line-2);stroke-width:2.5}:root[data-style="cute"] .it-sync .cl{fill:var(--card)}
+.it-sync .wr{fill:none;stroke:var(--line-2);stroke-width:2.5;stroke-dasharray:1 8;stroke-linecap:round}
+.it-sync>i{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px;border-radius:50%;display:grid;place-items:center;font:900 14px/1 var(--hz);background:var(--pri);color:var(--onpri);offset-rotate:0deg;opacity:0}
+.it-sync>.b,.it-sync>.d{background:var(--acc-soft);color:var(--acc-ink)}
+.it-sync>.a,.it-sync>.b{offset-path:path("M62 146Q70 116 112 108")}.it-sync>.c,.it-sync>.d{offset-path:path("M208 108Q246 122 246 158")}
+.it[data-k="sign"] .it-sync>i{animation:itFly 3.2s ease-in-out infinite}
+.it[data-k="sign"] .it-sync>.c{animation-delay:.8s}.it[data-k="sign"] .it-sync>.b{animation-delay:1.6s}.it[data-k="sign"] .it-sync>.d{animation-delay:2.4s}
+@keyframes itFly{0%{offset-distance:0%;opacity:0;transform:scale(.5)}10%,38%{opacity:1;transform:none}50%,100%{offset-distance:100%;opacity:0;transform:scale(.5)}}
+.it-d2{position:absolute;left:0;top:0;transform-origin:0 0}
+.it-d2.pc{transform:translate(172px,164px) scale(.2)}.it-d2.ph{transform:translate(34px,142px) scale(.1867)}
+.it-msg{min-height:22px;margin:0 0 4px;text-align:center;font-size:15px;font-weight:600;color:var(--bad)}
+.it-fine{margin:0;text-align:center;font-size:14px;color:var(--muted)}.it-fine a{color:inherit;white-space:nowrap}
+
+/* the bottom: always the same place, whatever the page */
+.it-foot{position:relative;z-index:6;flex:none;padding:16px 24px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:16px}
+.it-ind{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:min(270px,100%)}
+.it-ind button{border:0;background:none;padding:8px 0 4px;margin:-8px 0 0;font:600 13px/1.2 var(--ui);color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:color .25s}
+.it-ind i{display:block;width:100%;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 15%,transparent);overflow:hidden}
+.it-ind u{display:block;height:100%;border-radius:3px;background:var(--acc);transform:translateX(calc((var(--f,0) - 1)*101%))}
+.it-ind [aria-current]{color:var(--ink);font-weight:700}
+:root:not([data-style="cute"]) .it-ind i{height:9px;border-radius:0;-webkit-mask:var(--brush) 0 0/100% 100% no-repeat;mask:var(--brush) 0 0/100% 100% no-repeat}
+:root:not([data-style="cute"]) .it-ind u{border-radius:0}
+.it-btns{width:100%;max-width:400px;display:flex;flex-direction:column;gap:2px}
+:root .it-btns .btn{width:100%;justify-content:center;min-height:54px;font-size:18px}
+.it-btns .btn>span{display:inline-flex;align-items:center;gap:12px}
+:root .it-btns .it-goog{background:#fff;color:#1F1F1F;border:1.5px solid #747775;box-shadow:none}
+:root .it-btns .btn:disabled{opacity:.75}
+.it-g{width:22px!important;height:22px!important}
+.it-no{border:0;background:none;color:var(--muted);font:600 16px/1 var(--ui);height:44px;cursor:pointer;border-radius:var(--r)}
+@media (hover:hover){.it-no:hover{color:var(--ink)}}
+.it.bye{pointer-events:none}
+.it.synced .it-sync .cl{stroke:var(--ok);transition:stroke .3s}
+
+/* two columns: the device on the left, the words and choices on the right */
+.it.two .it-pg:not([data-k="hello"],[data-k="tour"]){display:grid;grid-template:"d a" 1fr "d b" 1fr/minmax(0,1.35fr) minmax(320px,1fr);column-gap:min(5vw,72px);padding:0 max(32px,calc(50vw - 620px))}
+.it.two .it-pg:not([data-k="hello"]) .it-tx{grid-area:a;align-self:end;text-align:left;padding-bottom:22px}
+.it.two .it-pg:not([data-k="hello"]) .it-slot{grid-area:d;height:100%}
+.it.two .it-pg:not([data-k="hello"]) .it-ctl{grid-area:b;align-self:start;padding-top:0}
+.it.two :is(.it-fine,.it-msg,.it-done){text-align:left}.it.two .it-qr,.it.two .it-how{justify-content:start}
+:root .it.two .it-tx h1{font-size:clamp(26px,3.1vw,42px)}
+@media (min-width:1000px) and (min-height:640px){.it-tx p{font-size:19px}.it-ind{width:330px}.it-ind button{font-size:14px}.it-foot{padding-bottom:22px}.it-face{height:104px}.it-face svg{width:80px;height:80px}}
+/* a phone held sideways, or a very low window */
+@media (max-height:520px){
+  .it-bar{height:40px}.it-foot{flex-direction:row;justify-content:center;gap:28px;padding:8px 24px calc(8px + env(safe-area-inset-bottom,0px))}.it-ind{width:210px}.it-btns{flex-direction:row;width:auto;gap:8px}:root .it-btns .btn{min-height:44px;width:auto;min-width:200px}
+  .it-hello{margin-top:0}.it-hz{width:16vh}.it-py{display:none}.it-tx p{font-size:15px}.it-face{height:56px}.it-face svg{width:46px;height:46px}.it-sts{margin-bottom:8px}
+}
+@media (max-height:700px) and (min-height:521px){.it-face{height:66px}.it-face svg{width:52px;height:52px}.it-sts{margin-bottom:10px}.it-foot{gap:10px;padding-top:10px}.it-tx{padding-bottom:8px}.it-tx p{font-size:16px}.it-bar{height:44px}.it-hello{margin-top:0}.it-ctl{padding-top:8px}}
+@media (max-width:350px){.it-pg,.it-foot{padding-left:16px;padding-right:16px}.it-st{font-size:13px}:root .it .seg button{padding:6px 4px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.it-sk,.it-py,.it-pd svg,.it-sync>i,.it.inst .ih-ic,.it-tx{animation:none!important}.it-sync>i{opacity:0}}
+/* dark: the black ears and the phone need an edge */
+:root[data-theme="dark"] :is(.it-pd,.it-face) svg{filter:drop-shadow(0 0 1.2px rgba(255,255,255,.75))}
+:root[data-theme="dark"] .id.ph{box-shadow:0 0 0 3px #6E685D}
+.it-st b,.it-no{white-space:nowrap}
+@media (max-width:380px){.it-st b{font-size:13px;letter-spacing:-.02em}}
+.im.pc .im-day div{gap:4px}.im.pc .im-day i{width:18px;height:18px;font-size:8.5px}
+/* the levels: tiles (Classic) or coins on a rail that turns at the end of the row */
+.im-map{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:7px 8px;padding-top:2px}
+.im-map span{display:block;position:relative}
+.im-map i{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:29px;border:1.5px solid var(--line-2);border-radius:var(--r);color:var(--ink);background:var(--surface)}
+.im-map u{position:absolute;left:5px;top:3px;font:600 9px/1.2 var(--ui);text-decoration:none;opacity:.65}
+.im-map small{display:block;height:12px;margin-top:2px;font-size:10px;line-height:12px;letter-spacing:1px;text-align:center;color:var(--red)}
+.im-map .dn i{background:var(--done);border-color:var(--doneline);color:var(--ondone)}.im-map .nx i{background:var(--nxt);border-color:var(--nxt);color:var(--onnxt)}
+.im.ph .im-hero{padding:11px 0 10px}.im.ph .im-hero s{display:none}.im.ph .im-hero b{margin-bottom:3px}.im.ph .im-c{font-size:58px}
+[data-style="cute"] .im.ph .im-hero{padding:9px 12px 10px}[data-style="cute"] .im.ph .im-c{width:50px;height:50px;font-size:27px;margin-top:36px}[data-style="cute"] .im.ph .im-pd{left:21px;top:5px;width:60px}
+[data-style="cute"] .im-map{gap:5px 14px;padding:4px 20px 0 6px}
+[data-style="cute"] .im-map::before{content:"";position:absolute;left:0;right:4px;top:25px;height:75px;border:7px double var(--rail);border-left:0;border-radius:0 38px 38px 0}
+[data-style="cute"] .im-map i{border-radius:50%;border-width:2px;font-size:25px}
+[data-style="cute"] .im-map u{display:none}[data-style="cute"] .im-map small{color:var(--gold,#E0A21B);letter-spacing:0}
+.im-mp{position:absolute;width:25px;height:25px;right:-7px;top:-11px}
+.im.pc .im-map{grid-template-columns:repeat(5,1fr);gap:6px 30px;padding:2px 10px}
+.im.pc .im-map i{aspect-ratio:auto;height:66px;font-size:30px}
+[data-style="cute"] .im.pc .im-map{padding:4px 34px 0 6px}[data-style="cute"] .im.pc .im-map i{width:62px;height:62px;margin:0 auto}
+[data-style="cute"] .im.pc .im-map::before{top:32px;right:8px;height:89px;border-radius:0 44px 44px 0}
+
 </style>
 </head>
 <body>
@@ -3120,8 +3317,10 @@ const VOCAB_RAW = "一|yī|one|0|\n二|èr|two|0|\n三|sān|three|0|\n四|sì|fo
 const CHARINFO_RAW = "我|wǒ|I, me\n你|nǐ|you\n他|tā|he, him\n她|tā|she, her\n们|men|plural suffix\n叫|jiào|to call\n什|shén|as in 什么 (what)\n么|me|as in 什么 (what)\n名|míng|name\n是|shì|to be\n哪|nǎ|which\n也|yě|also\n吗|ma|question particle\n呢|ne|particle (and you?)\n不|bù|not, no\n您|nín|you (polite)\n贵|guì|honourable; expensive\n姓|xìng|surname\n同|tóng|same; as in 同学\n老|lǎo|old; as in 老师\n师|shī|teacher; as in 老师\n说|shuō|to speak\n英|yīng|as in 英国, 英语 (English)\n法|fǎ|law, method; as in 法语 (French)\n还|hái|still; as in 还是 (or)\n都|dōu|all, both\n只|zhǐ|only\n加|jiā|to add; as in 加拿大\n拿|ná|to take; as in 加拿大\n澳|ào|as in 澳大利亚\n利|lì|benefit; as in 澳大利亚\n亚|yà|Asia; as in 澳大利亚\n美|měi|beautiful; as in 美国\n白|bái|white; Bai (surname)\n红|hóng|red\n丁|dīng|Ding (surname)\n张|zhāng|Zhang (surname)\n江|jiāng|river; Jiang (surname)\n山|shān|mountain\n很|hěn|very\n高|gāo|tall, high\n兴|xìng|mood; as in 高兴\n认|rèn|to recognise; as in 认识\n识|shí|to know; as in 认识\n谢|xiè|to thank\n在|zài|in, at\n进|jìn|to enter\n出|chū|to go out\n公|gōng|public; as in 公司\n司|sī|to manage; as in 公司\n工|gōng|work; as in 工作\n作|zuò|to do; as in 工作\n可|kě|can; as in 可以\n以|yǐ|as in 可以\n合|hé|to combine; as in 合作\n给|gěi|to give; to, for\n打|dǎ|to hit; to make (a call)\n电|diàn|electricity\n话|huà|speech, words\n号|hào|number\n码|mǎ|code; as in 号码\n发|fā|to send\n邮|yóu|post, mail\n件|jiàn|item; as in 邮件\n的|de|possessive particle\n这|zhè|this\n那|nà|that\n男|nán|male\n朋|péng|friend; as in 朋友\n友|yǒu|friend; as in 朋友\n请|qǐng|please\n坐|zuò|to sit\n喝|hē|to drink\n茶|chá|tea\n儿|ér|son; -r suffix as in 哪儿\n里|lǐ|inside; as in 哪里\n院|yuàn|courtyard; institute (学院)\n系|xì|department\n怎|zěn|how; as in 怎么样\n样|yàng|kind, manner; as in 怎么样\n漂|piào|as in 漂亮\n亮|liàng|bright; as in 漂亮\n喜|xǐ|happy event; as in 喜欢\n欢|huān|joyous; as in 喜欢\n真|zhēn|real, really\n零|líng|zero\n东|dōng|east\n方|fāng|direction, square\n杰|jié|hero; as in 杰克 (Jack)\n克|kè|gram; as in 杰克 (Jack)\n园|yuán|garden\n生|shēng|to be born; as in 学生\n地|dì|ground, place; as in 地方\n个|gè|general measure word\n家|jiā|family, home\n有|yǒu|to have; there is\n几|jǐ|how many\n爸|bà|dad\n和|hé|and\n太|tài|too, extremely; as in 太太\n先|xiān|first; as in 先生\n两|liǎng|two (before measure words)\n孩|hái|child\n多|duō|many, much\n岁|suì|year of age\n幸|xìng|lucky; as in 幸福\n福|fú|good fortune; as in 幸福\n啊|a|ah, oh (particle)\n非|fēi|not; as in 非常\n常|cháng|often; as in 非常\n爱|ài|to love\n广|guǎng|wide; as in 广东\n校|xiào|school\n少|shǎo|few, little\n想|xiǎng|to think; to want to\n概|gài|general; as in 大概\n万|wàn|ten thousand\n没|méi|not (have)\n当|dāng|to act as; as in 当然\n然|rán|so, like that; as in 当然\n百|bǎi|hundred\n千|qiān|thousand\n来|lái|to come\n迎|yíng|to welcome, to meet\n为|wèi|for\n因|yīn|cause, reason; as in 因为\n分|fēn|to divide; a part\n板|bǎn|board; as in 老板\n让|ràng|to let\n去|qù|to go\n吧|ba|particle for suggestions\n图|tú|picture, map\n看|kàn|to look, to read\n行|xíng|OK; to go\n要|yào|to want\n干|gàn|to do\n玩|wán|to play\n知|zhī|to know; as in 知道\n道|dào|way, road; as in 知道\n北|běi|north\n京|jīng|capital city; as in 北京\n海|hǎi|sea\n龙|lóng|dragon\n比|bǐ|to compare\n较|jiào|rather; as in 比较\n意|yì|idea, meaning; as in 意思\n思|sī|to think; as in 意思\n书|shū|book\n本|běn|measure word for books\n笔|bǐ|pen\n支|zhī|measure word for pens\n历|lì|to go through; as in 历史\n史|shǐ|history\n经|jīng|to pass through; as in 经济\n济|jì|to help; as in 经济\n谁|shéi|who\n吧|ba|particle: suggestion or guess\n问|wèn|to ask\n对|duì|correct, right\n能|néng|can\n难|nán|difficult\n词|cí|word\n典|diǎn|standard work; as in 词典\n用|yòng|to use\n课|kè|class, lesson\n教|jiào|to teach; as in 教室\n室|shì|room\n会|huì|can, to know how to\n点|diǎn|a bit; a dot\n买|mǎi|to buy\n卖|mài|to sell\n双|shuāng|pair\n袜|wà|sock\n钱|qián|money\n块|kuài|kuai, yuan; a piece\n元|yuán|yuan\n黑|hēi|black\n哟|yō|oh! (surprise)\n便|pián|as in 便宜\n宜|yí|suitable; as in 便宜\n衣|yī|clothes\n服|fú|clothes; to serve\n西|xī|west\n试|shì|to try\n手|shǒu|hand\n机|jī|machine\n付|fù|to pay\n了|le|particle; as in 太贵了\n务|wù|task, affair; as in 服务\n员|yuán|member of staff\n饭|fàn|cooked rice, meal\n店|diàn|shop\n最|zuì|most\n吃|chī|to eat\n菜|cài|dish; vegetable\n牛|niú|cow, cattle\n肉|ròu|meat\n烧|shāo|to cook, to burn\n蔬|shū|vegetables; as in 蔬菜\n沙|shā|sand; as in 沙拉\n拉|lā|to pull; as in 沙拉\n糖|táng|sugar\n醋|cù|vinegar\n鱼|yú|fish\n辣|là|spicy, hot\n酸|suān|sour\n汤|tāng|soup\n碗|wǎn|bowl\n米|mǐ|rice\n盘|pán|plate\n饺|jiǎo|dumpling\n等|děng|to wait\n单|dān|bill, list; single\n共|gòng|together; as in 一共\n现|xiàn|now, present; as in 现金\n金|jīn|gold, money\n刷|shuā|to brush, to swipe\n卡|kǎ|card\n商|shāng|trade; as in 商店\n裤|kù|trousers\n条|tiáo|measure word for long things\n恤|xù|as in T恤";
 const SENT_RAW = "二十五|èrshíwǔ|25\n二十|èrshí|20\n十二|shí’èr|12\n二二|èr èr|✗ 22, read digit by digit; 12 is 十二\n我叫王明。|Wǒ jiào Wáng Míng.|My name is Wang Ming.\n你叫王明。|Nǐ jiào Wáng Míng.|Your name is Wang Ming.\n我学习中文。|Wǒ xuéxí Zhōngwén.|I study Chinese.\n你叫什么名字？|Nǐ jiào shénme míngzi?|What’s your name?\n不太难。|Bú tài nán.|Not too difficult.\n不太好。|Bú tài hǎo.|Not too good.\n中文很有意思。|Zhōngwén hěn yǒu yìsi.|Chinese is interesting.\n中文难不难？|Zhōngwén nán bu nán?|Is Chinese difficult?\n你学习中文。|Nǐ xuéxí Zhōngwén.|You study Chinese.\n你学习什么？|Nǐ xuéxí shénme?|What do you study?\n老师，您好！|Lǎoshī, nín hǎo!|Hello, teacher!\n你是哪国人？|Nǐ shì nǎ guó rén?|What’s your nationality?\n你们好！|Nǐmen hǎo!|Hello, everyone!\n我不是中国人。|Wǒ bú shì Zhōngguórén.|I’m not Chinese.\n我是不中国人。|Wǒ shì bù Zhōngguórén.|✗ 不 goes before 是: 我不是…\n不我是中国人。|Bù wǒ shì Zhōngguórén.|✗ 不 goes before 是: 我不是…\n我是克罗地亚人。|Wǒ shì Kèluódìyàrén.|I’m Croatian.\n我克罗地亚人是。|Wǒ Kèluódìyàrén shì.|✗ 是 goes before what you are\n我是克罗地亚。|Wǒ shì Kèluódìyà.|✗ “I am Croatia”: a person needs 人\n他是加拿大人。|Tā shì Jiānádàrén.|He is Canadian.\n她不是中国人。|Tā bú shì Zhōngguórén.|She is not Chinese.\n你是加拿大人吗？|Nǐ shì Jiānádàrén ma?|Are you Canadian?\n吗你是加拿大人？|Ma nǐ shì Jiānádàrén?|✗ 吗 goes at the end\n你吗是加拿大人？|Nǐ ma shì Jiānádàrén?|✗ 吗 goes at the end\n你是加拿大人。|Nǐ shì Jiānádàrén.|You are Canadian.\n不是，我是克罗地亚人。|Bú shì, wǒ shì Kèluódìyàrén.|No, I’m Croatian.\n是，我是克罗地亚人。|Shì, wǒ shì Kèluódìyàrén.|Yes, I’m Croatian.\n不是，我是中国人。|Bú shì, wǒ shì Zhōngguórén.|No, I’m Chinese.\n你是中国人吗？|Nǐ shì Zhōngguórén ma?|Are you Chinese?\n他是马丁吗？|Tā shì Mǎdīng ma?|Is he Martin?\n他是马丁。|Tā shì Mǎdīng.|He is Martin.\n他不是马丁。|Tā bú shì Mǎdīng.|He is not Martin.\n她是澳大利亚人吗？|Tā shì Àodàlìyàrén ma?|Is she Australian?\n我叫马丁。|Wǒ jiào Mǎdīng.|My name is Martin.\n我叫王英。你呢？|Wǒ jiào Wáng Yīng. Nǐ ne?|My name is Wang Ying. And you?\n什么你叫名字？|Shénme nǐ jiào míngzi?|✗ 什么 stays where the answer goes: 你叫什么名字？\n你叫名字什么？|Nǐ jiào míngzi shénme?|✗ 什么 goes before 名字\n加拿大人|Jiānádàrén|Canadian (person)\n人加拿大|rén Jiānádà|✗ 人 goes after the country\n我也是加拿大人。|Wǒ yě shì Jiānádàrén.|I’m Canadian too.\n我是也加拿大人。|Wǒ shì yě Jiānádàrén.|✗ 也 goes before the verb 是\n我是加拿大人也。|Wǒ shì Jiānádàrén yě.|✗ 也 goes before the verb, not at the end\n我们都是中国人。|Wǒmen dōu shì Zhōngguórén.|We are all Chinese.\n都我们是中国人。|Dōu wǒmen shì Zhōngguórén.|✗ 都 goes after 我们, before the verb\n我们是中国人都。|Wǒmen shì Zhōngguórén dōu.|✗ 都 goes before the verb\n他们也都是加拿大人。|Tāmen yě dōu shì Jiānádàrén.|They are all Canadian too.\n他们都也是加拿大人。|Tāmen dōu yě shì Jiānádàrén.|✗ The order is 也都, not 都也\n他们是也都加拿大人。|Tāmen shì yě dōu Jiānádàrén.|✗ 也都 goes before the verb 是\n我们都不是中国人。|Wǒmen dōu bú shì Zhōngguórén.|None of us is Chinese.\n我也是中国人。|Wǒ yě shì Zhōngguórén.|I’m Chinese too.\n我们都是克罗地亚人。|Wǒmen dōu shì Kèluódìyàrén.|We are all Croatian.\n我姓王。|Wǒ xìng Wáng.|My surname is Wang.\n我贵姓王。|Wǒ guì xìng Wáng.|✗ 贵 is polite: only for the other person’s surname\n您姓王。|Nín xìng Wáng.|Your surname is Wang.\n您贵姓？|Nín guìxìng?|What’s your surname? (polite)\n张老师，您好！|Zhāng lǎoshī, nín hǎo!|Hello, Teacher Zhang!\n老师张，您好！|Lǎoshī Zhāng, nín hǎo!|✗ The surname comes first: 张老师\n您好，老师张！|Nín hǎo, lǎoshī Zhāng!|✗ The surname comes first: 张老师\n我姓张。|Wǒ xìng Zhāng.|My surname is Zhang.\n我只说英语。|Wǒ zhǐ shuō Yīngyǔ.|I only speak English.\n我说只英语。|Wǒ shuō zhǐ Yīngyǔ.|✗ 只 goes before the verb\n只我说英语。|Zhǐ wǒ shuō Yīngyǔ.|✗ 只 goes before the verb\n你说法语吗？|Nǐ shuō Fǎyǔ ma?|Do you speak French?\n你法语说吗？|Nǐ Fǎyǔ shuō ma?|✗ The verb comes before the language\n你说吗法语？|Nǐ shuō ma Fǎyǔ?|✗ 吗 goes at the end\n他只说中文。|Tā zhǐ shuō Zhōngwén.|He only speaks Chinese.\n我说克罗地亚语。|Wǒ shuō Kèluódìyàyǔ.|I speak Croatian.\n我说一点儿中文。|Wǒ shuō yìdiǎnr Zhōngwén.|I speak a little Chinese.\n你是不是中国人吗？|Nǐ shì bu shì Zhōngguórén ma?|✗ 是不是 already asks: no 吗\n你是不是中国人？|Nǐ shì bu shì Zhōngguórén?|Are you Chinese?\n他说不说英语？|Tā shuō bu shuō Yīngyǔ?|Does he speak English?\n他不说英语？|Tā bù shuō Yīngyǔ?|He doesn’t speak English? (not a 说不说 question)\n他说英语不？|Tā shuō Yīngyǔ bù?|✗ Say the verb twice: 说不说\n他说英语吗？|Tā shuō Yīngyǔ ma?|Does he speak English?\n你是老师还是学生？|Nǐ shì lǎoshī háishi xuésheng?|Are you a teacher or a student?\n你是老师还是学生吗？|Nǐ shì lǎoshī háishi xuésheng ma?|✗ 还是 already asks: no 吗\n你还是老师是学生？|Nǐ háishi lǎoshī shì xuésheng?|✗ 还是 goes between the two choices\n我说法语。|Wǒ shuō Fǎyǔ.|I speak French.\n是，我说法语。|Shì, wǒ shuō Fǎyǔ.|✗ A 还是 question is not answered with 是 or 不是\n不是，我说英语。|Bú shì, wǒ shuō Yīngyǔ.|✗ A 还是 question is not answered with 是 or 不是\n你说英语还是法语？|Nǐ shuō Yīngyǔ háishi Fǎyǔ?|Do you speak English or French?\n她说不说中文？|Tā shuō bu shuō Zhōngwén?|Does she speak Chinese?\n他是中国人还是加拿大人？|Tā shì Zhōngguórén háishi Jiānádàrén?|Is he Chinese or Canadian?\n是不是|shì bu shì|is it or not\n你是不是老师？|Nǐ shì bu shì lǎoshī?|Are you a teacher?\n澳大利亚人|Àodàlìyàrén|Australian (person)\n马丁是哪国人？|Mǎdīng shì nǎ guó rén?|Where is Martin from?\n王英是哪国人？|Wáng Yīng shì nǎ guó rén?|Where is Wang Ying from?\n英语，也说一点儿中文|Yīngyǔ, yě shuō yìdiǎnr Zhōngwén|English, and a little Chinese too\n只说中文|zhǐ shuō Zhōngwén|only Chinese\n只说法语|zhǐ shuō Fǎyǔ|only French\n马丁说什么语？|Mǎdīng shuō shénme yǔ?|What language does Martin speak?\n张老师是哪国人？|Zhāng lǎoshī shì nǎ guó rén?|Where is Teacher Zhang from?\n不说，他只说中文。|Bù shuō, tā zhǐ shuō Zhōngwén.|No, he only speaks Chinese.\n说，他只说英语。|Shuō, tā zhǐ shuō Yīngyǔ.|Yes, he only speaks English.\n说，也说法语。|Shuō, yě shuō Fǎyǔ.|Yes, and French too.\n张老师说英语吗？|Zhāng lǎoshī shuō Yīngyǔ ma?|Does Teacher Zhang speak English?\n王英是加拿大人。|Wáng Yīng shì Jiānádàrén.|Wang Ying is Canadian.\n我也说英语。|Wǒ yě shuō Yīngyǔ.|I speak English too.\n我在公司工作。|Wǒ zài gōngsī gōngzuò.|I work at a company.\n我工作在公司。|Wǒ gōngzuò zài gōngsī.|✗ 在 + place goes before the verb\n在我公司工作。|Zài wǒ gōngsī gōngzuò.|✗ 在 goes after the person: 我在…\n她在进出口公司工作。|Tā zài jìn-chūkǒu gōngsī gōngzuò.|She works at an import and export company.\n她工作在进出口公司。|Tā gōngzuò zài jìn-chūkǒu gōngsī.|✗ 在 + place goes before the verb\n她进出口公司在工作。|Tā jìn-chūkǒu gōngsī zài gōngzuò.|✗ 在 goes before the place\n他在公司工作。|Tā zài gōngsī gōngzuò.|He works at a company.\n我也很高兴认识您！|Wǒ yě hěn gāoxìng rènshi nín!|Nice to meet you too!\n您也很高兴认识我！|Nín yě hěn gāoxìng rènshi wǒ!|You’re glad to meet me too! (the wrong way round)\n我也很好！|Wǒ yě hěn hǎo!|I’m fine too!\n很高兴认识您！|Hěn gāoxìng rènshi nín!|Nice to meet you! (polite)\n很高兴认识你！|Hěn gāoxìng rènshi nǐ!|Nice to meet you!\n我也很高兴认识你。|Wǒ yě hěn gāoxìng rènshi nǐ.|Nice to meet you too.\n我的老师|wǒ de lǎoshī|my teacher\n老师的我|lǎoshī de wǒ|✗ The owner comes before 的: 我的老师\n我老师的|wǒ lǎoshī de|✗ 的 goes between the owner and the thing\n马丁的公司|Mǎdīng de gōngsī|Martin’s company\n公司的马丁|gōngsī de Mǎdīng|✗ the company’s Martin: the owner comes first\n马丁公司的|Mǎdīng gōngsī de|✗ 的 goes between the owner and the thing\n我的名字是王英。|Wǒ de míngzi shì Wáng Yīng.|My name is Wang Ying.\n我的名字叫王英。|Wǒ de míngzi jiào Wáng Yīng.|My name is Wang Ying.\n他是我的同学。|Tā shì wǒ de tóngxué.|He is my classmate.\n我给你打电话。|Wǒ gěi nǐ dǎ diànhuà.|I’ll call you.\n我给你电话打。|Wǒ gěi nǐ diànhuà dǎ.|✗ The verb comes first: 打电话\n你给打电话我。|Nǐ gěi dǎ diànhuà wǒ.|✗ 给 + person comes before the verb\n给我打电话！|Gěi wǒ dǎ diànhuà!|Call me!\n你给我打电话。|Nǐ gěi wǒ dǎ diànhuà.|You call me.\n零三九八|líng sān jiǔ bā|0398\n六五四二|liù wǔ sì èr|6542\n我可以给你打电话吗？|Wǒ kěyǐ gěi nǐ dǎ diànhuà ma?|May I call you?\n可以我给你打电话吗？|Kěyǐ wǒ gěi nǐ dǎ diànhuà ma?|✗ 可以 goes after 我\n我给你可以打电话吗？|Wǒ gěi nǐ kěyǐ dǎ diànhuà ma?|✗ 可以 goes before 给你\n可以。|Kěyǐ.|Yes, you may.\n是。|Shì.|Yes. (it is)\n在。|Zài.|Yes, I’m here.\n我可以给你发电子邮件吗？|Wǒ kěyǐ gěi nǐ fā diànzǐ yóujiàn ma?|May I send you an email?\n我们可以合作。|Wǒmen kěyǐ hézuò.|We can cooperate.\n你可以给我发电子邮件。|Nǐ kěyǐ gěi wǒ fā diànzǐ yóujiàn.|You can send me an email.\n请喝茶！|Qǐng hē chá!|Have some tea, please!\n请进！|Qǐng jìn!|Come in, please!\n请坐！|Qǐng zuò!|Sit down, please!\n谢谢！|Xièxie!|Thank you!\n坐请！|Zuò qǐng!|✗ 请 comes first: 请坐\n请坐吗！|Qǐng zuò ma!|✗ 吗 makes a question, not a polite request\n这是我朋友。|Zhè shì wǒ péngyou.|This is my friend.\n我朋友是这。|Wǒ péngyou shì zhè.|✗ 这 comes first: 这是…\n这我朋友是。|Zhè wǒ péngyou shì.|✗ 是 comes before 我朋友\n那是我男朋友。|Nà shì wǒ nánpéngyou.|That is my boyfriend.\n这是张老师。|Zhè shì Zhāng lǎoshī.|This is Teacher Zhang.\n那是我女朋友。|Nà shì wǒ nǚpéngyou.|That is my girlfriend.\n你在哪儿学习？|Nǐ zài nǎr xuéxí?|Where do you study?\n你学习在哪儿？|Nǐ xuéxí zài nǎr?|✗ 在哪儿 goes before the verb\n哪儿你在学习？|Nǎr nǐ zài xuéxí?|✗ 哪儿 stays after 在\n我工作。|Wǒ gōngzuò.|I work. (but not where)\n我是公司。|Wǒ shì gōngsī.|✗ “I am a company”\n你在哪儿工作？|Nǐ zài nǎr gōngzuò?|Where do you work?\n我在东方学院学习。|Wǒ zài Dōngfāng Xuéyuàn xuéxí.|I study at Eastern College.\n她的大学是大。|Tā de dàxué shì dà.|✗ No 是 before an adjective: use 很\n她的大学很大。|Tā de dàxué hěn dà.|Her university is big.\n她的大学不大。|Tā de dàxué bú dà.|Her university isn’t big.\n很大，也很漂亮。|Hěn dà, yě hěn piàoliang.|Big, and beautiful too.\n在进出口公司。|Zài jìn-chūkǒu gōngsī.|At an import and export company. (says where, not how)\n是进出口公司。|Shì jìn-chūkǒu gōngsī.|It’s an import and export company. (says what, not how)\n你的公司怎么样？|Nǐ de gōngsī zěnmeyàng?|What is your company like?\n我们的学院很漂亮。|Wǒmen de xuéyuàn hěn piàoliang.|Our college is beautiful.\n真漂亮！|Zhēn piàoliang!|Really beautiful!\n我喜欢喝茶。|Wǒ xǐhuan hē chá.|I like drinking tea.\n你喜欢学习中文吗？|Nǐ xǐhuan xuéxí Zhōngwén ma?|Do you like studying Chinese?\n你喜欢不喜欢茶？|Nǐ xǐhuan bu xǐhuan chá?|Do you like tea?\n你不喜欢茶吗？|Nǐ bù xǐhuan chá ma?|Don’t you like tea?\n你喜欢茶不？|Nǐ xǐhuan chá bù?|✗ Say the verb twice: 喜欢不喜欢\n你喜欢茶吗？|Nǐ xǐhuan chá ma?|Do you like tea?\n是，我喜欢。|Shì, wǒ xǐhuan.|✗ A 还是 question is answered with a choice\n喜欢吗？|Xǐhuan ma?|Do you like it? (a question, not an answer)\n你喜欢喝茶还是咖啡？|Nǐ xǐhuan hē chá háishi kāfēi?|Do you like tea or coffee?\n我很喜欢我的工作。|Wǒ hěn xǐhuan wǒ de gōngzuò.|I like my job a lot.\n我喜欢很我的工作。|Wǒ xǐhuan hěn wǒ de gōngzuò.|✗ 很 goes before 喜欢\n我的工作喜欢很。|Wǒ de gōngzuò xǐhuan hěn.|✗ 很 goes before 喜欢\n我很喜欢学习中文。|Wǒ hěn xǐhuan xuéxí Zhōngwén.|I really like studying Chinese.\n白小红的朋友|Bái Xiǎohóng de péngyou|Bai Xiaohong’s friend\n江山的老师|Jiāng Shān de lǎoshī|Jiang Shan’s teacher\n江山的同学|Jiāng Shān de tóngxué|Jiang Shan’s classmate\n在进出口公司|zài jìn-chūkǒu gōngsī|at an import and export company\n在东方学院|zài Dōngfāng Xuéyuàn|at Eastern College\n在中文系|zài Zhōngwénxì|in the Chinese department\n江山在哪儿工作？|Jiāng Shān zài nǎr gōngzuò?|Where does Jiang Shan work?\n在中国|zài Zhōngguó|in China\n杰克在哪儿学习？|Jiékè zài nǎr xuéxí?|Where does Jack study?\n不大，也不漂亮|bú dà, yě bú piàoliang|not big, and not beautiful either\n很小|hěn xiǎo|very small\n东方学院怎么样？|Dōngfāng Xuéyuàn zěnmeyàng?|What is Eastern College like?\n江山的电话号码是多少？|Jiāng Shān de diànhuà hàomǎ shì duōshao?|What is Jiang Shan’s phone number?\n请坐！请喝茶！|Qǐng zuò! Qǐng hē chá!|Sit down, please! Have some tea!\n我很喜欢。|Wǒ hěn xǐhuan.|I like it a lot.\n我是广东人。|Wǒ shì Guǎngdōngrén.|I’m from Guangdong.\n我是老师。|Wǒ shì lǎoshī.|I’m a teacher.\n我在这儿。|Wǒ zài zhèr.|I’m here.\n你是什么地方人？|Nǐ shì shénme dìfang rén?|Where (which place) are you from?\n你在哪儿？|Nǐ zài nǎr?|Where are you?\n我也是广东人。|Wǒ yě shì Guǎngdōngrén.|I’m from Guangdong too.\n我爸爸|wǒ bàba|my dad\n爸爸我|bàba wǒ|✗ The owner comes first: 我爸爸\n我是爸爸|wǒ shì bàba|I am a dad\n我爸爸和我妈妈|wǒ bàba hé wǒ māma|my dad and my mum\n这是我太太。|Zhè shì wǒ tàitai.|This is my wife.\n这是我先生。|Zhè shì wǒ xiānsheng.|This is my husband.\n我有中国朋友。|Wǒ yǒu Zhōngguó péngyou.|I have Chinese friends.\n我是中国朋友。|Wǒ shì Zhōngguó péngyou.|I am a Chinese friend.\n我在中国朋友。|Wǒ zài Zhōngguó péngyou.|✗ 在 is “to be at”, not “to have”\n我家有爸爸、妈妈和我。|Wǒ jiā yǒu bàba, māma hé wǒ.|In my family there are dad, mum and me.\n你有男朋友吗？|Nǐ yǒu nánpéngyou ma?|Do you have a boyfriend?\n有。|Yǒu.|Yes, I have.\n他有女朋友。|Tā yǒu nǚpéngyou.|He has a girlfriend.\n我一家人都在这儿。|Wǒ yì jiā rén dōu zài zhèr.|My whole family is here.\n你有中国朋友吗？|Nǐ yǒu Zhōngguó péngyou ma?|Do you have Chinese friends?\n两个朋友|liǎng gè péngyou|two friends\n二个朋友|èr gè péngyou|✗ Before a measure word, 2 is 两\n两朋友|liǎng péngyou|✗ A measure word is missing: 两个朋友\n三个老师|sān gè lǎoshī|three teachers\n三老师|sān lǎoshī|✗ A measure word is missing: 三个老师\n老师三个|lǎoshī sān gè|✗ Number and measure word come first: 三个老师\n我家有四口人。|Wǒ jiā yǒu sì kǒu rén.|There are four people in my family.\n我家很大。|Wǒ jiā hěn dà.|My family is big. (but how many?)\n我有四个家。|Wǒ yǒu sì gè jiā.|I have four homes.\n你家有几口人？|Nǐ jiā yǒu jǐ kǒu rén?|How many people are there in your family?\n我有两个中国朋友。|Wǒ yǒu liǎng gè Zhōngguó péngyou.|I have two Chinese friends.\n我家有五口人。|Wǒ jiā yǒu wǔ kǒu rén.|There are five people in my family.\n两个，一个男孩儿，一个女孩儿。|Liǎng gè, yí gè nánháir, yí gè nǚháir.|Two, a boy and a girl.\n我是孩子。|Wǒ shì háizi.|I am a child.\n孩子很大。|Háizi hěn dà.|The child is big.\n你有几个孩子？|Nǐ yǒu jǐ gè háizi?|How many children do you have?\n我有两个孩子。|Wǒ yǒu liǎng gè háizi.|I have two children.\n男孩儿还是女孩儿？|Nánháir háishi nǚháir?|A boy or a girl?\n我有一个儿子，一个女儿。|Wǒ yǒu yí gè érzi, yí gè nǚ’ér.|I have a son and a daughter.\n他多大？|Tā duō dà?|How old is he?\n他是大吗？|Tā shì dà ma?|✗ No 是 before an adjective, and it doesn’t ask the age\n他几口人？|Tā jǐ kǒu rén?|✗ 口 counts family members, not age\n我儿子四岁。|Wǒ érzi sì suì.|My son is four.\n我儿子是四岁。|Wǒ érzi shì sì suì.|✗ No 是 before an age\n我儿子四个岁。|Wǒ érzi sì gè suì.|✗ 岁 needs no 个\n两岁|liǎng suì|two years old\n二岁|èr suì|✗ Before 岁, 2 is 两\n两个岁|liǎng gè suì|✗ 岁 needs no 个\n我女儿两岁。|Wǒ nǚ’ér liǎng suì.|My daughter is two.\n他们多大？|Tāmen duō dà?|How old are they?\n儿子四岁，女儿两岁。|Érzi sì suì, nǚ’ér liǎng suì.|My son is four and my daughter is two.\n八岁|bā suì|eight years old\n孩子们非常可爱。|Háizimen fēicháng kě’ài.|The children are very cute.\n孩子们是非常可爱。|Háizimen shì fēicháng kě’ài.|✗ No 是 before an adjective\n孩子们可爱非常。|Háizimen kě’ài fēicháng.|✗ 非常 goes before the adjective\n是啊。|Shì a.|Yes, indeed.\n请进。|Qǐng jìn.|Come in, please.\n你真幸福啊！|Nǐ zhēn xìngfú a!|How lucky you are!\n他们非常可爱。|Tāmen fēicháng kě’ài.|They are very cute.\n二十三|èrshísān|23\n四十五|sìshíwǔ|45\n五十四|wǔshísì|54\n四五|sì wǔ|✗ 4 5, digit by digit\n三十八|sānshíbā|38\n六十四|liùshísì|64\n九十九|jiǔshíjiǔ|99\n一个|yí gè|one (of something)\n十一|shíyī|11\n你们学校有多少学生？|Nǐmen xuéxiào yǒu duōshao xuésheng?|How many students does your school have?\n你们学校有几学生？|Nǐmen xuéxiào yǒu jǐ xuésheng?|✗ 几 needs a measure word, and a school has many students: 多少\n你们学校多少有学生？|Nǐmen xuéxiào duōshao yǒu xuésheng?|✗ 多少 goes before the noun\n我有很多朋友。|Wǒ yǒu hěn duō péngyou.|I have many friends.\n我有多朋友。|Wǒ yǒu duō péngyou.|✗ Say 很多 before a noun\n我很多有朋友。|Wǒ hěn duō yǒu péngyou.|✗ 很多 goes before the noun\n有很多人学习中文。|Yǒu hěn duō rén xuéxí Zhōngwén.|There are many people studying Chinese.\n大概有多少人？|Dàgài yǒu duōshao rén?|About how many people are there?\n三百|sānbǎi|300\n一万|yíwàn|10,000\n十千|shí qiān|✗ 10,000 is 一万\n一千|yìqiān|1,000\n一百零二|yìbǎi líng èr|102\n十万|shíwàn|100,000\n一百一十|yìbǎi yīshí|110\n一百零一|yìbǎi líng yī|101\n一千一百|yìqiān yìbǎi|1,100\n两千五百|liǎngqiān wǔbǎi|2,500\n三万|sānwàn|30,000\n一千三百|yìqiān sānbǎi|1,300\n我没有女朋友。|Wǒ méiyǒu nǚpéngyou.|I don’t have a girlfriend.\n我不有女朋友。|Wǒ bù yǒu nǚpéngyou.|✗ The negative of 有 is 没有\n我不是女朋友。|Wǒ bú shì nǚpéngyou.|I’m not a girlfriend.\n你们学校有没有中文老师？|Nǐmen xuéxiào yǒu méiyǒu Zhōngwén lǎoshī?|Does your school have Chinese teachers?\n你们学校有不有中文老师？|Nǐmen xuéxiào yǒu bu yǒu Zhōngwén lǎoshī?|✗ The negative of 有 is 没有: 有没有\n你们学校是不是中文老师？|Nǐmen xuéxiào shì bu shì Zhōngwén lǎoshī?|✗ “Is your school a Chinese teacher?”\n你们学校有中文老师吗？|Nǐmen xuéxiào yǒu Zhōngwén lǎoshī ma?|Does your school have Chinese teachers?\n没有。|Méiyǒu.|No, I don’t.\n不有。|Bù yǒu.|✗ The negative of 有 is 没有\n不是。|Bú shì.|No. (it isn’t)\n你有孩子吗？|Nǐ yǒu háizi ma?|Do you have children?\n他没有中国朋友。|Tā méiyǒu Zhōngguó péngyou.|He has no Chinese friends.\n有没有人学习中文？|Yǒu méiyǒu rén xuéxí Zhōngwén?|Is there anyone studying Chinese?\n当然，有很多人学习中文。|Dāngrán, yǒu hěn duō rén xuéxí Zhōngwén.|Of course, many people study Chinese.\n我想去你们学校学习中文。|Wǒ xiǎng qù nǐmen xuéxiào xuéxí Zhōngwén.|I want to go to your school to study Chinese.\n我想学习中文去你们学校。|Wǒ xiǎng xuéxí Zhōngwén qù nǐmen xuéxiào.|✗ First where you go (去…), then what you do there\n我去想你们学校学习中文。|Wǒ qù xiǎng nǐmen xuéxiào xuéxí Zhōngwén.|✗ 想 comes before 去\n我想，大概有两百人。|Wǒ xiǎng, dàgài yǒu liǎngbǎi rén.|I think there are about two hundred.\n我想学习中文。|Wǒ xiǎng xuéxí Zhōngwén.|I want to study Chinese.\n我想去中国工作。|Wǒ xiǎng qù Zhōngguó gōngzuò.|I want to go to China to work.\n他想来我们学校学习。|Tā xiǎng lái wǒmen xuéxiào xuéxí.|He wants to come to our school to study.\n欢迎欢迎！|Huānyíng huānyíng!|Welcome, welcome!\n你为什么想学习中文？|Nǐ wèi shénme xiǎng xuéxí Zhōngwén?|Why do you want to study Chinese?\n你想学习中文为什么？|Nǐ xiǎng xuéxí Zhōngwén wèi shénme?|✗ 为什么 goes before the verb\n你为什么想学习中文吗？|Nǐ wèi shénme xiǎng xuéxí Zhōngwén ma?|✗ 为什么 already asks: no 吗\n因为我想去中国工作。|Yīnwèi wǒ xiǎng qù Zhōngguó gōngzuò.|Because I want to go to China to work.\n为什么我想去中国工作。|Wèi shénme wǒ xiǎng qù Zhōngguó gōngzuò.|✗ 为什么 asks “why”; the answer starts with 因为\n老板让我去中国工作。|Lǎobǎn ràng wǒ qù Zhōngguó gōngzuò.|The boss is sending me to work in China.\n为什么你想学习中文？|Wèi shénme nǐ xiǎng xuéxí Zhōngwén?|Why do you want to study Chinese?\n因为我有很多中国朋友。|Yīnwèi wǒ yǒu hěn duō Zhōngguó péngyou.|Because I have many Chinese friends.\n一只狗|yì zhī gǒu|one dog\n一个狗|yí gè gǒu|✗ Animals take 只\n一口狗|yì kǒu gǒu|✗ 口 is for family members; animals take 只\n我家有三只狗。|Wǒ jiā yǒu sān zhī gǒu.|We have three dogs at home.\n这儿有二十种水果。|Zhèr yǒu èrshí zhǒng shuǐguǒ.|There are twenty kinds of fruit here.\n两只狗|liǎng zhī gǒu|two dogs\n我家有两只狗。|Wǒ jiā yǒu liǎng zhī gǒu.|We have two dogs at home.\n我喜欢这种茶。|Wǒ xǐhuan zhè zhǒng chá.|I like this kind of tea.\n我有一只狗。|Wǒ yǒu yì zhī gǒu.|I have a dog.\n你有几孩子？|Nǐ yǒu jǐ háizi?|✗ 几 needs a measure word: 几个\n你有孩子几个？|Nǐ yǒu háizi jǐ gè?|✗ 几个 goes before the noun\n你们学校有学生几？|Nǐmen xuéxiào yǒu xuésheng jǐ?|✗ The question word goes before the noun: 多少学生\n你家有几人？|Nǐ jiā yǒu jǐ rén?|✗ 几 needs a measure word: 几口人\n你家有多少人？|Nǐ jiā yǒu duōshao rén?|How many people are in your family?\n我没有孩子。|Wǒ méiyǒu háizi.|I don’t have children.\n中国有多少人？|Zhōngguó yǒu duōshao rén?|How many people are there in China?\n你有几个中国朋友？|Nǐ yǒu jǐ gè Zhōngguó péngyou?|How many Chinese friends do you have?\n我没有中国朋友。|Wǒ méiyǒu Zhōngguó péngyou.|I don’t have Chinese friends.\n我妈妈|wǒ māma|my mum\n我妈妈的|wǒ māma de|my mum’s (something)\n妈妈我|māma wǒ|✗ The owner comes first: 我妈妈\n我们学校|wǒmen xuéxiào|our school\n学校我们|xuéxiào wǒmen|✗ The owner comes first: 我们学校\n我们学校的|wǒmen xuéxiào de|our school’s (something)\n老师的名字|lǎoshī de míngzi|the teacher’s name\n老师名字的|lǎoshī míngzi de|✗ 的 goes between the owner and the thing\n名字的老师|míngzi de lǎoshī|✗ the name’s teacher: the owner comes first\n我家|wǒ jiā|my family, my home\n我的名字|wǒ de míngzi|my name\n老师的电话号码|lǎoshī de diànhuà hàomǎ|the teacher’s phone number\n我爸爸妈妈都是老师。|Wǒ bàba māma dōu shì lǎoshī.|My dad and mum are both teachers.\n我的爸爸妈妈都是老师。|Wǒ de bàba māma dōu shì lǎoshī.|My dad and mum are both teachers.\n你们老师叫什么名字？|Nǐmen lǎoshī jiào shénme míngzi?|What is your teacher’s name?\n你们的老师叫什么名字？|Nǐmen de lǎoshī jiào shénme míngzi?|What is your teacher’s name?\n这是我的电话号码。|Zhè shì wǒ de diànhuà hàomǎ.|This is my phone number.\n加拿大人说英语或者法语。|Jiānádàrén shuō Yīngyǔ huòzhě Fǎyǔ.|Canadians speak English or French.\n你可以给我打电话或者发电子邮件。|Nǐ kěyǐ gěi wǒ dǎ diànhuà huòzhě fā diànzǐ yóujiàn.|You can call me or send me an email.\n你是中国人还是加拿大人？|Nǐ shì Zhōngguórén háishi Jiānádàrén?|Are you Chinese or Canadian?\n我是叫马丁。|Wǒ shì jiào Mǎdīng.|✗ 叫 needs no 是: 我叫马丁\n我名字马丁。|Wǒ míngzi Mǎdīng.|✗ Say 我叫马丁 or 我的名字是马丁\n我二十岁。|Wǒ èrshí suì.|I’m twenty.\n我是二十岁。|Wǒ shì èrshí suì.|✗ No 是 before an age\n我有二十。|Wǒ yǒu èrshí.|✗ “I have twenty”: an age uses 岁\n我在东方学院学习中文。|Wǒ zài Dōngfāng Xuéyuàn xuéxí Zhōngwén.|I study Chinese at Eastern College.\n我学习中文东方学院。|Wǒ xuéxí Zhōngwén Dōngfāng Xuéyuàn.|✗ The place needs 在, before the verb\n我东方学院学习在中文。|Wǒ Dōngfāng Xuéyuàn xuéxí zài Zhōngwén.|✗ 在 goes before the place\n很高兴认识你们！|Hěn gāoxìng rènshi nǐmen!|Nice to meet you all!\n我家有四口人。|Wǒ jiā yǒu sì kǒu rén.|There are four people in my family.\n我叫王英，是加拿大人。|Wǒ jiào Wáng Yīng, shì Jiānádàrén.|My name is Wang Ying, I’m Canadian.\n五口人|wǔ kǒu rén|five people (in a family)\n四口人|sì kǒu rén|four people (in a family)\n六口人|liù kǒu rén|six people (in a family)\n马丁家有几口人？|Mǎdīng jiā yǒu jǐ kǒu rén?|How many people are in Martin’s family?\n六岁|liù suì|six years old\n十八岁|shíbā suì|eighteen years old\n马丁的妹妹多大？|Mǎdīng de mèimei duō dà?|How old is Martin’s younger sister?\n在学校|zài xuéxiào|at a school\n马丁的哥哥在哪儿工作？|Mǎdīng de gēge zài nǎr gōngzuò?|Where does Martin’s older brother work?\n因为他想去中国。|Yīnwèi tā xiǎng qù Zhōngguó.|Because he wants to go to China.\n因为他有很多中国朋友。|Yīnwèi tā yǒu hěn duō Zhōngguó péngyou.|Because he has many Chinese friends.\n因为老板让他学习。|Yīnwèi lǎobǎn ràng tā xuéxí.|Because the boss has him study it.\n马丁为什么学习中文？|Mǎdīng wèi shénme xuéxí Zhōngwén?|Why does Martin study Chinese?\n大概三百人|dàgài sānbǎi rén|about three hundred people\n大概三千人|dàgài sānqiān rén|about three thousand people\n大概两百人|dàgài liǎngbǎi rén|about two hundred people\n我想去那儿学习。|Wǒ xiǎng qù nàr xuéxí.|I want to go there to study.\n她八岁，非常可爱。|Tā bā suì, fēicháng kě’ài.|She is eight, and very cute.\n两张地图|liǎng zhāng dìtú|two maps\n两个地图|liǎng gè dìtú|✗ Maps take 张\n两地图|liǎng dìtú|✗ A measure word is missing: 两张地图\n这张地图是英文的。|Zhè zhāng dìtú shì Yīngwén de.|This map is in English.\n这张地图是英文。|Zhè zhāng dìtú shì Yīngwén.|✗ “in English” needs 的: 是英文的\n这地图张是英文的。|Zhè dìtú zhāng shì Yīngwén de.|✗ 张 goes between 这 and 地图\n英文的|Yīngwén de|an English one, in English\n我有两张中国地图。|Wǒ yǒu liǎng zhāng Zhōngguó dìtú.|I have two maps of China.\n这张地图是中文的。|Zhè zhāng dìtú shì Zhōngwén de.|This map is in Chinese.\n你有没有中国地图？|Nǐ yǒu méiyǒu Zhōngguó dìtú?|Do you have a map of China?\n我看一下，行吗？|Wǒ kàn yíxià, xíng ma?|May I have a look?\n我一下看，行吗？|Wǒ yíxià kàn, xíng ma?|✗ 一下 goes after the verb\n我看一下，是吗？|Wǒ kàn yíxià, shì ma?|✗ To ask for permission, say 行吗\n行。|Xíng.|OK, sure.\n我要英文的。|Wǒ yào Yīngwén de.|I want the English one.\n你要中文的还是英文的？|Nǐ yào Zhōngwén de háishi Yīngwén de?|Do you want the Chinese one or the English one?\n我想去中国玩儿。|Wǒ xiǎng qù Zhōngguó wánr.|I want to go to China for fun.\n我想去玩儿中国。|Wǒ xiǎng qù wánr Zhōngguó.|✗ First where you go: 去中国玩儿\n我想玩儿去中国。|Wǒ xiǎng wánr qù Zhōngguó.|✗ First where you go: 去中国玩儿\n我知道。|Wǒ zhīdào.|I know.\n你看地图干什么？|Nǐ kàn dìtú gàn shénme?|What are you looking at the map for?\n我不知道。|Wǒ bù zhīdào.|I don’t know.\n我没知道。|Wǒ méi zhīdào.|✗ “I don’t know” is 我不知道\n我知道不。|Wǒ zhīdào bù.|✗ 不 goes before the verb\n我想去北京玩儿。|Wǒ xiǎng qù Běijīng wánr.|I want to go to Beijing for fun.\n这是上海，我知道。|Zhè shì Shànghǎi, wǒ zhīdào.|This is Shanghai, I know.\n龙山比较小。|Lóngshān bǐjiào xiǎo.|Longshan is quite small.\n龙山是比较小。|Lóngshān shì bǐjiào xiǎo.|✗ No 是 before an adjective\n龙山小比较。|Lóngshān xiǎo bǐjiào.|✗ 比较 goes before the adjective\n龙山大不大？|Lóngshān dà bu dà?|Is Longshan big?\n龙山不大大？|Lóngshān bú dà dà?|✗ The order is 大不大\n龙山大不？|Lóngshān dà bù?|✗ Say it twice: 大不大\n那儿没有龙，只有山。|Nàr méiyǒu lóng, zhǐ yǒu shān.|There are no dragons there, only hills.\n那儿不有龙，只有山。|Nàr bù yǒu lóng, zhǐ yǒu shān.|✗ The negative of 有 is 没有\n那儿没有龙，有只山。|Nàr méiyǒu lóng, yǒu zhǐ shān.|✗ 只 goes before 有: 只有山\n这个名字真有意思！|Zhège míngzi zhēn yǒu yìsi!|What an interesting name!\n我家在那儿。|Wǒ jiā zài nàr.|My home is there.\n一本书|yì běn shū|one book\n两支笔|liǎng zhī bǐ|two pens\n三张地图|sān zhāng dìtú|three maps\n这是什么书？|Zhè shì shénme shū?|What book is this?\n这什么是书？|Zhè shénme shì shū?|✗ 什么 goes with the noun: 什么书\n这是书什么？|Zhè shì shū shénme?|✗ 什么 goes before the noun: 什么书\n我有两本书。|Wǒ yǒu liǎng běn shū.|I have two books.\n请给我一支笔。|Qǐng gěi wǒ yì zhī bǐ.|Please give me a pen.\n这本书|zhè běn shū|this book\n这书|zhè shū|✗ A measure word is missing: 这本书\n本这书|běn zhè shū|✗ 这 comes first: 这本书\n这两本书|zhè liǎng běn shū|these two books\n这本两书|zhè běn liǎng shū|✗ The order is 这 + number + 本\n两这本书|liǎng zhè běn shū|✗ The order is 这 + number + 本\n哪张地图？|Nǎ zhāng dìtú?|Which map?\n哪地图？|Nǎ dìtú?|✗ A measure word is missing: 哪张\n那张地图？|Nà zhāng dìtú?|That map? (那 nà = that, 哪 nǎ = which)\n我喜欢这本，不喜欢那本。|Wǒ xǐhuan zhè běn, bù xǐhuan nà běn.|I like this one, not that one.\n这两本书都是你的吗？|Zhè liǎng běn shū dōu shì nǐ de ma?|Are these two books both yours?\n那本呢？|Nà běn ne?|And that one?\n这本书是谁的？|Zhè běn shū shì shéi de?|Whose is this book?\n谁的是这本书？|Shéi de shì zhè běn shū?|✗ 这本书 comes first\n这本书谁是的？|Zhè běn shū shéi shì de?|✗ The order is 是谁的\n是我的。|Shì wǒ de.|It’s mine.\n是笔。|Shì bǐ.|It’s a pen. (but whose?)\n是我。|Shì wǒ.|It’s me.\n这支笔是谁的？|Zhè zhī bǐ shì shéi de?|Whose pen is this?\n这大概是老师的书吧。|Zhè dàgài shì lǎoshī de shū ba.|This is probably the teacher’s book.\n这本书不是我的。|Zhè běn shū bú shì wǒ de.|This book isn’t mine.\n对，是我的。|Duì, shì wǒ de.|Yes, it’s mine.\n当然可以。|Dāngrán kěyǐ.|Of course you may.\n当然能不能。|Dāngrán néng bu néng.|✗ 能不能 asks, it doesn’t answer\n我看。|Wǒ kàn.|I’ll look.\n我能不能看一下？|Wǒ néng bu néng kàn yíxià?|May I have a look?\n我能不能用一下你的词典？|Wǒ néng bu néng yòng yíxià nǐ de cídiǎn?|May I use your dictionary for a moment?\n我能用不能一下你的词典？|Wǒ néng yòng bù néng yíxià nǐ de cídiǎn?|✗ 能不能 stays together, before the verb\n我用能不能你的词典？|Wǒ yòng néng bu néng nǐ de cídiǎn?|✗ 能不能 goes before the verb\n这本词典非常有用。|Zhè běn cídiǎn fēicháng yǒuyòng.|This dictionary is very useful.\n这本词典是非常有用。|Zhè běn cídiǎn shì fēicháng yǒuyòng.|✗ No 是 before an adjective\n这本词典有用非常。|Zhè běn cídiǎn yǒuyòng fēicháng.|✗ 非常 goes before the adjective\n这本书很难。|Zhè běn shū hěn nán.|This book is difficult.\n你有电子词典吗？|Nǐ yǒu diànzǐ cídiǎn ma?|Do you have an electronic dictionary?\n白小红的|Bái Xiǎohóng de|Bai Xiaohong’s\n马丁的|Mǎdīng de|Martin’s\n王英的|Wáng Yīng de|Wang Ying’s\n这本词典是谁的？|Zhè běn cídiǎn shì shéi de?|Whose dictionary is this?\n非常有用|fēicháng yǒuyòng|very useful\n比较难|bǐjiào nán|quite difficult\n没有意思|méiyǒu yìsi|not interesting\n这本词典怎么样？|Zhè běn cídiǎn zěnmeyàng?|What is this dictionary like?\n《中国历史》|“Zhōngguó Lìshǐ”|Chinese History (a book title)\n《中国经济》|“Zhōngguó Jīngjì”|Chinese Economy (a book title)\n《中国地图》|“Zhōngguó Dìtú”|Map of China (a title)\n王英看什么书？|Wáng Yīng kàn shénme shū?|What book is Wang Ying reading?\n学习历史|xuéxí lìshǐ|to study history\n王英想去中国干什么？|Wáng Yīng xiǎng qù Zhōngguó gàn shénme?|What does Wang Ying want to go to China for?\n两张|liǎng zhāng|two (maps, sheets)\n一张|yì zhāng|one (map, sheet)\n三张|sān zhāng|three (maps, sheets)\n白小红有几张中国地图？|Bái Xiǎohóng yǒu jǐ zhāng Zhōngguó dìtú?|How many maps of China does Bai Xiaohong have?\n这本书比较难。|Zhè běn shū bǐjiào nán.|This book is quite difficult.\n我会说一点儿中文。|Wǒ huì shuō yìdiǎnr Zhōngwén.|I can speak a little Chinese.\n我会一点儿说中文。|Wǒ huì yìdiǎnr shuō Zhōngwén.|✗ 一点儿 goes after the verb: 说一点儿\n我说会一点儿中文。|Wǒ shuō huì yìdiǎnr Zhōngwén.|✗ 会 goes before the verb\n不会。|Bú huì.|No, I can’t.\n没会。|Méi huì.|✗ The negative of 会 is 不会\n你会说英语吗？|Nǐ huì shuō Yīngyǔ ma?|Can you speak English?\n你会说中文吗？|Nǐ huì shuō Zhōngwén ma?|Can you speak Chinese?\n我会说一点儿。|Wǒ huì shuō yìdiǎnr.|I can speak a little.\n一双袜子|yì shuāng wàzi|a pair of socks\n一件衣服|yí jiàn yīfu|a piece of clothing\n我想买一双袜子。|Wǒ xiǎng mǎi yì shuāng wàzi.|I want to buy a pair of socks.\n我是先生。|Wǒ shì xiānsheng.|I am a gentleman.\n先生想买什么？|Xiānsheng xiǎng mǎi shénme?|What would you like to buy, sir?\n这双袜子二十块。|Zhè shuāng wàzi èrshí kuài.|These socks are 20 kuai.\n这双袜子块二十。|Zhè shuāng wàzi kuài èrshí.|✗ 块 goes after the number: 二十块\n这双袜子二十个钱。|Zhè shuāng wàzi èrshí gè qián.|✗ Money is counted in 块\n三十五块|sānshíwǔ kuài|35 kuai\n一百五十块|yìbǎi wǔshí kuài|150 kuai\n这两双袜子多少钱？|Zhè liǎng shuāng wàzi duōshao qián?|How much are these two pairs of socks?\n太贵了！|Tài guì le!|Too expensive!\n太贵！了|Tài guì! le|✗ 了 comes before the !\n贵太了！|Guì tài le!|✗ 太 goes before the adjective\n这件不太大。|Zhè jiàn bú tài dà.|This one is not too big.\n这件太不大了。|Zhè jiàn tài bú dà le.|✗ “not too” is 不太\n这件不大太。|Zhè jiàn bú dà tài.|✗ 不太 goes before the adjective\n能不能便宜点儿？|Néng bu néng piányi diǎnr?|Can it be a bit cheaper?\n能不能贵点儿？|Néng bu néng guì diǎnr?|Can it be a bit more expensive?\n太便宜了！|Tài piányi le!|So cheap!\n这件太大了。|Zhè jiàn tài dà le.|This one is too big.\n太贵了！能不能便宜点儿？|Tài guì le! Néng bu néng piányi diǎnr?|Too expensive! Can it be a bit cheaper?\n试一下|shì yíxià|try it (once)\n不试|bú shì|not try\n太试了|tài shì le|✗ 太 goes with an adjective, not a verb\n试一试|shì yi shì|try it\n三十块。|Sānshí kuài.|30 kuai.\n太贵了。|Tài guì le.|Too expensive.\n能不能试一试？|Néng bu néng shì yi shì?|May I try it on?\n您还要买什么？|Nín hái yào mǎi shénme?|What else would you like to buy?\n您也要买什么？|Nín yě yào mǎi shénme?|✗ “What else” is 还要, not 也要\n您和要买什么？|Nín hé yào mǎi shénme?|✗ 和 joins nouns, not verbs\n那您试试这件吧。|Nà nín shìshi zhè jiàn ba.|Then try this one.\n你给我三十块吧。|Nǐ gěi wǒ sānshí kuài ba.|Give me 30 kuai then.\n来一点儿什么？|Lái yìdiǎnr shénme?|What would you like?\n买一点儿什么？|Mǎi yìdiǎnr shénme?|What would you like to buy?\n吃不吃？|Chī bu chī?|Will you eat it?\n来一碗米饭。|Lái yì wǎn mǐfàn.|A bowl of rice, please.\n一碗米饭|yì wǎn mǐfàn|a bowl of rice\n一盘水饺|yì pán shuǐjiǎo|a plate of dumplings\n一碗米饭和一盘水饺|yì wǎn mǐfàn hé yì pán shuǐjiǎo|a bowl of rice and a plate of dumplings\n最好吃的菜|zuì hǎochī de cài|the most delicious dish\n最好吃菜|zuì hǎochī cài|✗ 的 is needed: 最好吃的菜\n菜的最好吃|cài de zuì hǎochī|✗ The description comes first: 最好吃的菜\n一个很大的饭店|yí gè hěn dà de fàndiàn|a very big restaurant\n一个很大饭店|yí gè hěn dà fàndiàn|✗ After 很大, 的 is needed\n一个的很大饭店|yí gè de hěn dà fàndiàn|✗ 的 goes after 很大\n我最喜欢吃鱼。|Wǒ zuì xǐhuan chī yú.|I like fish best.\n我喜欢最吃鱼。|Wǒ xǐhuan zuì chī yú.|✗ 最 goes before 喜欢\n我喜欢吃鱼最。|Wǒ xǐhuan chī yú zuì.|✗ 最 goes before 喜欢\n什么是你们饭店最好吃的菜？|Shénme shì nǐmen fàndiàn zuì hǎochī de cài?|What is the most delicious dish in your restaurant?\n你们饭店最好吃的菜是什么？|Nǐmen fàndiàn zuì hǎochī de cài shì shénme?|What is the most delicious dish in your restaurant?\n来一个红烧牛肉吧。|Lái yí gè hóngshāo niúròu ba.|Let’s have the braised beef.\n我要一个蔬菜沙拉。|Wǒ yào yí gè shūcài shālā.|I’d like a vegetable salad.\n你能不能吃辣的？|Nǐ néng bu néng chī là de?|Can you eat spicy food?\n你会不会吃辣的？|Nǐ huì bu huì chī là de?|✗ Eating spicy food isn’t a learned skill: 能\n你能吃不能辣的？|Nǐ néng chī bù néng là de?|✗ 能不能 stays together, before the verb\n辣的|là de|spicy food\n你能吃辣的吗？|Nǐ néng chī là de ma?|Can you eat spicy food?\n你会说中文吗？ / 你能吃辣的吗？|Nǐ huì shuō Zhōngwén ma? / Nǐ néng chī là de ma?|Can you speak Chinese? / Can you eat spicy food?\n我最喜欢吃辣的。|Wǒ zuì xǐhuan chī là de.|I like spicy food best.\n我们都能吃一点儿。|Wǒmen dōu néng chī yìdiǎnr.|We can all eat a little.\n来个酸辣汤。|Lái gè suānlàtāng.|A hot and sour soup, please.\n买单。|Mǎidān.|The bill, please.\n来一个。|Lái yí gè.|One, please.\n请坐。|Qǐng zuò.|Sit down, please.\n一共多少钱？|Yígòng duōshao qián?|How much is it altogether?\n多少一共钱？|Duōshao yígòng qián?|✗ The order is 一共多少钱\n一共几钱？|Yígòng jǐ qián?|✗ For money, ask 多少钱\n现金。|Xiànjīn.|Cash.\n是的。|Shì de.|Yes.\n两百块。|Liǎngbǎi kuài.|200 kuai.\n现金还是刷卡？|Xiànjīn háishi shuākǎ?|Cash or card?\n两百八十块|liǎngbǎi bāshí kuài|280 kuai\n刷卡还是现金？|Shuākǎ háishi xiànjīn?|Card or cash?\n请等一下。|Qǐng děng yíxià.|Please wait a moment.\n我要买T恤和袜子。|Wǒ yào mǎi T-xù hé wàzi.|I want to buy T-shirts and socks.\n我想买一件T恤，他也想买一件T恤。|Wǒ xiǎng mǎi yí jiàn T-xù, tā yě xiǎng mǎi yí jiàn T-xù.|I want to buy a T-shirt, and he wants to buy one too.\n我想买一件T恤，还想买一双袜子。|Wǒ xiǎng mǎi yí jiàn T-xù, hái xiǎng mǎi yì shuāng wàzi.|I want to buy a T-shirt, and also a pair of socks.\n这个菜很好吃和很便宜。|Zhège cài hěn hǎochī hé hěn piányi.|✗ 和 joins nouns: use 也 for “and also”\n这个菜很好吃，也很便宜。|Zhège cài hěn hǎochī, yě hěn piányi.|This dish is delicious, and cheap too.\n我喜欢鱼和牛肉。|Wǒ xǐhuan yú hé niúròu.|I like fish and beef.\n还要什么？|Hái yào shénme?|Anything else?\n也要什么？|Yě yào shénme?|✗ “Anything else” is 还要什么\n和要什么？|Hé yào shénme?|✗ 和 joins nouns, not verbs\n爸爸和妈妈都喜欢吃鱼。|Bàba hé māma dōu xǐhuan chī yú.|Dad and mum both like fish.\n六十块|liùshí kuài|60 kuai\n十六块|shíliù kuài|16 kuai\n九十五块|jiǔshíwǔ kuài|95 kuai\n红烧牛肉多少钱？|Hóngshāo niúròu duōshao qián?|How much is the braised beef?\n能，她最喜欢吃辣的。|Néng, tā zuì xǐhuan chī là de.|Yes, she likes spicy food best.\n不能。|Bù néng.|No, she can’t.\n能吃一点儿。|Néng chī yìdiǎnr.|She can eat a little.\n白小红能不能吃辣的？|Bái Xiǎohóng néng bu néng chī là de?|Can Bai Xiaohong eat spicy food?\n两碗|liǎng wǎn|two bowls\n一碗|yì wǎn|one bowl\n三碗|sān wǎn|three bowls\n他们要几碗米饭？|Tāmen yào jǐ wǎn mǐfàn?|How many bowls of rice do they order?\n五十九块|wǔshíjiǔ kuài|59 kuai\n红烧牛肉贵不贵？|Hóngshāo niúròu guì bu guì?|Is the braised beef expensive?\n不太贵，六十块。|Bú tài guì, liùshí kuài.|Not very: 60 kuai.\n这件T恤多少钱？|Zhè jiàn T-xù duōshao qián?|How much is this T-shirt?\n这件T恤几钱？|Zhè jiàn T-xù jǐ qián?|✗ For money, ask 多少钱\n这件T恤多少块钱吗？|Zhè jiàn T-xù duōshao kuài qián ma?|✗ 多少 already asks: no 吗";
 const STROKE_N = {"一":1,"丁":2,"七":2,"万":3,"三":3,"上":3,"下":3,"不":4,"东":5,"两":7,"个":3,"中":4,"为":4,"么":3,"乐":5,"九":2,"也":3,"习":3,"书":4,"买":6,"了":2,"二":2,"五":4,"亚":6,"京":8,"亮":9,"人":2,"亿":3,"什":4,"今":4,"他":5,"付":5,"以":4,"们":5,"件":6,"休":6,"会":6,"伞":6,"传":6,"伦":6,"作":7,"你":7,"便":9,"俄":9,"信":9,"借":10,"做":11,"傅":12,"儿":2,"元":4,"先":6,"克":7,"八":2,"公":4,"六":4,"兰":5,"共":6,"兴":6,"典":8,"再":6,"写":5,"冷":7,"几":2,"出":5,"分":4,"利":7,"别":7,"刷":8,"前":9,"加":5,"务":5,"包":5,"化":4,"北":5,"区":4,"医":7,"十":2,"千":3,"半":5,"华":6,"单":8,"卖":8,"南":9,"卡":5,"历":4,"去":5,"友":4,"双":4,"发":5,"口":3,"只":5,"叫":5,"可":5,"台":5,"史":5,"号":5,"司":5,"吃":6,"合":6,"同":6,"名":6,"吗":6,"吧":7,"员":7,"呢":8,"味":8,"和":8,"咖":8,"咸":9,"哟":9,"哥":10,"哪":9,"唐":10,"商":11,"啊":10,"啡":11,"啤":11,"喜":12,"喝":12,"四":5,"因":6,"园":7,"国":8,"图":8,"在":6,"地":6,"址":7,"坐":7,"块":7,"外":5,"多":6,"大":3,"天":4,"太":4,"女":3,"奶":5,"她":6,"好":6,"妈":6,"妹":8,"姐":8,"姓":8,"婆":11,"子":3,"字":6,"学":8,"孩":9,"安":6,"宜":8,"客":9,"室":9,"家":10,"对":5,"小":3,"少":4,"尼":5,"山":3,"岁":6,"川":3,"工":3,"左":5,"币":4,"市":5,"师":6,"常":11,"干":3,"平":5,"年":6,"幸":8,"广":3,"店":8,"弟":7,"张":7,"当":6,"往":8,"很":9,"律":9,"德":15,"忙":6,"快":7,"怎":9,"怕":8,"思":9,"性":8,"恤":9,"息":10,"悉":11,"您":11,"想":13,"意":13,"慢":14,"我":7,"或":8,"手":4,"打":5,"把":7,"拉":8,"拐":8,"拿":10,"授":11,"支":4,"教":11,"敦":12,"文":4,"料":10,"斤":4,"斯":12,"新":13,"方":4,"旅":10,"日":4,"明":8,"星":9,"是":9,"晚":11,"普":12,"最":12,"月":4,"有":6,"朋":8,"服":8,"期":12,"木":4,"本":5,"机":6,"李":7,"条":7,"来":7,"杰":8,"板":8,"林":8,"果":8,"校":10,"样":10,"概":13,"橙":16,"橡":15,"欢":6,"欧":8,"母":5,"比":4,"毛":4,"民":5,"气":4,"水":4,"汁":5,"汉":5,"江":6,"汤":6,"沙":7,"没":7,"河":8,"治":8,"法":8,"洋":9,"洗":9,"洲":9,"济":9,"海":10,"渥":12,"游":12,"漂":14,"澳":15,"点":9,"烤":10,"烧":10,"热":10,"然":12,"爱":10,"爷":6,"爸":8,"片":4,"牙":4,"牛":4,"猪":11,"王":4,"玩":8,"现":8,"班":10,"球":11,"理":11,"甜":11,"生":5,"用":5,"田":5,"电":5,"男":7,"白":5,"百":6,"的":8,"皮":5,"盘":11,"盛":11,"省":9,"看":9,"真":10,"知":8,"码":8,"碗":13,"福":13,"程":12,"穿":9,"笔":10,"等":12,"箱":15,"籍":20,"米":6,"糖":16,"系":7,"红":6,"纪":6,"练":8,"经":8,"给":9,"绿":11,"罗":8,"羊":6,"美":9,"老":6,"者":8,"职":11,"肉":6,"能":10,"脑":10,"腐":14,"自":6,"舒":12,"色":6,"苦":8,"英":8,"苹":8,"茶":9,"菜":11,"萄":11,"葡":12,"蓝":13,"蔬":15,"蕉":15,"蛋":11,"行":6,"街":12,"衣":6,"袜":10,"裔":13,"裙":12,"裤":12,"西":6,"要":9,"见":4,"视":8,"角":7,"认":4,"让":5,"识":7,"词":7,"试":8,"话":8,"语":9,"说":9,"请":10,"课":10,"谁":10,"谢":12,"豆":7,"贵":9,"走":7,"起":10,"趣":15,"较":10,"辣":14,"达":6,"迎":7,"还":7,"这":7,"进":7,"通":10,"道":12,"那":6,"邮":7,"都":10,"酒":10,"酸":14,"醋":15,"里":7,"重":9,"金":8,"钱":10,"错":13,"门":3,"问":6,"间":7,"闹":8,"院":9,"难":10,"雨":8,"零":13,"静":14,"非":8,"面":9,"韩":12,"顿":10,"题":15,"颜":15,"饭":7,"饮":7,"饺":9,"香":9,"马":3,"高":10,"鱼":8,"鸡":7,"鸭":10,"黄":11,"黑":12,"龙":5};
+const HELLO_STROKES = [{"strokes":["M 272 567 Q 306 613 342 669 Q 370 718 395 743 Q 405 753 400 769 Q 396 782 365 808 Q 337 827 316 828 Q 297 827 305 802 Q 318 769 306 741 Q 267 647 207 560 Q 150 476 72 385 Q 60 375 58 367 Q 54 355 70 358 Q 82 359 109 384 Q 155 421 213 493 Q 226 509 241 527 L 272 567 Z","M 241 527 Q 262 506 258 375 Q 258 374 258 370 Q 254 253 221 135 Q 215 114 224 80 Q 236 44 248 32 Q 267 16 279 44 Q 294 86 294 134 Q 303 420 314 485 Q 321 515 295 543 Q 289 549 272 567 C 251 589 227 553 241 527 Z","M 521 560 Q 561 621 602 708 Q 620 751 638 773 Q 645 786 639 799 Q 633 811 602 830 Q 572 846 554 843 Q 535 839 546 817 Q 561 795 552 757 Q 513 619 407 448 Q 398 436 397 430 Q 394 418 409 423 Q 439 432 503 532 L 521 560 Z","M 503 532 Q 527 510 555 520 Q 795 608 782 549 Q 783 543 743 468 Q 736 458 741 453 Q 745 447 756 459 Q 852 532 894 549 Q 904 552 905 561 Q 906 574 876 592 Q 852 605 828 621 Q 800 637 783 630 Q 686 590 521 560 C 492 555 479 550 503 532 Z","M 568 72 Q 531 81 494 91 Q 482 94 483 86 Q 484 79 494 71 Q 569 7 596 -33 Q 611 -49 626 -36 Q 659 -3 661 82 Q 655 149 655 345 Q 656 382 667 407 Q 676 426 659 439 Q 634 461 604 470 Q 585 477 577 469 Q 571 462 582 447 Q 619 384 603 127 Q 597 82 589 74 Q 582 67 568 72 Z","M 444 320 Q 419 262 385 208 Q 364 180 381 144 Q 388 128 409 139 Q 460 181 468 264 Q 472 295 467 319 Q 463 328 456 328 Q 449 327 444 320 Z","M 738 307 Q 789 249 847 168 Q 860 146 876 139 Q 885 138 893 146 Q 908 159 900 204 Q 891 264 743 338 Q 734 345 731 332 Q 728 319 738 307 Z"],"medians":[[[317,812],[342,786],[353,759],[303,663],[249,577],[181,485],[93,386],[68,367]],[[273,558],[274,525],[285,495],[284,441],[273,243],[256,123],[260,41]],[[556,828],[574,817],[595,783],[584,746],[539,640],[481,531],[428,453],[406,431]],[[513,532],[704,585],[796,597],[813,585],[827,563],[798,519],[746,460]],[[586,463],[615,438],[632,412],[627,73],[616,41],[604,30],[558,47],[490,85]],[[455,316],[437,243],[397,151]],[[742,326],[812,265],[856,216],[871,190],[878,154]]]},{"strokes":["M 330 202 Q 361 175 399 134 Q 415 119 424 118 Q 433 118 439 128 Q 446 138 442 170 Q 435 206 361 247 L 319 270 Q 292 286 258 304 Q 237 314 240 335 Q 261 393 281 453 L 293 492 Q 317 568 337 644 Q 347 690 366 715 Q 379 737 373 750 Q 360 769 313 797 Q 294 810 276 801 Q 263 794 273 778 Q 303 733 247 486 L 236 442 Q 218 373 195 336 Q 185 314 206 296 Q 254 268 294 233 L 330 202 Z","M 294 233 Q 287 226 281 217 Q 250 180 196 143 Q 183 134 165 124 Q 149 114 133 104 Q 120 95 131 92 Q 212 86 327 199 Q 328 200 330 202 L 361 247 Q 406 322 421 385 Q 449 488 463 510 Q 473 526 458 537 Q 416 576 387 569 Q 374 565 378 550 Q 387 531 387 507 L 385 481 Q 384 469 382 455 Q 375 376 319 270 L 294 233 Z","M 387 507 Q 341 501 293 492 L 247 486 Q 183 479 115 468 Q 94 465 61 471 Q 48 471 45 462 Q 41 450 49 441 Q 68 422 96 400 Q 106 396 118 402 Q 190 436 236 442 L 281 453 Q 320 463 362 474 Q 372 478 385 481 C 414 489 417 511 387 507 Z","M 671 521 Q 788 635 822 648 Q 843 655 835 672 Q 831 688 760 725 Q 739 735 716 725 Q 661 703 575 676 Q 553 669 498 669 Q 473 669 482 648 Q 491 635 511 623 Q 544 605 578 627 Q 597 636 691 676 Q 706 682 719 673 Q 732 664 726 649 Q 693 595 655 531 C 640 505 649 500 671 521 Z","M 717 430 Q 702 497 671 521 L 655 531 Q 648 535 640 538 Q 618 547 608 540 Q 595 533 608 519 Q 645 491 653 444 Q 656 434 659 421 L 668 384 Q 701 204 658 103 Q 643 76 607 83 Q 576 89 548 94 Q 536 97 542 85 Q 546 78 564 65 Q 604 31 618 5 Q 628 -14 645 -11 Q 660 -10 687 17 Q 775 107 726 391 L 717 430 Z","M 726 391 Q 783 397 947 397 Q 966 398 971 406 Q 977 416 960 430 Q 909 467 848 454 Q 793 445 717 430 L 659 421 Q 562 409 452 393 Q 431 392 447 375 Q 460 362 478 357 Q 497 351 514 356 Q 586 375 668 384 L 726 391 Z"],"medians":[[[282,788],[307,769],[327,733],[264,465],[216,321],[235,298],[386,194],[411,166],[424,133]],[[390,556],[417,530],[424,516],[422,504],[387,361],[338,255],[304,207],[260,165],[206,127],[137,97]],[[59,457],[107,434],[373,491],[380,501]],[[493,656],[517,646],[550,644],[680,692],[706,699],[743,696],[771,669],[765,657],[677,546],[674,535],[663,536]],[[613,530],[637,519],[659,499],[674,474],[687,432],[711,289],[709,166],[692,92],[672,59],[648,41],[551,85]],[[449,384],[504,377],[860,427],[906,426],[960,412]]]}];
 const STROKES_URL = 'strokes-b02715522c.json';
 const SFX_FILES = {"bad": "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", "done": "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g+w9yIfpF9mWkbl02JQWovb+xbf+nvU/Z+FekhtnBbMWFwMF0wjRs5BRgMF4wDgjzCtT3MIgGkAgIJ6vhIIGis83/+FaRvCr/rn43/tfR+hH91UAABr4ABC1waCRMswB+Ab1FxGuk2yAQkBAx1DYURzkvv/7MsSGggdgTw4O+EqA94Xh6B7kKM6gCDoraBAqGygEAoLBdEGCobKEhAOAmiBA6GygkEBkVohQdJyhggZRrIE21HIIo0iKRBHgTiCJZlJhHkHmEWkaTCeQ8xlrPDU5h7LOGeiUEgECChIBfBmyJqbqdChYIADj/gy4EWO8kiLFJkYSdE7K2Wp8rCVkYSdE7BpIqiRYyzHFSXUW9ff/+zLEjgPHNC0ODHcmgOYJocHfCVCz//9qkAALKCQc9Wpa/zWk9RGoCDKZF8iYyCKDQEXjHJyRTtp0YbstkdK0v41Fp/+/0812ooZIOX07l4DCgXKeUzEoZa6tYOAEwpBQ4uVI0ZAAaD1LNpkQks1ds3T7fBPxUb3Poq//t5WUTprUNvsofkJ5R0kvnJKrYAQNMJBqOM+8M7hQMGwN//syxJgCTdiHIyftJsjyi6QIbZihLQJjtbdyL0j3/rfbBD3dsvrtKmG0yAs2pmGf7+EFDcUfj6RQAAAEQQARRO2HKlh5rSaIqAwWDswX3EzeDMwLARcsxLZdZrN7fRfgh/f1N6/9B//ReepT1RbjGfs76mAACgDPs7RZRoS+azBYVHLjgbDCYcHFY2uQxK6mdO/TW3GA30/rprpqSv/7MMSGAAbcLREg46SA24ph2B6IqPlpr//jbkEzds95bl4kAABLAmJHhKUac2BWODHbsCvoyDZp8yKJK+R0/6mt/80p+M5Gg8rCvX+2ACoAA2AqGrVQzxMafEklDyNQ1j2WEbthZGaZpFviiKQEKmTIs136Rf/FEfFvitVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7MsSSgAcYVwoA9EVA6hFhtB6IqFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+zLEnIAG2MMLA3CowKwEIvQWZQBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//swxK+DxcQu6uGZiAAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV", "end": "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", "ok": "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", "star": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//tAwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAANAAAIqwAmJiYmJiYmOTk5OTk5OTlLS0tLS0tLS11dXV1dXV1vb29vb29vb4GBgYGBgYGBk5OTk5OTk6WlpaWlpaWlt7e3t7e3t7fJycnJycnJ29vb29vb29vu7u7u7u7u7v////////8AAAAATGF2YzYwLjMxAAAAAAAAAAAAAAAAJASSAAAAAAAACKt7tus/AAAAAAD/+zDEAAAG8KlVNBQAARUXsDcS0AM5AAAIADjGOOAAAKY9kAoAEAUDxS39ERE//Sv/hET///+//0R3Fz30IFA/F3KBjg+D4OBjgh/ifba6SEnbSCUEBEsAAAAlVQ1Kydqd/ICQ43QdFwdB7joGM1GWHKGHC/qLw7lsig5r1ep2U6FKr/1f/lMpfK2+Ynv/FQmmnQB3h1IBT7UPUD//+zLEBQII3Klp/JkAEP8VJVwPVVn/UKFCFQSRNcqAEFQqJSiOaAehBitRpIqep1TJFFloo1JMkkkkkkl/Wj1P/+iMYHwi4TUt+C2e1fPeDR7VAQMAADHJ/TAlCIL9KagwAMwBQZDeXS3MC0BZCS1qGaZbs/9lOv//0fRdH/QTMCbHMELgYABwGy8+BgUIDnlwcu8ylrXjB8EhBQHI//syxAWDyKitHgB6yQkMFaOAD1khCASMAsCYwHg9z6gtcMF4FEwBQEEBLAoBKB42b////+v/6ZcJscwVuFoAGBMEIGQRXwGBgEomwh5gunnb0800wmRHAgEYBAMmAUBWYCYhx8o7SmCOC4AAFS+y8XqKZueP/////3/+gmXCLjKBq8DAUA4DEalMDAiBIXZYOqqq7y/RN8YWgiIcCf/7MsQFA8hErRoAeqlJEhViwV/VwKAgHjAJAwMAISc9pP+DAiBnC4DAwACtp8YhOUd7/////2/+6BfLg54oADAoBAxV8AMEAMY4onF0/92c8SYkgG8ZEChqAwsATACgD8ZBbDOS1N8hAhAgEoTAwZOKEHLJ8tH/////7//ZNAvkUFlgKAQDA3ZAKBQs0pGIqz9V7y3FFYzBEAP8eAf/+zDEBYPIsKsUAH6pQPQVIwAP1SBAEAXGACgIBgAYMGZjUvDGAZgR4UAJhkAJTIZG4EOSO93////9D/60Ey4T4zAXvAx3hgsdFzEyZBL+j87EvYgYGKA/CQCGHABoWAJTADAQYxpVGnMBGAXAKAJoIF5uAOeT5Uf////+//9k0CfGABixnijEVMgl/vX/s6BfIIGAwOQG8AI0AND/+zLEB4PI1KkSCv6ugP8U4kFf1dCIRgGxgGoLSYp4yQGBOgQpgCQBECQAdDBc7WIci9jv////5h/+zoG5OC3AZLbgqBBjEGf85///T/7JlwgYX8A4eBAMVgMFAqSgFZgIQJ0YGYvvmBcAORgDYA6AAAJE9YRnb/yy3z////9f//QNxwgY8S40yKhX/Wq66kAAXUAKUSs8qgzqOmYM//syxAgBh+CnH6D6asEGlSIAD9DgQBhehs6HAwEwbTJjo0ME8B0tYu9/I2RQuJt76HfXZf6v1f//NgMvDRL/p//2fBb+4V6R9y+hgg4EqYA+AIoGAUAbMBgBBDJUl6cwPoBeA1pMAIYDeMPkFBjnk4b/////zVv/9nIqBqJZFy6l/3f//02/RgAAOQAB0SAzI7yzmGZmDYC4W0d9E//7MsQLg8fQoxug+krA9BTiAA/RGAwJwYTYJs+MHkBkHAKKXuJD5FC4mh1/23/f/v//9IDGAz/0//s+qQ1nUgMYAADA0QPEwAkATUoMAJAATAZgKAzVhOHMEEANgNeDAYIBgsR4LLIGXE/////576tv8xAxxczR/vlF3hNwAhzMC0BDAAAJJ3hwAoYDOA3mdCorBggYBGCgFwSAE0v/+zDEEYPHXKcQAH4pQPyUocEP0YiGTu5GKfD//9//+b///MgO4wf/l///1x/71rUswH2DSMCxBSwqAMocigAmMB0ASjRZkUMwSIAUAY3giMBcsQYLjIGXE/////Xmn/7+iDZJmd/57/p7dGiOtgAAdgDEyznIyuzCj5gsBvEAAyqosASAghzwLnwDBZyIDRFtoDziEHh6fS3v66f/+zLEGAGHdKMVgPlKwNaUogAfUVD+f//9ABTP+j///J/3kdySptGC+JaOAHoCgUA8YLAA5/dVckw5IOnBQSIuLYQcmzBFX////5z2//WJRX6vvR//+lXy+ZXZIn6YIQlAhAMLqmAcACYKIFx/FxFAoaoWBFIgBlwveEg0H0/////jv//0AKZ/yl3/9vjJGilKhpsGVkcqH1dlQzmq//syxCMBBtCjEAD46sDIhmS0HPVIVdSSRgUBJ/05pgGCqXzTZEADlLMm6Qu+e/yujcjr//ev8LrKtCEF2X6QdMAcKIwTQEDAoAZMCwF8wTx3jljSmMM8KIDPMwBRwW5FqKZ8tH2f////5r//+bf/Z//+nSIk0LMRWii7jBIPyYeDAsCjB0IjBtvT9SuTKYdzBEGgsAaezowxjP1czv/7MsQyg8dQpRIA+oqA34+iQD6JYHO72///+K/53/3f//0VjAAAABDMiDFXmzMyiQtm67ohAJjp4ghGcJOaHIdMAZgm5igMhCpNJqT7VB3O9nJe3q9n7///6ExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+zDEPQPG4D8PoekqwAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU="};
+const TOUR_V = {"classic-desk": "60b2bfd9", "classic-phone": "882fb6b7", "cute-desk": "74ff56d2", "cute-phone": "7710c1db", "pink-desk": "33513dfa", "pink-phone": "74921600"};
 const STROKES = {};
 /* ---------- helpers for compact data ---------- */
 const P = s => s.split(';').map(x => { const [h, a] = x.split('='); return { h: h.trim(), a: a.trim() }; });
@@ -9539,9 +9738,9 @@ function wmPlay() {
   setTimeout(next, 200);
 }
 function closeModal() {
+  if (IT.on) return;   // the first welcome closes only by its own end
   const m = $('#modal'), sp = !!$('.sp-box', m); wmTok++;
-  // the Welcome window closed any other way than with its buttons: the name you typed stays
-  const wn = $('[data-wlstart]', m) && $('#wl-name', m); if (wn && wn.value.trim() && wn.value.trim() !== userName()) { setName(wn.value); if (view === 'learn' && LN.phase === 'path') lPath(); } if (!m.hidden) stopAudio(); grBeforeClose(); m.hidden = true; m.innerHTML = ''; m.classList.remove('sheet', 'st-full'); MODAL_W = []; document.body.classList.remove('modal-open'); if (typeof modalA11y === 'function') modalA11y();
+  if (!m.hidden) stopAudio(); grBeforeClose(); m.hidden = true; m.innerHTML = ''; m.classList.remove('sheet', 'st-full'); MODAL_W = []; document.body.classList.remove('modal-open'); if (typeof modalA11y === 'function') modalA11y();
   if (sp) { S.styleAsked = 2; S.settings.style = styleOf(); save(); const a = SP.after; SP.after = null; if (a) { setTimeout(a, 120); return; } }
   if (TUT_PENDING && !TUT.on) { TUT_PENDING = false; setTimeout(tutStart, 300); }
   else if (PWA.pending && !TUT.on) pwaMaybe();
@@ -9555,7 +9754,7 @@ document.addEventListener('click', e => {
   const r = e.target.closest('tr[data-wrow]'); if (r) openWord(r.dataset.wrow);
 });
 document.addEventListener('click', e => {
-  if (e.target.id === 'modal') { if (!$('[data-wlstart]', e.target)) closeModal(); return; }   // Welcome: a tap beside it only hides the keyboard
+  if (e.target.id === 'modal') return closeModal();
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
   if (d.wordopen) return openWord(d.wordopen);
   if (d.modalclose !== undefined) return closeModal();
@@ -9764,19 +9963,7 @@ function openNotes(since, all) {
     <div class="card-actions"><button type="button" class="btn primary" data-modalclose>Got it</button>${all ? '' : '<button type="button" class="btn" data-notes>All versions</button>'}</div></div>`;
   m.hidden = false; document.body.classList.add('modal-open');
 }
-// 1.5.0 (Damjan): one screen after the style: welcome, your name, getting the app, then the tour or straight in.
-// Signing in with Google comes after it (after the tour, or at once if you skip it).
-function openWelcome() {
-  const m = $('#modal'), inst = wlInstallHtml();
-  PWA.pending = false; S.instAsked = true; save();
-  m.innerHTML = `<div class="modal-box help-box nt-box wl-box" role="dialog" aria-modal="true" aria-label="Welcome">
-    <div class="nt-hero">${pandaSvg('yay', 'nt-panda jump-loop')}<div><h1 class="view-title">欢迎! Welcome!</h1><p class="muted">A free app for learning Chinese with <i>Contemporary Chinese 1</i>.</p></div></div>
-    <label class="wl-name"><b>What should the panda call you?</b> ${nameInput('wl-name', 'Your name (optional)')}</label>
-    ${inst ? `<div class="wl-inst" id="wl-inst">${inst}</div>` : ''}
-    <div class="card-actions wl-go"><button type="button" class="btn" data-wlskip>Skip the tour</button><button type="button" class="btn primary big" data-wlstart>Show me around</button></div></div>`;
-  m.hidden = false; document.body.classList.add('modal-open');
-}
-/* ----- Pick your style: once for everybody (new: style → Welcome → tour; after the update: style → What's new) ----- */
+/* ----- Pick your style: once for people from before styles (style → What's new); new learners pick it in the welcome (intro.js) ----- */
 const SP = { after: null };
 function spPreview(st, dark) {
   const C = st === 'pink'
@@ -9823,7 +10010,13 @@ function openStylePick(after) {
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-spgo]')) closeModal(); });
 function checkNotes() {
-  const seen = S.seenVersion;
+  const seen = S.seenVersion, used = ['sets', 'cards', 'chars', 'learn', 'favs'].some(k => S[k] && Object.keys(S[k]).length);
+  // a new learner: the full-screen welcome (style, video, app, signing in), and no other window after it
+  if (S.intro !== undefined || (!seen && !used)) {
+    if (GM.ch && GM.screen === 'challenge') { if (S.intro === undefined) { S.intro = 0; save(); } return; }   // a friend with a challenge link plays first
+    if (SY.tok) return itSave();   // back from Google, where the welcome ended
+    return openIntro(+S.intro || 0);
+  }
   if (!S.tutSeen) TUT_PENDING = true;
   // "install the app" comes once, after the welcome and the tour, or after What’s new
   PWA.pending = !S.instAsked && !isStandalone();
@@ -9833,266 +10026,14 @@ function checkNotes() {
   // the style first (a friend with a challenge link gets it on the next visit, like the tour)
   if (S.styleAsked !== 2 && !(GM.ch && GM.screen === 'challenge')) { openStylePick(() => checkNotes()); return; }
   if (seen === APP_VERSION) { if (TUT_PENDING) { TUT_PENDING = false; setTimeout(tutStart, 400); } else if (PWA.pending) pwaMaybe(600); else if (SYP.pending) syAskMaybe(600); return; }
-  const used = ['sets', 'cards', 'chars', 'learn', 'favs'].some(k => S[k] && Object.keys(S[k]).length);
-  S.seenVersion = APP_VERSION; save();
-  if (!seen && !used) openWelcome(); else openNotes(seen);
+  S.seenVersion = APP_VERSION; save(); openNotes(seen);
 }
 
-/* ----- tutorial (guided tour) ----- */
+/* ----- tutorial: a short film, see tutvid.js (the tour that used the app by itself is gone: Damjan wants to see what is tapped) ----- */
 let TUT_PENDING = false;
-const TUT = { on: false, i: 0, steps: [], el: null, ui: null, raf: 0, t0: 0, last: '', advancing: false, auto: true, tok: 0, tm: [], fx: null };
-// 1.5.0 (Damjan): the tour plays by itself: a finger moves to each part and taps it, and the steps go on alone
-// (a bar in the bubble shows when). Pause stops it; Back and Next still work.
-const TUT_FINGER = '<svg viewBox="0 0 48 56" aria-hidden="true"><path d="M17 4c3 0 5 2 5 5v15l3-1c3-1 5 0 6 2l1 3 3-1c3-1 5 1 5 3l1 3c3-1 5 1 5 4v8c0 7-5 12-12 12h-8c-4 0-7-2-9-5L6 37c-2-3-1-6 2-7 2-1 4 0 5 2l2 3V9c0-3 1-5 2-5z" fill="#FFF8EC" stroke="#1B1A17" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 24v8M31 28v6M39 31v5" stroke="#1B1A17" stroke-width="2" stroke-linecap="round"/></svg>';
-const tutPlain = h => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-function tutClear() { TUT.tm.forEach(clearTimeout); TUT.tm = []; const g = TUT.ui && $('.tut-prog i', TUT.ui); if (g) { g.style.animation = 'none'; } }
-function tutAuto() {
-  tutClear(); if (!TUT.on || !TUT.auto) return;
-  const st = TUT.steps[TUT.i], tok = TUT.tok, ui = TUT.ui, f = $('.tut-fing', ui), later = (ms, fn) => TUT.tm.push(setTimeout(() => { if (TUT.on && TUT.tok === tok && TUT.auto) fn(); }, ms));
-  if (TUT.fx && f) { later(850, () => { f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap'); }); }
-  if (st.click) { later(1400, () => { if (TUT.el) TUT.el.click(); else tutGo(1); }); return; }
-  if (st.final) return;
-  const dur = Math.max(3800, Math.min(8500, 2400 + tutPlain(st.text).length * 45)), g = $('.tut-prog i', ui);
-  if (g) { g.style.animation = 'none'; void g.offsetWidth; g.style.animation = `tutProg ${dur}ms linear forwards`; }
-  later(dur, () => tutGo(1));
-}
-function tutPause(on) {
-  TUT.auto = !on; const b = TUT.ui && $('[data-tutpause]', TUT.ui);
-  if (b) { b.textContent = on ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', String(!!on)); }
-  if (TUT.ui) TUT.ui.classList.toggle('paused', !!on);
-  if (on) tutClear(); else tutAuto();
-}
-const tutMob = () => isPhone();
-function tutNav(v) { setFocus(false); if (v === 'learn') { LN.phase = 'path'; if (LN.unit !== null) { LN.unit = null; if (view === 'learn') lPath(); } } if (v === 'challenge' && QC.phase !== 'menu') QC.phase = 'menu'; if (location.hash !== '#' + v) navTo(v); else if (view !== v) go(); }
+const TUT = { on: false, ui: null, film: null, from: null };
 // the element that is on screen right now (the tabs exist twice: in the side column and in the tab bar)
 const vis = sel => $$(sel).find(e => e.getClientRects().length) || null;
-const tutTab = id => vis(`.tab[data-sec="${id}"]`);
-// tutorial texts: short and simple, a list when a step shows several things
-const tutList = (...xs) => `<ul class="tut-ul">${xs.map(x => `<li>${x}</li>`).join('')}</ul>`;
-const TUT_SECS = tutList('<b>Learn</b>: lessons, step by step', '<b>Practice</b>: revise what you learned', '<b>Words</b>: words and characters', '<b>Tests</b>: get ready for the exam', '<b>Games</b>: play and learn');
-const tutSet = () => { if ($('#modal').hidden || !$('#modal .bk-panel')) openSettings('progress'); };
-const tutQuick = () => { if ($('#modal').hidden || !$('#modal .st-box:not(.st-sub)')) openSettings(); };
-function tutSteps() {
-  const mob = tutMob(), rec = lRec(), fresh = !rec || LEVELS.indexOf(rec) === 0;
-  const inSec = id => () => { const x = secOf(view); return !!x && x.id === id; };
-  const all = [
-    { el: () => vis('#side-tabs, #tabbar'), before: () => { closeModal(); if (document.body.classList.contains('lesson')) lExit(); tutNav('learn'); window.scrollTo({ top: 0 }); }, title: 'Quick tour', text: 'Hi! I’m your panda guide. Here’s a quick look around.' + TUT_SECS },
-    // phones: the grid is below the fold, so it gets its own step
-    { el: () => mob ? [$('[data-um="l"] .um-btn'), $('#lp-hero')] : [$('[data-um="l"] .um-btn'), $('#lp-hero'), $('#lp-grid')], before: () => { tutNav('learn'); window.scrollTo({ top: 0 }); }, title: 'Learn', text: tutList('<b>Unit</b>: choose a unit', `<b>${beginWord()}</b>: your next lesson`, ...(mob ? [] : [`<b>${isPink() ? 'Bubbles' : isCute() ? 'Coins' : 'Tiles'}</b>: all lessons of the unit, open any`])) },
-    { mob: true, el: () => $('#lp-grid'), before: () => tutNav('learn'), scroll: true, title: 'All lessons', text: `Every ${isPink() ? 'bubble' : isCute() ? 'coin' : 'tile'} is a lesson. You can open any of them.` },
-    { el: () => $('.dp-box'), before: () => tutNav('learn'), scroll: true, title: 'Daily practice', text: 'A short review every day. Keep your streak going!' },
-    { el: () => tutTab('practice'), click: true, before: () => window.scrollTo({ top: 0 }), title: 'Practice', text: 'Now tap <b>Practice</b>.' },
-    { el: () => [$('#subtabs'), $('#main .filters')], before: () => { if (view !== 'challenge') tutNav('challenge'); window.scrollTo({ top: 0 }); }, wait: inSec('practice'), title: 'Practice', text: tutList('<b>Pages</b>: Quick challenge, Grammar, Book exercises, My mistakes', '<b>Choose</b> the units and what to practise') },
-    { el: () => [tutTab('words'), tutTab('tests')], title: 'Words and Tests', text: tutList('<b>Words</b>: flashcards, characters, writing', '<b>Tests</b>: practice test and mock exam') },
-    { desk: true, el: () => [$('#side [data-favs]'), $('#side [data-help]'), vis('.msg-btn')], title: 'More buttons', text: tutList('<b>' + HEART + '</b> Favourites: words and tasks you saved', '<b>?</b> Info: help for every page', '<b>Bell</b>: news about the app') },
-    { el: () => vis('[data-qs]'), click: true, before: () => { closeModal(); window.scrollTo({ top: 0 }); }, title: 'Settings', text: 'Now tap <b>Settings</b>.' },
-    { el: () => { const r = $('#modal .qs-box [data-rate]'); return [$('#modal .qs-box .qs-row'), r && r.closest('.qs-line')]; }, before: tutQuick, wait: () => !!$('#modal .qs-box'), title: 'Quick settings', text: tutList('<b>Listening</b> on or off', '<b>Voice speed</b>', 'More further down') },
-    { el: () => $('#lp-hero'), before: () => { closeModal(); tutNav('learn'); window.scrollTo({ top: 0 }); }, final: true, title: 'Where to start? You choose!',
-      text: fresh ? tutList('<b>New to Chinese?</b> Start right here.', '<b>Know some already?</b> Pick any unit at the top.') + 'Good luck!'
-        : `The panda suggests <b>“${esc(rec ? rec.title : '')}”</b>, but every unit and lesson is open. Good luck!` }
-  ];
-  return all.filter(s => !(s.desk && mob) && !(s.mob && !mob) && (!s.cond || s.cond()));
-}
-function tutStart() {
-  if (TUT.on) return;
-  S.tutSeen = true; save();
-  closeModal(); setFocus(false);
-  TUT.on = true; TUT.steps = tutSteps(); TUT.i = 0; TUT.last = ''; TUT.auto = true; TUT.fx = null;
-  const ui = document.createElement('div'); ui.id = 'tut'; ui.className = 'tut';
-  ui.innerHTML = `<svg class="tut-dim" aria-hidden="true"><defs><mask id="tut-mask"><rect width="100%" height="100%" fill="#fff"/><rect class="tut-cut" rx="16" fill="#000"/></mask></defs><rect width="100%" height="100%" class="tut-shade" mask="url(#tut-mask)"/></svg><div class="tut-hole" aria-hidden="true"></div>
-    <div class="tut-fing" aria-hidden="true"><span class="tut-rip"></span>${TUT_FINGER}</div>
-    <div class="tut-bub" role="dialog" aria-modal="true" aria-labelledby="tut-h" aria-live="polite"><span class="tut-arr" aria-hidden="true"></span>
-      <div class="tut-top">${pandaSm()}<b id="tut-h"></b><span class="tut-n muted small"></span></div>
-      <p class="tut-tx"></p>
-      <div class="tut-act"><button type="button" class="link tut-skip" data-tutskip aria-label="Skip tutorial">Skip</button><span class="tut-sp"></span><button type="button" class="btn sm" data-tutpause aria-pressed="false">Pause</button><button type="button" class="btn sm" data-tutback>Back</button><button type="button" class="btn primary" data-tutnext>Next</button></div>
-      <span class="tut-prog" aria-hidden="true"><i></i></span>
-    </div>`;
-  document.body.appendChild(ui); TUT.ui = ui; document.body.classList.add('tut-on');
-  tutShow();
-  const loop = () => { if (!TUT.on) return; tutPlace(); tutCut(); TUT.raf = requestAnimationFrame(loop); };
-  TUT.raf = requestAnimationFrame(loop);
-}
-function tutEnd() {
-  if (!TUT.on) return;
-  TUT.on = false; cancelAnimationFrame(TUT.raf); tutClear();
-  if (TUT.ui) TUT.ui.remove(); TUT.ui = null; TUT.el = null;
-  document.body.classList.remove('tut-on');
-  if (PWA.pending) pwaMaybe(500); else if (SYP.pending) syAskMaybe(500);
-}
-function tutSkip() { tutEnd(); closeModal(); }
-function tutShow() {
-  const st = TUT.steps[TUT.i]; if (!st) return tutSkip();
-  TUT.el = null; TUT.t0 = performance.now(); TUT.last = ''; TUT.advancing = false; TUT.tok++; tutClear();
-  if (st.before) st.before();
-  const ui = TUT.ui, bub = $('.tut-bub', ui);
-  bub.classList.remove('in'); bub.classList.add('wait');
-  $('#tut-h', ui).textContent = st.title;
-  $('.tut-n', ui).textContent = `${TUT.i + 1} / ${TUT.steps.length}`;
-  $('.tut-tx', ui).innerHTML = st.text + (st.click ? '<span class="tut-hint">Tap the highlighted part.</span>' : '');
-  const nx = $('[data-tutnext]', ui), bk = $('[data-tutback]', ui);
-  nx.hidden = !!st.click;
-  // hard to hit the button? after a few seconds "Next" shows up and does the tap for you
-  if (st.click) { const i = TUT.i; setTimeout(() => { if (TUT.on && TUT.i === i && TUT.steps[i] === st) nx.hidden = false; }, 4000); } nx.textContent = st.final ? (st.clickOk ? 'Start this level' : 'Finish') : TUT.i ? 'Next' : 'Show me';
-  bk.hidden = TUT.i === 0 || !!st.click || !!TUT.steps[TUT.i - 1].click;
-  let fin = $('[data-tutfinish]', ui); if (fin) fin.remove();
-  if (st.final) { if (st.clickOk) nx.insertAdjacentHTML('beforebegin', '<button type="button" class="btn" data-tutfinish>Finish</button>'); $('.tut-skip', ui).hidden = true; }
-  else $('.tut-skip', ui).hidden = false;
-}
-function tutTarget() {
-  const st = TUT.steps[TUT.i]; if (!st || !st.el) return null;
-  if (st.wait && !st.wait() && performance.now() - TUT.t0 < 1500) return undefined;
-  // a step can light up several parts at once (st.el returns an array; the first one is the main one)
-  let els = st.el(); els = (Array.isArray(els) ? els : [els]).filter(e => e && e.getClientRects().length);
-  if (!els.length) return performance.now() - TUT.t0 < 1500 ? undefined : null;
-  return els;
-}
-// the top of the speech bubble when it fits between two lit-up parts (else null)
-function tutGap(boxes, bh) {
-  const bs = boxes.slice().sort((a, b) => a.y - b.y);
-  for (let i = 1; i < bs.length; i++) { const g0 = bs[i - 1].y + bs[i - 1].h, g1 = bs[i].y; if (g1 - g0 >= bh + 28) return g0 + 14; }
-  return null;
-}
-// one spotlight box (and its cut-out in the dark layer) per lit-up part
-function tutHoles(n) {
-  const ui = TUT.ui, hs = $$('.tut-hole', ui), cs = $$('.tut-cut', ui);
-  for (let i = hs.length; i < n; i++) { const h = hs[0].cloneNode(); h.style.cssText = ''; hs[0].parentNode.insertBefore(h, $('.tut-bub', ui)); hs.push(h); const c = cs[0].cloneNode(); cs[0].parentNode.appendChild(c); cs.push(c); }
-  for (let i = Math.max(n, 1); i < hs.length; i++) { hs[i].remove(); cs[i].remove(); }
-  return hs.slice(0, Math.max(n, 1));
-}
-function tutPlace() {
-  const st = TUT.steps[TUT.i], ui = TUT.ui; if (!st || !ui) return;
-  const els = tutTarget(); if (els === undefined) return;
-  const el = els ? els[0] : null;
-  const bub = $('.tut-bub', ui), arr = $('.tut-arr', ui);
-  if (el && el !== TUT.el) {
-    TUT.el = el;
-    if (st.scroll) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }
-  if (!el) TUT.el = null;
-  const vw = innerWidth, vh = innerHeight, pad = 6;
-  // the boxes around the lit-up parts; a tall part (the grid of levels) is cut to what is on screen
-  const boxes = (els || []).map((e, i) => {
-    const q = e.getBoundingClientRect(), top = Math.max(q.top, 0), bot = Math.min(q.bottom, vh);
-    if (bot - top <= 0 && i) return null;
-    let x = q.left - pad, y = top - pad, w = q.width + pad * 2, h = Math.max(bot - top, 0) + pad * 2;
-    // "tap" steps: at least a 48 px target, so small buttons and the settings line are easy to hit
-    if (st.click && !i) { const ex = Math.max(0, (48 - h) / 2), ew = Math.max(0, (48 - w) / 2); y -= ex; h += ex * 2; x -= ew; w += ew * 2; }
-    return { x, y, w, h };
-  }).filter(Boolean);
-  const holes = tutHoles(boxes.length);
-  // the speech bubble goes next to all of them together
-  let r = boxes.length ? boxes.reduce((u, b) => ({ l: Math.min(u.l, b.x), t: Math.min(u.t, b.y), rr: Math.max(u.rr, b.x + b.w), bb: Math.max(u.bb, b.y + b.h) }), { l: 1e9, t: 1e9, rr: -1e9, bb: -1e9 }) : null;
-  if (r) r = { left: r.l + pad, top: r.t + pad, width: r.rr - r.l - pad * 2, height: r.bb - r.t - pad * 2 };
-  // the bubble's normal width; beside a big part it may get narrower (down to 280 px)
-  const W0 = Math.min(360, vw - 24);
-  let bw = W0; bub.style.width = bw + 'px'; let bh = bub.offsetHeight;
-  let hx, hy, hw, hh, bx, by, ax = null, side = 'none', gapY = null;
-  if (r) {
-    hx = r.left - pad; hy = r.top - pad; hw = r.width + pad * 2; hh = r.height + pad * 2;
-    const below = vh - (hy + hh), above = hy;
-    const right = vw - (hx + hw), left = hx, tall = hh > hw * 1.5 && right >= bw + 24;
-    const midY = () => Math.max(12, Math.min(vh - bh - 12, hy + hh / 2 - bh / 2));
-    // a tall, narrow part (the tabs on the left of a computer screen): the bubble goes beside it
-    if (tall) { by = midY(); bx = hx + hw + 16; }
-    else if (below >= bh + 20) { side = 'top'; by = hy + hh + 14; }
-    else if (above >= bh + 20) { side = 'bottom'; by = hy - bh - 14; }
-    // several parts with room between them: the bubble goes in the gap
-    else if ((gapY = tutGap(boxes, bh)) !== null) { side = 'top'; by = gapY; }
-    // room on the left or right (a wide screen): beside the parts, a little narrower if needed
-    else if ((() => {
-      // next to the big parts (a small one, like the unit button, may sit elsewhere as long as the bubble doesn't cover it)
-      const big = boxes.filter(b => b.h > 100); if (!big.length) return false;
-      const R = Math.max(...big.map(b => b.x + b.w)), L = Math.min(...big.map(b => b.x));
-      const hits = (x, y, w, h) => boxes.some(b => x < b.x + b.w && b.x < x + w && y < b.y + b.h && b.y < y + h);
-      for (const sideR of [true, false]) {
-        const room = sideR ? vw - R - 28 : L - 28; if (room < 280) continue;
-        bw = Math.min(W0, room); bub.style.width = bw + 'px'; bh = bub.offsetHeight;
-        const y = midY(), x = sideR ? R + 16 : L - bw - 16;
-        if (!hits(x, y, bw, bh)) { bx = x; by = y; return true; }
-      }
-      bw = W0; bub.style.width = bw + 'px'; bh = bub.offsetHeight; return false;
-    })()) { side = 'none'; }
-    else {
-      // no room anywhere: light up only the top of the big parts (the first rows of levels) and put the bubble below
-      const limit = vh - bh - 34;
-      if (boxes.every(b => b.y + b.h <= limit || limit - b.y >= 90)) {
-        boxes.forEach(b => { if (b.y + b.h > limit) b.h = limit - b.y; });
-        hh = Math.max(...boxes.map(b => b.y + b.h)) - hy; r.height = hh - pad * 2;
-        side = 'top'; by = hy + hh + 14;
-      } else { side = 'none'; by = vh - bh - 12; }
-    }
-    if (bx === undefined) bx = Math.max(12, Math.min(vw - bw - 12, r.left + r.width / 2 - bw / 2));
-    if (side !== 'none') ax = Math.max(18, Math.min(bw - 18, r.left + r.width / 2 - bx));
-  } else {
-    hx = vw / 2; hy = vh / 2; hw = 0; hh = 0;
-    bx = (vw - bw) / 2; by = (vh - bh) / 2;
-  }
-  const key = [hx, hy, hw, hh, bx, by, side, ...boxes.flatMap(b => [b.x, b.y, b.w, b.h])].map(v => typeof v === 'number' ? Math.round(v) : v).join(',');
-  if (key === TUT.last) return; TUT.last = key;
-  holes.forEach((hole, i) => {
-    const b = boxes[i] || { x: hx, y: hy, w: hw, h: hh };
-    Object.assign(hole.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' });
-    hole.classList.toggle('ring', !!r);
-    hole.classList.toggle('live', !!(st.click || st.clickOk) && !i);
-  });
-  Object.assign(bub.style, { left: bx + 'px', top: by + 'px' });
-  bub.dataset.side = side;
-  // the finger points at the middle of the main part (its tip is the top left of the drawing)
-  const fg = $('.tut-fing', ui), b0 = boxes[0];
-  TUT.fx = b0 ? { x: b0.x + b0.w / 2, y: b0.y + Math.min(b0.h / 2, 60) } : null;
-  if (fg) { fg.classList.toggle('on', !!TUT.fx); if (TUT.fx) Object.assign(fg.style, { left: TUT.fx.x + 'px', top: TUT.fx.y + 'px' }); }
-  if (ax !== null) arr.style.left = ax + 'px';
-  if (bub.classList.contains('wait')) { bub.classList.remove('wait'); requestAnimationFrame(() => bub.classList.add('in')); tutAuto(); const f = st.click ? TUT.el : $('[data-tutnext]', ui); if (f) try { f.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
-}
-// copy the (animated) spotlight box into the SVG mask every frame
-function tutCut() {
-  const cs = $$('.tut-cut', TUT.ui);
-  $$('.tut-hole', TUT.ui).forEach((h, i) => {
-    const c = cs[i]; if (!c) return; const r = h.getBoundingClientRect();
-    c.setAttribute('x', r.left); c.setAttribute('y', r.top); c.setAttribute('width', Math.max(0, r.width)); c.setAttribute('height', Math.max(0, r.height));
-  });
-}
-function tutGo(d) { TUT.i = Math.max(0, Math.min(TUT.steps.length - 1, TUT.i + d)); tutShow(); }
-// While the tour runs, only its own buttons and the highlighted element (on "tap" steps) can be used.
-function tutAllowed(e) {
-  if (!TUT.on) return true;
-  if (TUT.ui && TUT.ui.contains(e.target)) return true;
-  const st = TUT.steps[TUT.i];
-  return !!(st && (st.click || st.clickOk) && TUT.el && (TUT.el.contains(e.target) || tutInHole(e)));
-}
-// On "tap" steps the whole lit-up box counts, not just the (sometimes tiny) element inside it.
-function tutInHole(e) {
-  const h = TUT.ui && $('.tut-hole', TUT.ui); if (!h || e.clientX == null) return false;
-  const r = h.getBoundingClientRect(), t = 10; // fingers are not precise: a little margin around the box counts too
-  return r.width > 0 && e.clientX >= r.left - t && e.clientX <= r.right + t && e.clientY >= r.top - t && e.clientY <= r.bottom + t;
-}
-['mousedown', 'pointerdown', 'dblclick', 'contextmenu'].forEach(ev => window.addEventListener(ev, e => { if (!tutAllowed(e)) { e.preventDefault(); e.stopPropagation(); } }, true));
-window.addEventListener('click', e => {
-  if (!TUT.on) return;
-  if (!tutAllowed(e)) { e.preventDefault(); e.stopPropagation(); return; }
-  if (TUT.ui.contains(e.target)) {
-    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    e.stopPropagation();
-    if (d.tutskip !== undefined) return tutSkip();
-    if (d.tutpause !== undefined) return tutPause(TUT.auto);
-    if (d.tutfinish !== undefined) return tutEnd();
-    if (d.tutback !== undefined) { let j = TUT.i - 1; while (j > 0 && TUT.steps[j].click) j--; TUT.i = j; return tutShow(); }
-    if (d.tutnext !== undefined) { const st = TUT.steps[TUT.i]; if (st.final) { const el = TUT.el; tutEnd(); if (st.clickOk && el) el.click(); return; } if (st.click) { if (TUT.el) TUT.el.click(); else tutGo(1); return; } return tutGo(1); }
-    return;
-  }
-  const st = TUT.steps[TUT.i];
-  // a tap in the lit-up box but next to the element: pass it on to the element
-  if ((st.click || st.clickOk) && TUT.el && !TUT.el.contains(e.target)) { e.preventDefault(); e.stopPropagation(); TUT.el.click(); return; }
-  if (st.clickOk) { tutEnd(); return; }
-  if (st.click && !TUT.advancing) { TUT.advancing = true; setTimeout(() => tutGo(1), 60); }
-}, true);
-window.addEventListener('keydown', e => {
-  if (!TUT.on) return;
-  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return tutSkip(); }
-  if ((e.key === 'Enter' || e.key === ' ') && !tutAllowed(e)) { e.preventDefault(); e.stopPropagation(); }
-}, true);
-window.addEventListener('resize', () => { if (TUT.on) TUT.last = ''; });
-document.addEventListener('click', e => { const t = e.target.closest('[data-tutorial]'); if (t && !TUT.on) { closeModal(); setTimeout(tutStart, 250); } });
 
 /* ----- your name ----- */
 const userName = () => String((S.settings && S.settings.name) || '').trim();
@@ -10125,11 +10066,6 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
   if (d.nmsave) { const i = $('#' + d.nmsave); if (!i || !i.value.trim()) { if (i) i.focus(); return; } setName(i.value); toast(`Nice to meet you, ${userName()}!`); if (view === 'learn' && LN.phase === 'path') lPath(); return; }
   if (d.nmskip !== undefined) { S.nameAsked = true; save(); if (view === 'learn' && LN.phase === 'path') lPath(); return; }
-  if (d.wlstart !== undefined || d.wlskip !== undefined) {
-    const i = $('#wl-name'); if (i) setName(i.value);
-    if (d.wlskip !== undefined) { TUT_PENDING = false; S.tutSeen = true; save(); } else TUT_PENDING = true;
-    closeModal(); if (view === 'learn' && LN.phase === 'path') lPath(); return;
-  }
   if (d.share) return openShare(d.share, d);
   if (d.shdl !== undefined) return shareSave(false);
   if (d.shsend !== undefined) return shareSave(true);
@@ -10139,7 +10075,6 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.isComposing) return;
   const id = e.target && e.target.id;
   if (id === 'nm-learn') { e.preventDefault(); const b = $('[data-nmsave="nm-learn"]'); if (b) b.click(); }
-  if (id === 'wl-name') { e.preventDefault(); const b = $('[data-wlstart]'); if (b) b.click(); }
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'opt-name') { setName(e.target.value); if (view === 'learn' && LN.phase === 'path') lPath(); }
@@ -12210,15 +12145,6 @@ function installHtml(kind) {
     ${isMacSafari ? `<p class="small"><b>Using Safari?</b> ${SAFARI_WHY.replace('From the Home Screen it stays.', 'Use Chrome, Edge or Firefox, or in Safari: File → Add to Dock.')}</p>` : ''}
     <p class="small muted">To have the same progress on your phone and here, sign in with Google in Settings › My account.</p>`;
 }
-// 1.5.0: the "get the app" part of the welcome screen (nothing inside the installed app)
-function wlInstallHtml() {
-  const kind = pwaKind();
-  if (kind === 'app') return '';
-  const head = '<h2 class="wl-h">Get the app</h2>';
-  if (kind === 'ios') return `${head}<p>Opens like an app and works without internet. Best do it now, before you start: progress doesn’t move to the Home Screen by itself.</p><ol class="wl-steps">${isIOSSafari() ? '' : '<li>Open this page in <b>Safari</b>.</li>'}<li>Tap <b>Share</b> <span aria-hidden="true">⬆︎</span>.</li><li>Tap <b>Add to Home Screen</b>.</li></ol>`;
-  if (kind === 'android') return `${head}<p>Opens full screen and works without internet.</p>${PWA.prompt ? '<p><button type="button" class="btn" data-installgo>Install the app</button></p>' : '<p class="small muted">In your browser menu (⋮), tap <b>Install app</b> or <b>Add to Home screen</b>.</p>'}`;
-  return `${head}<p>On your phone, open <b>${APP_URL.replace(/^https:\/\/|\/$/g, '')}</b> and add it to your home screen.${PWA.prompt ? ' On this computer it can open in its own window:' : ''}</p>${PWA.prompt ? '<p><button type="button" class="btn" data-installgo>Install on this computer</button></p>' : ''}`;
-}
 function openInstall() {
   const kind = pwaKind(), m = $('#modal');
   const title = { app: 'Panda Chinese app', android: 'Install Panda Chinese', ios: 'Add Panda Chinese to your Home Screen', pc: 'Install Panda Chinese' }[kind];
@@ -12234,7 +12160,7 @@ function openInstall() {
     <div class="card-actions">${btns}</div></div>`;
   m.hidden = false; document.body.classList.add('modal-open');
 }
-// once, after What’s new or the welcome and the tutorial
+// once, after What’s new (new learners have it in the welcome, intro.js)
 function pwaMaybe(ms = 350) {
   setTimeout(() => {
     if (!PWA.pending || TUT.on || TUT_PENDING || !$('#modal').hidden || document.body.classList.contains('lesson')) return;
@@ -12248,7 +12174,6 @@ document.addEventListener('click', e => {
     const p = PWA.prompt; p.prompt();
     p.userChoice.then(c => {
       PWA.prompt = null; if (!c || c.outcome !== 'accepted') return;
-      const w = $('#wl-inst'); if (w) { w.innerHTML = '<p class="ok-l"><b>Installed.</b> You’ll find Panda Chinese on your home screen.</p>'; return; }   // the welcome screen stays open
       closeModal();
     }).catch(() => {});
     return;
@@ -12487,7 +12412,7 @@ function stIndex() {
     ['Backup and reset', 'backup save load file code move device restore export import', () => stRow('data-stpage="progress"', '存', 'Backup', 'Save or load a backup file')],
     ['Backup and reset', 'reset start over delete progress erase', () => stRow('data-stpage="progress"', '存', 'Start over', 'Reset progress')],
     ['Favourites', 'favourites favorites star saved', () => stRow('data-favs', HEART, 'Favourites', 'Words and tasks you saved')],
-    ['Help and info', 'help info tutorial tour guide how', () => stRow('data-help', '?', 'Info', 'What is where in the app') + stRow('data-tutorial', '看', 'Tutorial', 'The quick tour again')],
+    ['Help and info', 'help info tutorial tour film video guide how', () => stRow('data-help', '?', 'Info', 'What is where in the app') + stRow('data-tutorial', '看', 'Tutorial', 'A half-minute film about the app')],
     ['Help and info', 'report mistake error bug wrong contact email', () => stRow('data-report', '错', 'Report a mistake', 'Found something wrong? Tell us')],
     ['Help and info', 'install app home screen phone offline', () => isStandalone() ? '' : stRow('data-install', '装', 'Install the app', 'On your phone it opens like an app')],
     ['Help and info', 'messages news bell notifications', () => msgList().length ? stRow('data-stpage="msgs"', '信', 'Messages', 'News and tips from the app') : ''],
@@ -12540,7 +12465,7 @@ function stPage(k) {
   // the same rows as the categories; What’s new and About are at the bottom of Settings
   const row = stRow;
   return `<div class="qs-grp"><div class="qs-more st-rows">
-      ${row('data-help', '?', 'Info', 'What is where in the app')}${row('data-tutorial', '看', 'Tutorial', 'The quick tour again')}
+      ${row('data-help', '?', 'Info', 'What is where in the app')}${row('data-tutorial', '看', 'Tutorial', 'A half-minute film about the app')}
       ${msgList().length ? row('data-stpage="msgs"', '信', 'Messages', 'News and tips from the app', n ? `<span class="st-n">${n}</span>` : '') : ''}${row('data-report', '错', 'Report a mistake', 'Found something wrong? Tell us')}
       ${isStandalone() ? '' : row('data-install', '装', 'Install the app', 'On your phone it opens like an app')}</div></div>`;
 }
@@ -12627,7 +12552,7 @@ const SY_SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
 const SY_COL = location.hostname === 'panda-chinese.github.io' ? 'sync' : 'sync-test';
 const SY_K = 'pc-sync-v1', SY_KB = 'pc-sync-base-v1', SY_GAP = 120000;
 // kept on each device only
-const SY_LOCAL = ['lastBackup', 'backupSnooze', 'safariTip', 'instAsked', 'vdlAsked', 'voiceDl'], SY_LOCAL_SET = ['voice'];
+const SY_LOCAL = ['lastBackup', 'backupSnooze', 'safariTip', 'instAsked', 'vdlAsked', 'voiceDl', 'intro'], SY_LOCAL_SET = ['voice'];
 
 // <merge>  (pure functions; devtools test them on their own)
 const syIsObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -13820,6 +13745,457 @@ const resRun = hist => { let m = 0, r = 0; (hist || []).forEach(x => { r = x ? r
 
 { const v = $('#foot-v'); if (v) v.textContent = 'v' + APP_VERSION; }
 
+/* ===== The tour is a film (1.5.0, Damjan): a short advert with the real app, one for each style, a tall one for phones
+   and a wide one for computers. The files are video/tour-<style>-<phone|desk>.mp4, made by devtools/tour/film.js; only the
+   one that is shown is downloaded, and it is not kept for offline use (then a short list of the pages comes instead).
+   tvMount(el, { style, onEnd }) puts the player into el (el needs a height) and returns { play(), pause(), destroy() };
+   play() belongs right into a tap, otherwise the browser allows it only without sound (the player then shows a sound button).
+   A tap on the picture stops and goes on. tvRatio(): width / height of the film; tvBg(style): the colour around it. ===== */
+const TV_BG = { cute: '#2F7D4F', classic: '#A8281C', pink: '#D23A7B' };
+const tvStyle = s => (TV_BG[s] ? s : 'cute');
+const tvBg = s => TV_BG[tvStyle(s)];
+const tvKind = () => (isPhone() ? 'phone' : 'desk');
+const tvRatio = () => (tvKind() === 'phone' ? 9 / 16 : 16 / 9);
+const tvUrl = s => { const n = `${tvStyle(s)}-${tvKind()}`; return `video/tour-${n}.mp4?v=${TOUR_V[n] || ''}`; };
+const TV_I = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg>',
+  on: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  off: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor"/><path d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  again: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2M5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function tvMount(el, o = {}) {
+  const st = tvStyle(o.style || styleOf());
+  el.innerHTML = `<div class="tv" data-tvs="${st}"><div class="tv-box" style="--tvr:${tvRatio()};--tvc:${tvBg(st)}">
+    <video class="tv-v" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Film: a quick look at the app"></video>
+    <button type="button" class="tv-tap" aria-label="Pause"><span class="tv-big">${TV_I.play}</span></button>
+    <span class="tv-spin" aria-hidden="true"></span>
+    <button type="button" class="tv-snd" aria-label="Sound on"></button>
+    <button type="button" class="tv-re">${TV_I.again}Watch again</button>
+    <span class="tv-bar" aria-hidden="true"><i></i></span></div></div>`;
+  const q = s => el.querySelector(s), box = q('.tv-box'), v = q('video'), tap = q('.tv-tap'), snd = q('.tv-snd');
+  let dead = false, failed = false, raf = 0, showT = 0, waitT = 0, wanted = false, asked = false;
+  const cls = (c, on) => box.classList.toggle(c, on);
+  const sound = () => { snd.innerHTML = v.muted ? TV_I.off + '<span>Sound</span>' : TV_I.on; snd.setAttribute('aria-label', v.muted ? 'Sound on' : 'Sound off'); cls('muted', v.muted); };
+  // the buttons go away while it plays, so they never cover the picture (without sound the sound button stays)
+  const show = () => { cls('show', true); clearTimeout(showT); showT = setTimeout(() => cls('show', false), 2200); };
+  const state = () => { cls('paused', asked && v.paused && !v.ended); cls('ended', v.ended); tap.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); };
+  const bar = () => { if (dead) return; if (v.duration) q('.tv-bar i').style.transform = `scaleX(${v.currentTime / v.duration})`; raf = v.paused ? 0 : requestAnimationFrame(bar); };
+  const fail = () => {
+    if (dead || failed) return; failed = true; clearTimeout(waitT); cancelAnimationFrame(raf);
+    box.innerHTML = `<div class="tv-no">${pandaSvg('happy', 'tv-pd')}<h2>What is where</h2>${TV_LIST}<p>${navigator.onLine === false ? 'The film needs the internet. ' : ''}You can watch it later in Settings › Help and info.</p></div>`;
+    if (o.onEnd) o.onEnd();
+  };
+  // still nothing to see after a while: the list instead of an empty picture
+  const patience = () => { clearTimeout(waitT); waitT = setTimeout(() => { if (wanted && v.readyState < 2) fail(); }, 12000); };
+  function play() {
+    if (dead || failed) return; wanted = asked = true; stopAudio(); if (v.ended) v.currentTime = 0;
+    patience(); cls('wait', v.readyState < 3); show();
+    const p = v.play(); if (!p || !p.catch) return;
+    p.catch(e => {
+      if (dead || !wanted || e.name !== 'NotAllowedError') return;
+      if (v.muted) { state(); return; }
+      v.muted = true; sound(); const p2 = v.play(); if (p2 && p2.catch) p2.catch(() => { if (!dead) state(); });
+    });
+  }
+  function pause() { wanted = false; if (!dead && !failed) v.pause(); }
+  v.muted = S.settings.sfx === false; sound();
+  v.addEventListener('error', fail);
+  v.addEventListener('playing', () => { clearTimeout(waitT); cls('wait', false); state(); if (!raf) bar(); });
+  v.addEventListener('waiting', () => cls('wait', true));
+  v.addEventListener('pause', () => { state(); bar(); });
+  v.addEventListener('ended', () => { wanted = false; state(); bar(); if (o.onEnd) o.onEnd(); });
+  tap.addEventListener('click', () => { if (v.paused) play(); else pause(); });
+  q('.tv-re').addEventListener('click', play);
+  snd.addEventListener('click', () => { v.muted = !v.muted; sound(); show(); if (v.paused && !v.ended) play(); });
+  // another app or tab: the film waits
+  const hid = () => { if (document.hidden && !v.paused) pause(); };
+  document.addEventListener('visibilitychange', hid);
+  v.src = tvUrl(st);
+  return {
+    play, pause,
+    destroy() { if (dead) return; dead = true; wanted = false; clearTimeout(showT); clearTimeout(waitT); cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', hid); v.pause(); v.removeAttribute('src'); v.load(); el.innerHTML = ''; }
+  };
+}
+const TV_LIST = '<ul>' + [['学', 'Learn', 'lessons, step by step'], ['练', 'Practice', 'revise what you learned'], ['词', 'Words', 'tap a word to hear it and see it written'], ['考', 'Tests', 'get ready for the exam'], ['玩', 'Games', 'play and learn']].map(x => `<li><i class="hzf" lang="zh">${x[0]}</i><span><b>${x[1]}</b> ${x[2]}</span></li>`).join('') + '</ul>';
+
+/* ----- the same film over the whole screen (Settings and Info › Tutorial) ----- */
+function tutStart() {
+  if (TUT.on) return;
+  TUT.on = true; TUT_PENDING = false; S.tutSeen = true; save();
+  closeModal();
+  const ui = document.createElement('div'); ui.id = 'tut'; ui.className = 'tut'; ui.style.background = tvBg(styleOf());
+  ui.setAttribute('role', 'dialog'); ui.setAttribute('aria-modal', 'true'); ui.setAttribute('aria-label', 'Tutorial');
+  ui.innerHTML = '<div class="tut-top"><button type="button" class="tut-x" data-tutskip aria-label="Close">✕</button></div><div class="tut-v"></div><div class="tut-end"><button type="button" class="btn big" data-tutdone>Let’s go!</button></div>';
+  TUT.from = document.activeElement; document.body.appendChild(ui); TUT.ui = ui; document.body.classList.add('tut-on');
+  TUT.film = tvMount($('.tut-v', ui), { onEnd: () => { ui.classList.add('done'); const b = $('[data-tutdone]', ui); try { b.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } });
+  $('.tut-x', ui).focus({ preventScroll: true });
+  TUT.film.play();
+}
+function tutEnd() {
+  if (!TUT.on) return;
+  TUT.on = false; TUT.film.destroy(); TUT.film = null; TUT.ui.remove(); TUT.ui = null; document.body.classList.remove('tut-on');
+  if (TUT.from && TUT.from.isConnected) try { TUT.from.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+  if (PWA.pending) pwaMaybe(500); else if (SYP.pending) syAskMaybe(500);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-tutorial]')) { tutStart(); return; }   // right in the tap, so the sound may start
+  if (TUT.on && e.target.closest('[data-tutskip], [data-tutdone]')) tutEnd();
+});
+// the keyboard stays with the film: Tab goes round its buttons, Escape closes
+window.addEventListener('keydown', e => {
+  if (!TUT.on) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tutEnd(); return; }
+  if (e.key === 'Tab') {
+    const bs = $$('button', TUT.ui).filter(b => getComputedStyle(b).visibility !== 'hidden' && b.getClientRects().length), i = bs.indexOf(document.activeElement);
+    e.preventDefault(); if (bs.length) bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+  }
+  e.stopPropagation();
+}, true);
+
+/* ===== the first opening: one full-screen welcome instead of a row of windows (1.5.0, Damjan) =====
+   你好, then three parts (Style · Video · App) that are always named at the bottom, then signing in with Google.
+   Everything moves with one number, IT.p (0 = 你好, 1 = the first part, …): the finger drags it, a spring lets it settle.
+   Two things stay on the screen the whole time and never cut: the device in the middle (its screen shows the app, the video, the home screen)
+   and the panda (it sits on the device, makes room for the video, becomes the app icon, and at the end jumps onto the Learn page).
+   It lives in #modal, so everything that waits for a closed window waits for it too. S.intro = the step to go on from (this device only). */
+const IT = { on: false, el: null, view: null, steps: [], p: 0, v: 0, to: 0, at: -1, raf: 0, t: 0, poses: [], drag: null, kind: 'ph', vid: null, vidOf: '', busy: false, inst: false, end: false };
+const IT_DEV = { ph: { w: 300, h: 620 }, pc: { w: 720, h: 450 } }, IT_PAD = 40, IT_PD = 160;
+const IT_PART = { style: 'Style', tour: 'Video', app: 'App' };
+const IT_G = '<svg class="it-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const IT_SHARE = '<svg class="it-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H6.5v10.5h11V10H16M12 15V3.5M8.5 6.8L12 3.3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IT_ADD = '<svg class="it-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const IT_DOTS = '<svg class="it-ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></g></svg>';
+const itStep = i => IT.steps[Math.max(0, Math.min(IT.steps.length - 1, i))];
+const itIdx = k => IT.steps.indexOf(k);
+const itPage = k => $(`.it-pg[data-k="${k}"]`, IT.el);
+
+/* ----- 你好 written stroke by stroke (the outline of a stroke cuts a thick line that is drawn along it) ----- */
+function itHello() {
+  let n = 0;
+  const one = (d, k) => `<svg class="it-hz" viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(0 900) scale(1 -1)">${d.strokes.map((s, i) => {
+    const m = d.medians[i], [a, b] = m, l = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, a0 = [a[0] - (b[0] - a[0]) / l * 60, a[1] - (b[1] - a[1]) / l * 60];
+    return `<clipPath id="it-c${k}${i}"><path d="${s}"/></clipPath><path clip-path="url(#it-c${k}${i})" class="it-sk" style="--n:${n++}" pathLength="1" d="M${[a0, ...m.slice(1)].map(p => p.map(Math.round).join(' ')).join('L')}"/>`;
+  }).join('')}</g></svg>`;
+  return `<div class="it-hello" role="img" aria-label="你好">${HELLO_STROKES.map(one).join('')}</div>`;
+}
+
+/* ----- the device: a phone, or a window on a computer. Its screen shows the app or the home screen ----- */
+const IT_TAB = [['学', 'Learn'], ['练', 'Practice'], ['词', 'Words'], ['考', 'Tests'], ['玩', 'Games']];
+function itApp(kind) {
+  // the levels: here the styles differ most, so on the phone they come right under the lesson and are seen before the cut. The path turns, so the second row runs back
+  const z = ['你', '好', '我', '叫', '人', '国', '吗', '是', '中', '文'], n = kind === 'pc' ? 5 : 4, row = [...z.keys()].slice(0, 2 * n), ids = isCute() ? [...row.slice(0, n), ...row.slice(n).reverse()] : row;
+  const tabs = `<div class="im-tab">${IT_TAB.map(([z, l], i) => `<span${i ? '' : ' class="on"'}><b class="hzf">${z}</b>${l}</span>`).join('')}</div>`;
+  const hero = `<div class="im-hero"><i class="im-c hzf">我</i><span class="im-pd">${pandaHero()}</span><div><em>Next lesson</em><b>What’s your name?</b><s></s><s></s><span class="im-btn">${isCute() ? 'Let’s go!' : 'Begin'}</span></div></div>`;
+  const day = `<div class="im-day"><em>Daily practice</em><b>8 questions for today</b><div>${'MTWTFSS'.split('').map((d, i) => `<i${i < 2 ? ' class="on"' : ''}>${i < 2 ? '✓' : d}</i>`).join('')}</div></div>`;
+  const map = `<div class="im-map">${ids.map(i => `<span class="${i < 2 ? 'dn' : i === 2 ? 'nx' : ''}"><i class="hzf"><u>${i + 1}</u>${z[i]}${i === 2 && isCute() ? pandaSvg('happy', 'im-mp') : ''}</i><small>${i < 2 ? '★★★' : ''}</small></span>`).join('')}</div>`;
+  const top = `<div class="im-top"><b class="hzf">你好</b><span>Unit 1</span></div>`;
+  return `<div class="im ${kind}">${kind === 'pc' ? `${tabs}<div class="im-col">${top}<div class="im-row">${hero}${day}</div>${map}</div>` : top + hero + map + day + tabs}</div>`;
+}
+function itHome(kind) {
+  const n = kind === 'pc' ? 0 : 20;
+  return `<div class="ih ${kind}">${kind === 'pc' ? '<div class="ih-bar"><i></i><i></i><i></i><i></i></div>' : `<div class="ih-gr">${Array.from({ length: n }, (_, i) => `<i style="--k:${i}"${[5, 6, 9, 10].includes(i) ? ' class="no"' : ''}></i>`).join('')}</div><div class="ih-dock"><i></i><i></i><i></i><i></i></div>`}
+    <div class="ih-app"><span class="ih-ic"><svg class="ih-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.4 3.4L17 9"/></svg></span><b>Panda Chinese</b></div></div>`;
+}
+const itFrame = (kind, inner) => `<div class="id ${kind}"><div class="id-bar" aria-hidden="true">${kind === 'pc' ? '<i></i><i></i><i></i>' : '<b>8:08</b><i></i>'}</div><div class="id-scr">${inner}</div></div>`;
+const itDevHtml = kind => itFrame(kind, `<div class="id-l" data-l="0" aria-hidden="true">${itApp(kind)}</div><div class="id-l" data-l="1" aria-hidden="true">${itHome(kind)}</div>`);
+
+/* ----- the pages ----- */
+const itHead = (h, p) => `<div class="it-tx"><h1 tabindex="-1">${h}</h1><p>${p}</p></div>`;
+function itFace(v) {   // the three pandas next to each other, whatever style is on
+  if (v === 'classic') return pandaInk('happy');
+  const s = pandaCute('happy', v === 'cute').replace(PINK_BOW, '');
+  return v === 'pink' ? s + PINK_BOW : s;
+}
+const itStyles = () => STYLES.map(([v, l]) => `<button type="button" class="it-st" data-itstyle="${v}" aria-pressed="${styleOf() === v}"><span class="it-face" style="--l:${THEME_C[v][0]};--d:${THEME_C[v][1]}"><svg class="panda" viewBox="0 0 200 200" aria-hidden="true">${itFace(v)}</svg></span><b>${l}</b></button>`).join('');
+const itThemes = () => `<div class="seg" role="group" aria-label="Colours">${[['light', 'Light'], ['dark', 'Dark'], ['auto', 'Like my device']].map(([v, l]) => `<button type="button" data-ittheme="${v}" aria-pressed="${themeOf() === v}">${l}</button>`).join('')}</div>`;
+function itAppCtl() {
+  const k = pwaKind(), li = a => `<ol class="it-how">${a.map(([ic, t]) => `<li>${ic}<span>${t}</span></li>`).join('')}</ol>`;
+  if (IT.inst) return `<p class="it-done"><b>Installed.</b> Next time, open Panda Chinese from your ${k === 'pc' ? 'desktop' : 'home screen'}.</p>`;
+  if (k === 'ios') return li([...(isIOSSafari() ? [] : [[IT_DOTS, 'Open this page in <b>Safari</b>']]), [IT_SHARE, 'Tap <b>Share</b>. Can’t see it? Tap <b>···</b> first.'], [IT_ADD, 'Tap <b>Add to Home Screen</b>']]);
+  if (k === 'android') return PWA.prompt ? '' : li([[IT_DOTS, 'Open your browser menu <b>⋮</b>'], [IT_ADD, 'Tap <b>Install app</b> or <b>Add to Home screen</b>']]);
+  return `<div class="it-qr">${qrSvg()}<p><b>On your phone</b>Scan the code, or open <b class="nw">${APP_URL.replace(/^https:\/\/|\/$/g, '')}</b></p></div>`;
+}
+const itAppText = () => pwaKind() === 'pc' ? 'Its own window on this computer, and an icon on your phone. It works without internet.' : pwaKind() === 'ios' ? 'It opens like an app and works without internet. Best to do it now: progress stays where you started.' : 'It opens like an app and works without internet.';
+const IT_PG = {
+  hello: () => `${itHello()}<p class="it-py" aria-hidden="true">nǐ hǎo</p><div class="it-slot it-ps"></div>${itHead('Welcome to Panda Chinese', 'Learn Chinese step by step, with <i>Contemporary Chinese 1</i>.')}`,
+  style: () => `${itHead('Pick your style', 'You can change it any time in Settings.')}<div class="it-slot"></div><div class="it-ctl"><div class="it-sts" role="group" aria-label="Style">${itStyles()}</div>${itThemes()}</div>`,
+  tour: () => '<h1 class="sr" tabindex="-1">See how it works: a short video</h1><div class="it-slot"></div>',
+  app: () => `${itHead(pwaKind() === 'pc' ? 'Get the app' : 'Put it on your home screen', itAppText())}<div class="it-slot"></div><div class="it-ctl" id="it-app">${itAppCtl()}</div>`,
+  sign: () => `${itHead('Keep your progress safe', 'Sign in, and your levels and words are on your phone and your computer.')}<div class="it-slot"><div class="it-sync" aria-hidden="true"><svg viewBox="0 0 320 260"><path class="cl" d="M112 122a26 26 0 0 1 2-52 38 38 0 0 1 72-9 31 31 0 0 1 22 61z"/><path class="wr" d="M108 116Q70 116 62 146M212 116Q246 122 246 158"/></svg><i class="a">字</i><i class="b">★</i><i class="c">学</i><i class="d">✓</i><div class="it-d2"></div></div></div>
+    <div class="it-ctl"><p class="it-msg" id="it-msg" aria-live="polite"></p><p class="it-fine">Only for syncing. <a href="privacy.html" target="_blank" rel="noopener">How your data is kept</a></p></div>`
+};
+
+/* ----- opening ----- */
+function openIntro(at = 0) {
+  const m = $('#modal'); m.classList.remove('sheet', 'st-full'); m.classList.add('intro');
+  IT.steps = ['hello', 'style', 'tour', ...(isStandalone() ? [] : ['app']), 'sign'];
+  IT.p = IT.to = Math.max(0, Math.min(IT.steps.length - 1, at)); IT.v = 0; IT.at = -1; IT.on = true; IT.end = false; IT.busy = false;
+  const parts = IT.steps.slice(1, -1);
+  m.innerHTML = `<div class="it" role="dialog" aria-modal="true" aria-label="Welcome to Panda Chinese">
+    <div class="it-bar"><button type="button" class="it-bk" data-itback aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="it-skip" data-itskip>Skip</button></div>
+    <div class="it-view"><i class="it-sun" aria-hidden="true"></i>${IT.steps.map(k => `<section class="it-pg" data-k="${k}">${IT_PG[k]()}</section>`).join('')}<div class="it-dev"></div><div class="it-tv" id="it-vid"></div><div class="it-pd" aria-hidden="true"><div>${pandaSvg('yay')}</div></div></div>
+    <div class="it-foot"><nav class="it-ind" aria-label="${parts.length} steps">${parts.map((k, i) => `<button type="button" data-itgo="${i + 1}"><i><u></u></i><span>${IT_PART[k]}</span></button>`).join('')}</nav>
+      <div class="it-btns"><button type="button" class="btn primary big" id="it-go" data-itnext></button><button type="button" class="it-no" id="it-no" data-itno></button></div></div></div>`;
+  IT.el = $('.it', m); IT.view = $('.it-view', m); IT.kind = '';
+  m.hidden = false; document.body.classList.add('modal-open');
+  itDrag(); itLayout(); itSettle();
+  IT.ro = new ResizeObserver(() => { if (IT.on) itLayout(); }); IT.ro.observe(IT.view);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (IT.on) itLayout(); });
+}
+
+/* ----- where the device and the panda are on every page ----- */
+function itLayout() {
+  const W = IT.view.clientWidth, H = IT.view.clientHeight; if (!W || !H) return;
+  const side = W >= 900 || (W > H * 1.3 && W >= 560), kind = pwaKind() === 'pc' && W >= 900 ? 'pc' : 'ph';
+  IT.el.classList.toggle('two', side);
+  if (kind !== IT.kind) {
+    IT.kind = kind; itVidEnd(); const d = $('.it-dev', IT.el), o = kind === 'pc' ? 'ph' : 'pc';
+    d.innerHTML = itDevHtml(kind); Object.assign(d.style, { width: IT_DEV[kind].w + 2 * IT_PAD + 'px', height: IT_DEV[kind].h + 2 * IT_PAD + 'px' });
+    const d2 = $('.it-d2', IT.el); d2.innerHTML = itFrame(o, itApp(o)); d2.className = 'it-d2 ' + o;
+  }
+  IT.W = W; IT.H = H;
+  const D = IT_DEV[kind], pc = kind === 'pc';
+  const q = $('.it-slot', itPage('tour')), vr = tvRatio(), vw = Math.min(q.offsetWidth, q.offsetHeight * vr), V = { x: q.offsetLeft + (q.offsetWidth - vw) / 2, y: q.offsetTop + (q.offsetHeight - vw / vr) / 2, w: vw, h: vw / vr };
+  Object.assign($('.it-tv', IT.el).style, { left: V.x + 'px', top: V.y + 'px', width: V.w + 'px', height: V.h + 'px' });
+  const slot = k => { const s = $('.it-slot', itPage(k)); return { x: s.offsetLeft, y: s.offsetTop, w: s.offsetWidth, h: s.offsetHeight }; };
+  // sitting on the top edge of the device: its feet are at 95 % of its height
+  const sit = (d, sz, k) => ({ x: d.x + D.w * d.s * k - sz / 2, y: d.y - sz * .93, s: sz / IT_PD });
+  const fit = (r, show, wide, room) => {   // show: at least this part of the height is seen, the rest fades out
+    const h = r.h - room, s = Math.max(.1, Math.min(r.w * wide / D.w, h / (D.h * show), pc ? 1.2 : 1.12)), cut = Math.min(D.h, h / s);
+    return { x: r.x + (r.w - D.w * s) / 2, y: r.y + room + (h - cut * s) / (pc || side ? 2 : 1), s, cut: cut < D.h - 1 ? cut : D.h + 90, o: h < 70 ? 0 : 1 };
+  };
+  const pose = {
+    hello: () => { const r = slot('hello'), sz = Math.min(r.w, r.h), d = pose.style().dev; return { dev: { ...d, y: d.y + 120, o: 0 }, pd: { x: r.x + (r.w - sz) / 2, y: r.y + (r.h - sz) / 2, s: sz / IT_PD } }; },
+    style: () => { const r = slot('style'), sz = Math.max(48, Math.min(pc ? 104 : 84, r.h * .24)), d = fit(r, pc ? 1 : .56, pc ? .96 : .74, sz * .9); return { dev: d, pd: sit(d, sz, pc ? .82 : .76) }; },
+    tour: () => {   // the device grows into the video, the panda goes with it
+      const s = V.h * .8 / D.h, d = { x: V.x + (V.w - D.w * s) / 2, y: V.y + V.h * .12, s, cut: D.h + 90, o: 0 }, sz = Math.min(120, V.h * .2);
+      return { dev: d, pd: { x: V.x + V.w / 2 - sz / 2, y: V.y + V.h * .3, s: sz / IT_PD, o: 0 } };
+    },
+    app: () => { const r = slot('app'), d = fit(r, pc ? 1 : .56, pc ? .96 : .74, 10), q = pc ? { x: 300, y: 138, w: 120 } : { x: 92, y: 123, w: 116 }; return { dev: d, pd: { x: d.x + (q.x + q.w * .08) * d.s, y: d.y + (q.y + q.w * .08) * d.s, s: q.w * .84 * d.s / IT_PD } }; },
+    sign: () => {   // a scene of 320 × 260: the panda on a cloud, the phone on the left, the computer on the right
+      const r = slot('sign'), S = Math.min(r.w / 320, r.h / 264, 1.7), x = r.x + (r.w - 320 * S) / 2, y = r.y + (r.h - 260 * S) / 2, sc = $('.it-sync', IT.el);
+      Object.assign(sc.style, { left: x + 'px', top: y + 'px', transform: `scale(${S})` });
+      const d = pc ? { x: x + 172 * S, y: y + 164 * S, s: 144 * S / D.w } : { x: x + 34 * S, y: y + 142 * S, s: 56 * S / D.w };
+      return { dev: { ...d, cut: D.h + 90, o: r.h < 90 ? 0 : 1 }, pd: { x: x + 112 * S, y: y - 8 * S, s: 96 * S / IT_PD } };
+    }
+  };
+  IT.poses = IT.steps.map(k => { const q = pose[k](); [q.dev, q.pd].forEach(x => { if (x.o === undefined) x.o = 1; }); return q; });
+  itDraw();
+  if (itStep(IT.to) === 'tour' && IT.vidOf !== styleOf() + tvRatio()) itPlay();   // opened again on this step, or the phone was turned
+}
+const itMix = (a, b, t) => a + (b - a) * t;
+function itDraw() {
+  const n = IT.steps.length - 1, c = Math.max(0, Math.min(n, IT.p)), i = Math.min(n - 1, Math.floor(c)), t = c - i, A = IT.poses[i], B = IT.poses[i + 1], W = IT.W; if (!A) return;
+  IT.steps.forEach((k, j) => {
+    const e = itPage(k), d = j - IT.p, a = Math.abs(d); e.style.visibility = a < .999 ? 'visible' : 'hidden';
+    if (a < .999) { e.style.transform = `translate3d(${d * W}px,0,0)`; e.style.opacity = Math.max(0, 1 - a * 1.25); }
+  });
+  const dv = $('.it-dev', IT.el), pd = $('.it-pd', IT.el), m = (o, k) => itMix(A[o][k], B[o][k], t), over = (IT.p - c) * -W * .5;
+  const from = IT.steps[i], jump = Math.sin(Math.PI * t) * (from === 'hello' ? 10 : 34), s = m('dev', 's');
+  dv.style.transform = `translate3d(${m('dev', 'x') - IT_PAD * s + over}px,${m('dev', 'y') - IT_PAD * s}px,0) scale(${s})`;
+  dv.style.setProperty('--cut', m('dev', 'cut') + IT_PAD + 'px'); dv.style.opacity = m('dev', 'o');
+  pd.style.transform = `translate3d(${m('pd', 'x') + over}px,${m('pd', 'y') - jump}px,0) scale(${m('pd', 's')})`; pd.style.opacity = m('pd', 'o');
+  const near2 = Math.max(0, 1 - Math.abs(IT.p - itIdx('tour'))), tv = $('.it-tv', IT.el), vo = Math.max(0, near2 * 1.7 - .7);
+  tv.style.opacity = vo; tv.style.transform = `translateX(${over}px) scale(${.9 + .1 * near2})`; tv.style.visibility = vo > 0 ? 'visible' : 'hidden';
+  // what the screen shows: the app, then the home screen, and at the end the app again, out of its icon
+  const back = from === 'app' && t > 0, home = from === 'app' || (from === 'tour' && IT.steps[i + 1] === 'app' && t > 0);
+  const [l0, l1] = $$('.it-dev .id-l', IT.el), ao = back ? Math.max(0, Math.min(1, t * 2 - .5)) : home ? 0 : 1;
+  l0.style.opacity = ao; l0.style.transform = back ? `scale(${.4 + .6 * t})` : 'none'; l0.style.visibility = ao > 0 ? 'visible' : 'hidden'; l1.style.visibility = home ? 'visible' : 'hidden';
+  $$('.it-ind button', IT.el).forEach((b, j) => b.style.setProperty('--f', Math.max(0, Math.min(1, IT.p - j))));
+  IT.el.style.setProperty('--sun', c / n);
+  const near = Math.round(c); if (near !== IT.at) itArrive(near);
+}
+
+/* ----- the spring: it can be caught at any moment and goes on with the speed of the finger ----- */
+function itGo(i, v) {
+  if (!IT.on || IT.end) return;
+  IT.to = Math.max(0, Math.min(IT.steps.length - 1, i)); if (v !== undefined) IT.v = v;
+  if (itStep(IT.to) === 'tour') itPlay();   // straight from the tap, so that the sound may start
+  if (uiStill()) { IT.p = IT.to; IT.v = 0; itDraw(); return itSettle(); }
+  cancelAnimationFrame(IT.raf); IT.t = performance.now(); IT.raf = requestAnimationFrame(itTick);
+}
+function itTick(now) {
+  let dt = Math.min(.05, Math.max(0, now - IT.t) / 1000); IT.t = now;
+  while (dt > 0) { const h = Math.min(dt, .004); IT.v += ((IT.to - IT.p) * 150 - IT.v * 22) * h; IT.p += IT.v * h; dt -= h; }
+  if (Math.abs(IT.to - IT.p) < .0008 && Math.abs(IT.v) < .01) { IT.p = IT.to; IT.v = 0; itDraw(); return itSettle(); }
+  itDraw(); IT.raf = requestAnimationFrame(itTick);
+}
+const IT_MOOD = { hello: 'yay', style: 'happy', tour: 'happy', app: 'yay', sign: 'yay:spark' };
+// passing the middle between two pages: the buttons, the panda's face and what can be reached change
+function itArrive(i) {
+  const first = IT.at < 0; IT.at = i; const k = itStep(i);
+  IT.el.dataset.k = k;
+  IT.steps.forEach(x => { itPage(x).inert = x !== k; });
+  $$('.it-ind button', IT.el).forEach((b, j) => { if (j + 1 === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  setMood($('.it-pd svg', IT.el), IT_MOOD[k]);
+  if (!first) buzz(6);
+  itFoot(first);
+  if (k !== 'tour' && IT.to !== itIdx('tour') && IT.vid) IT.vid.pause();
+}
+// the page has come to rest
+function itSettle() {
+  const k = itStep(IT.to); if (!IT.on) return;
+  if (S.intro !== IT.to) { S.intro = IT.to; save(); }
+  if (k === 'style') itVidSoon();
+  if (k !== 'tour' && IT.vid) IT.vid.pause();
+  if (k === 'app') syFb().catch(() => {});   // sign-in is loaded now, so the tap on its button can still open Google's window
+  if (k === 'sign') syFb().catch(() => {});
+  if (IT.focus) { IT.focus = false; const h = $('h1', itPage(k)); if (h) h.focus({ preventScroll: true }); }
+}
+function itFoot(now) {
+  const k = itStep(IT.at), go = $('#it-go'), no = $('#it-no'); if (!go) return;
+  const inst = k === 'app' && PWA.prompt && !IT.inst;
+  const a = k === 'hello' ? 'Get started' : k === 'sign' ? (IT.busy ? 'Signing in…' : IT_G + 'Continue with Google') : inst ? 'Install the app' : 'Continue';
+  const b = k === 'hello' ? 'I already have an account' : k === 'sign' || inst ? 'Not now' : '';
+  go.classList.toggle('it-goog', k === 'sign'); go.disabled = k === 'sign' && IT.busy;
+  if (go.innerHTML !== a) { go.innerHTML = `<span>${a}</span>`; if (!now && !uiStill()) go.firstChild.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: UI_EASE }); }
+  no.textContent = b; no.style.visibility = b ? 'visible' : 'hidden';
+  $('[data-itback]', IT.el).classList.toggle('off', IT.at === 0); $('[data-itskip]', IT.el).classList.toggle('off', k === 'hello' || k === 'sign');
+  $('[data-itback]', IT.el).inert = IT.at === 0; $('[data-itskip]', IT.el).inert = k === 'hello' || k === 'sign';
+}
+
+/* ----- the finger ----- */
+function itDrag() {
+  const v = IT.view;
+  ['touchstart', 'touchmove'].forEach(t => v.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  v.addEventListener('pointerdown', e => {
+    if (IT.end || (e.pointerType === 'mouse' && e.button) || e.target.closest('input, .seg, [data-nodrag]')) return;
+    IT.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, p: IT.p, lx: e.clientX, lt: e.timeStamp, v: 0 };
+  });
+  v.addEventListener('pointermove', e => {
+    const d = IT.drag; if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.on) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { IT.drag = null; return; }
+      if (Math.abs(dx) < 9) return;
+      d.on = true; d.x = e.clientX; d.p = IT.p; d.n = Math.round(IT.p); cancelAnimationFrame(IT.raf); IT.el.classList.add('drag'); try { v.setPointerCapture(e.pointerId); } catch (x) { /* gone */ }
+    }
+    const dt = Math.max(1, e.timeStamp - d.lt); d.v = d.v * .6 + (e.clientX - d.lx) / dt * .4; d.lx = e.clientX; d.lt = e.timeStamp;
+    let p = d.p - (e.clientX - d.x) / IT.W; const n = IT.steps.length - 1;
+    if (p < 0) p *= .3; if (p > n) p = n + (p - n) * .3;
+    IT.p = p; itDraw();
+  });
+  const end = e => {
+    const d = IT.drag; if (!d || e.pointerId !== d.id) return; IT.drag = null; if (!d.on) return;
+    IT.el.classList.remove('drag'); IT.noTap = performance.now();
+    const v = e.timeStamp - d.lt > 90 ? 0 : -d.v * 1000 / IT.W, far = IT.p - d.n;
+    itGo(v > .5 ? Math.floor(IT.p) + 1 : v < -.5 ? Math.ceil(IT.p) - 1 : d.n + (far > .28 ? 1 : far < -.28 ? -1 : 0), v);
+  };
+  v.addEventListener('pointerup', end); v.addEventListener('pointercancel', end);
+}
+
+/* ----- the style: the new look opens in a circle from the finger ----- */
+function itReveal(x, y, fn) {
+  const h = document.documentElement;
+  if (uiStill() || !document.startViewTransition) return fn();
+  h.classList.add('it-vt');
+  const t = document.startViewTransition(fn), r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  t.ready.then(() => h.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 560, easing: UI_EASE, pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  t.finished.catch(() => {}).then(() => h.classList.remove('it-vt'));
+}
+function itLook(b) {
+  const st = b.dataset.itstyle, th = b.dataset.ittheme;
+  if ((st && st === styleOf() && S.settings.style) || (th && th === themeOf())) return;
+  const r = (st ? $('.it-face', b) : b).getBoundingClientRect();
+  itReveal(r.left + r.width / 2, r.top + r.height / 2, () => {
+    if (st) setStyle(st); else setTheme(th);
+    $$('[data-itstyle]', IT.el).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.itstyle === styleOf())));
+    $$('[data-ittheme]', IT.el).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.ittheme === themeOf())));
+    if (!st) return;
+    $('.it-dev [data-l="0"]', IT.el).innerHTML = itApp(IT.kind); const o = IT.kind === 'pc' ? 'ph' : 'pc'; $('.it-d2', IT.el).innerHTML = itFrame(o, itApp(o));
+    setMood($('.it-pd svg', IT.el), 'yay'); itVidEnd(); itVidSoon(); itLayout(); itStamp();
+  });
+  if (!st) return buzz(6);
+  buzz(10); sfx('pdHop', 0, 1, true); itHop();
+  clearTimeout(IT.moodT); IT.moodT = setTimeout(() => { if (IT.on && itStep(IT.at) === 'style') setMood($('.it-pd svg', IT.el), 'happy'); }, 1400);
+}
+// the levels of the new style are put down one after the other
+function itStamp() { if (!uiStill()) $$('.it-dev .im-map i', IT.el).forEach((e, i) => e.animate([{ opacity: 0, transform: 'scale(1.5)' }, { opacity: 1, transform: 'scale(.94)', offset: .7 }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 180 + i * 45, easing: 'ease-out', fill: 'backwards' })); }
+function itHop() { const p = $('.it-pd>div', IT.el); if (p && !uiStill()) p.animate([{ transform: 'none' }, { transform: 'scale(1.08,.9)', offset: .16 }, { transform: 'translateY(-34%) rotate(-5deg)', offset: .48 }, { transform: 'scale(1.06,.93)', offset: .82 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' }); }
+
+/* ----- the video (tutvid.js) ----- */
+function itVid() {
+  const el = $('#it-vid'); if (!el || (IT.vid && IT.vidOf === styleOf() + tvRatio())) return;
+  itVidEnd(); IT.vidOf = styleOf() + tvRatio();
+  IT.vid = tvMount(el, { style: styleOf(), onEnd: () => { const b = $('#it-go'); if (IT.on && b && itStep(IT.at) === 'tour' && !uiStill()) b.animate([{ transform: 'none' }, { transform: 'scale(1.045)' }, { transform: 'none' }], { duration: 520, easing: 'ease-in-out', iterations: 2 }); } });
+}
+// loaded before you get there, but only once a style has been left alone for a moment
+function itVidSoon() { clearTimeout(IT.vidT); IT.vidT = setTimeout(() => { if (IT.on && !IT.end && itStep(IT.to) === 'style') itVid(); }, 900); }
+function itPlay() { itVid(); if (IT.vid) IT.vid.play(); }
+function itVidEnd() { if (IT.vid && IT.vid.destroy) IT.vid.destroy(); IT.vid = null; IT.vidOf = ''; const e = $('#it-vid'); if (e) e.innerHTML = ''; }
+
+/* ----- installing ----- */
+function itInstall() {
+  const p = PWA.prompt; if (!p) return itGo(IT.at + 1);
+  p.prompt(); p.userChoice.then(c => { PWA.prompt = null; if (c && c.outcome === 'accepted') itInstalled(); else if (IT.on) { itFoot(); $('#it-app').innerHTML = itAppCtl(); itLayout(); } }).catch(() => {});
+}
+function itInstalled() {
+  if (!IT.on || IT.inst) return; IT.inst = true; IT.el.classList.add('inst');
+  const a = $('#it-app'); if (a) { a.innerHTML = itAppCtl(); itLayout(); }
+  itFoot(); sfx('star'); buzz([10, 40, 16]); if (itStep(IT.at) === 'app') itHop();
+}
+// the browser offers installing a moment after the page has opened
+window.addEventListener('beforeinstallprompt', () => { if (IT.on) { const a = $('#it-app'); if (a) { a.innerHTML = itAppCtl(); itLayout(); } itFoot(); } });
+window.addEventListener('appinstalled', itInstalled);
+
+/* ----- signing in ----- */
+function itSign() {
+  if (IT.busy) return; const msg = t => { const e = $('#it-msg'); if (e) e.textContent = t; };
+  if (navigator.onLine === false) return msg('You’re offline. You can sign in later on the Learn page.');
+  if (!SY.fb && !syDirect()) return syGoogle(false);   // not loaded yet: a window opened after the wait would be blocked, so go to Google directly
+  IT.busy = true; msg(''); itFoot(true);
+  sySignIn().then(() => {
+    IT.busy = false; if (!IT.on) return;
+    if (!SY.user) { itFoot(true); return msg(SY.msg || ''); }
+    IT.el.classList.add('synced'); sfx('star'); itHop(); $('#it-go').innerHTML = '<span>Signed in</span>'; $('#it-go').disabled = true; $('#it-no').style.visibility = 'hidden';
+    setTimeout(itEnd, 1100);
+  });
+}
+
+/* ----- the end: the panda jumps onto the Learn page ----- */
+function itSave() {
+  TUT_PENDING = false;   // the video was part of the welcome
+  Object.assign(S, { seenVersion: APP_VERSION, styleAsked: 2, tutSeen: true, instAsked: true, syncAsked: true }); delete S.intro;
+  if (!syOn() && !S.settings.style) S.settings.style = styleOf();   // with an account, the style saved there wins
+  save();
+}
+function itEnd() {
+  if (IT.end || !IT.on) return; IT.end = true; cancelAnimationFrame(IT.raf); if (IT.ro) IT.ro.disconnect();
+  itSave(); itVidEnd(); sfx('done'); setMood($('.it-pd svg', IT.el), 'happy'); document.body.classList.remove('modal-open');
+  const el = IT.el, done = () => { IT.on = false; IT.el = IT.view = null; closeModal(); $('#modal').classList.remove('intro'); };
+  $('.app').style.visibility = ''; go(); window.scrollTo(0, 0);
+  const home = $('#lp-hero .hero-pds'), r = home && home.getBoundingClientRect();
+  if (uiStill()) return done();
+  const pd = $('.it-pd', el), o = IT.view.getBoundingClientRect(), fade = { duration: 260, easing: 'ease-out', fill: 'both' };
+  el.classList.add('bye'); [$('.it-foot', el), $('.it-bar', el), itPage('sign'), $('.it-dev', el), $('.it-sun', el)].forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], fade));
+  el.animate([{ backgroundColor: getComputedStyle(el).backgroundColor }, { backgroundColor: 'transparent' }], { duration: 420, delay: 120, easing: 'ease-out', fill: 'both' });
+  $('#modal').animate([{ backgroundColor: 'transparent' }, { backgroundColor: 'transparent' }], { duration: 900, fill: 'both' });
+  if (!r || r.width < 8 || r.bottom < 0 || r.top > innerHeight) { pd.animate([{ opacity: 1 }, { opacity: 0 }], fade); setTimeout(done, 560); return; }
+  const a = IT.poses[IT.poses.length - 1].pd, tr = (x, y, s) => `translate3d(${x}px,${y}px,0) scale(${s})`, X = r.left - o.left, Y = r.top - o.top, s1 = r.width / IT_PD;
+  home.style.visibility = 'hidden';
+  pd.animate([{ transform: tr(a.x, a.y, a.s) }, { transform: tr(a.x, a.y - 46, a.s), offset: .3, easing: 'cubic-bezier(.45,0,.35,1)' }, { transform: tr(X, Y, s1) }], { duration: 720, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' }).onfinish = () => { home.style.visibility = ''; done(); };
+}
+
+/* ----- buttons, keys, the back button ----- */
+const itBack = () => { if (IT.at <= 0) return false; IT.focus = false; itGo(Math.round(IT.to) - 1); return true; };
+document.addEventListener('click', e => {
+  if (!IT.on || IT.end || !IT.el.contains(e.target)) return;
+  if (IT.noTap && performance.now() - IT.noTap < 60) { e.preventDefault(); e.stopPropagation(); return; }
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset, k = itStep(IT.at), kb = e.detail === 0;   // from the keyboard: the focus goes to the new title
+  IT.focus = kb;
+  if (d.itstyle || d.ittheme) return itLook(t);
+  if (d.itback !== undefined) return itBack();
+  if (d.itskip !== undefined) return itGo(itIdx('sign'));
+  if (d.itgo) return itGo(+d.itgo);
+  if (d.itno !== undefined) return k === 'hello' ? itGo(itIdx('sign')) : k === 'sign' ? itEnd() : itGo(IT.at + 1);
+  if (d.itnext !== undefined) return k === 'sign' ? itSign() : k === 'app' && PWA.prompt && !IT.inst ? itInstall() : itGo(IT.at + 1);
+});
+document.addEventListener('keydown', e => {
+  if (!IT.on || IT.end) return;
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d || e.target.closest('input, [data-nodrag]')) return;
+  e.preventDefault(); IT.focus = true; itGo(Math.round(IT.to) + d);
+});
+
 renderVoice();
 let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (view === 'writing') { const b = $('#w-box'); if (b && Math.abs(b.clientWidth - W.size) > 8 && W.mode !== 'free') mountWriter(); } }, 200); });
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); if (view === 'writing') renderWriting(); }); } catch (e) { /* old browser */ }
@@ -13876,11 +14252,11 @@ window.addEventListener('popstate', e => {
   // back from Learn reached by a replaced step: the "home" step below is Learn too, so go one more
   if (st.home && NB.learnRep && nbMine(st)) { NB.learnRep = false; history.back(); return; }
   if (!nbMine(st)) { NB.exiting = true; setTimeout(() => { NB.exiting = false; }, 1500); history.back(); return; }   // a step from an earlier visit: we are leaving
-  if (TUT.on) { NB.skip++; history.go(1); return; }
+  if (TUT.on) { tutEnd(); NB.skip++; history.go(1); return; }   // back closes the film
   const lvl = st.ov || 0;
   let have = nbLayers();
   if (lvl < have) {
-    if (!$('#msg-panel').hidden) toggleMsgs(false); else if (!$('#modal').hidden) { if ($('#modal .st-sub')) openSettings(); else if ($('#modal .st-ret')) openSettings(ST.ret || ''); else closeModal(); } else if (document.body.classList.contains('pkon')) { umClose(); pkClose(); } else nbSessExit();
+    if (!$('#msg-panel').hidden) toggleMsgs(false); else if (IT.on) { if (!itBack()) { NB.exiting = true; setTimeout(() => { NB.exiting = false; }, 1500); history.back(); return; } } else if (!$('#modal').hidden) { if ($('#modal .st-sub')) openSettings(); else if ($('#modal .st-ret')) openSettings(ST.ret || ''); else closeModal(); } else if (document.body.classList.contains('pkon')) { umClose(); pkClose(); } else nbSessExit();
     have = nbLayers();
     if (have > lvl) nbPush(lvl, have);   // it asks first (e.g. leaving the Mock exam) or could not close: the step comes back
     return;
