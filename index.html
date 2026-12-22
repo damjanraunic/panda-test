@@ -252,7 +252,7 @@ table.wl{width:100%;border-collapse:collapse;font-size:16px}
 .w-box.sm{max-width:150px}
 .w-box .grid{position:absolute;inset:0;width:100%;height:100%}
 .hw{position:absolute;inset:0}
-.w-box canvas.draw{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.w-box canvas.draw{position:absolute;inset:0;touch-action:none}
 .w-status{min-height:1.6em;margin:10px 0 6px;font-size:16px}
 .w-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .w-info{display:grid;gap:14px;align-content:start}
@@ -273,7 +273,7 @@ table.wl{width:100%;border-collapse:collapse;font-size:16px}
 .mcard p{margin:0;font-size:16px}
 .mcard .onscreen{font-size:14px;color:var(--muted)}
 .mcard .btn{align-self:flex-start;margin-top:auto}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled{opacity:.45;cursor:default}
 .sess-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 .sess-head b{font-size:18px}
 .cat-desc{color:var(--muted);font-size:14px;margin:-2px 0 6px;max-width:72ch}
@@ -775,7 +775,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .btn.sm{min-height:34px;padding:4px 12px}
 .btn.big,.btn.play.big{min-height:48px;padding:10px 26px;font-size:16px;font-weight:700}
 .btn.sel,.btn.playing,.btn.play.playing{background:var(--paper2);border-color:var(--edge)}
-.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn:disabled{opacity:.35;cursor:default}
 .btn.danger{background:var(--red);border-color:var(--red);color:var(--onred)}
 .btn.danger:hover{background:var(--red);border-color:var(--red);opacity:.88}
 .btn.danger-o{color:var(--red);border-color:var(--red);background:none}
@@ -2308,9 +2308,8 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.85,.2,1)}
 .dial[data-lv="2"]{--sky:#FBE9C6;--hill:#DCC795;--cane:#5B7A4C;--sun:#FFCF6B;--dt:#3B2F1E}
 .dial[data-lv="3"]{--sky:#F6BE95;--hill:#CB8763;--cane:#5A4A38;--road:#B88A60;--sun:#F0683C;--dt:#3A1C10}
 .dial[data-lv="4"]{--sky:#561A1E;--hill:#3A1013;--cane:#1E0A0B;--road:#7A3B2B;--sun:#D63A2C;--dt:#FFE9D6}
-.dial-sc{position:relative;height:196px;border-radius:calc(var(--rc) + 8px);overflow:hidden;background:var(--sky);transition:background-color .5s;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.dial-sc{position:relative;height:196px;border-radius:calc(var(--rc) + 8px);overflow:hidden;background:var(--sky);transition:background-color .5s;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
 :root[data-style="cute"] .dial-sc{border-radius:24px}
-.dial.drag .dial-sc{cursor:grabbing}
 .dial-sun{position:absolute;right:11%;top:16px;width:52px;height:52px;border-radius:50%;background:var(--sun);transform:translateY(calc(var(--p)*34px)) scale(calc(1 + var(--p)*.6));transition:background-color .5s,transform .45s var(--ease);display:grid;place-items:center;font-style:normal}
 .dial-sun b{font-size:28px;font-weight:900;line-height:1;color:var(--dt);opacity:0;transition:opacity .3s}
 .dial[data-lv="4"] .dial-sun b{opacity:.92}
@@ -2781,6 +2780,11 @@ html{scroll-padding-bottom:96px}
 :root .modal-box.st-ret>.st-back{display:flex;width:fit-content;margin:0 auto 8px 0;justify-self:start}
 body.pl-go main{visibility:hidden}
 
+/* the mouse pointer (Damjan, 22 Dec 2026): it was a white open hand, lost on our light pages, and it kept changing over plain text.
+   Now: the arrow everywhere, the pointing hand on everything that can be clicked, the text line only in fields. */
+:root{cursor:default}
+select,summary,label:has(input),input:is([type=checkbox],[type=radio],[type=range],[type=file]),a[href],[role=button],button:not(:disabled){cursor:pointer}
+
 /* ===== 1.6.0: the frame around everything you answer, and the results (player.js) ===== */
 :root{--sel:var(--ink);--sel-bg:var(--paper2);--sel-ink:var(--ink)}
 :root[data-style="cute"]{--sel:#E0A526;--sel-bg:#FFF6DC;--sel-ink:#3B2F2A}
@@ -3094,8 +3098,7 @@ body.tut-on{overflow:hidden}
 .it-skip{color:var(--muted)!important}
 @media (hover:hover){.it-bar button:hover{background:var(--track)}}
 
-.it-view{position:relative;z-index:1;flex:1 1 auto;min-height:0;touch-action:pan-y;cursor:grab}
-.it.drag .it-view{cursor:grabbing}
+.it-view{position:relative;z-index:1;flex:1 1 auto;min-height:0;touch-action:pan-y}
 .it-pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:0 24px;will-change:transform,opacity;z-index:3}
 .it-pg[data-k="style"],.it-pg[data-k="app"],.it-pg[data-k="sign"]{pointer-events:none}
 .it-pg>*{pointer-events:auto}
