@@ -3108,7 +3108,8 @@ body.tut-on{overflow:hidden}
 @keyframes itInk{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 .it-py{margin:2px 0 0;font:600 20px/1.3 var(--ui);color:var(--acc);flex:none;animation:fade .5s 2.1s both}
 .it-ps{max-height:270px;margin:auto 0;min-height:70px;flex:1 1 200px}
-.it-pg[data-k="hello"] .it-tx{padding:6px 0 18px}
+.it-pg[data-k="hello"] .it-tx{padding:6px 0 18px}.it-pg[data-k="hello"] .it-tx p{min-height:2.8em}
+.it.quick :is(.it-sk,.it-py,.it-tx){animation:none!important}.it-ind{transition:opacity .25s}.it.calm .it-ind{opacity:0;pointer-events:none}
 .it-pg[data-k="hello"] .it-tx{animation:rise .5s cubic-bezier(.2,.85,.2,1) .15s backwards}
 
 /* the panda: one svg from the first screen to the last */
@@ -3236,7 +3237,7 @@ html.it-vt *,html.it-vt *::before,html.it-vt *::after{transition:none!important}
 .it-ind [aria-current]{color:var(--ink);font-weight:700}
 :root:not([data-style="cute"]) .it-ind i{height:9px;border-radius:0;-webkit-mask:var(--brush) 0 0/100% 100% no-repeat;mask:var(--brush) 0 0/100% 100% no-repeat}
 :root:not([data-style="cute"]) .it-ind u{border-radius:0}
-.it-btns{width:100%;max-width:400px;display:flex;flex-direction:column;gap:2px}
+.it-btns{width:100%;max-width:400px;display:flex;flex-direction:column;gap:8px}
 :root .it-btns .btn{width:100%;justify-content:center;min-height:54px;font-size:18px}
 .it-btns .btn>span{display:inline-flex;align-items:center;gap:12px}
 :root .it-btns .it-goog{background:#fff;color:#1F1F1F;border:1.5px solid #747775;box-shadow:none}
@@ -3244,6 +3245,7 @@ html.it-vt *,html.it-vt *::before,html.it-vt *::after{transition:none!important}
 .it-g{width:22px!important;height:22px!important}
 .it-no{border:0;background:none;color:var(--muted);font:600 16px/1 var(--ui);height:44px;cursor:pointer;border-radius:var(--r)}
 @media (hover:hover){.it-no:hover{color:var(--ink)}}
+.it-no.sec{border:1.5px solid var(--edge);border-radius:var(--rb);color:var(--ink);background:var(--surface);padding:0 18px}
 .it.bye{pointer-events:none}
 .it.synced .it-sync .cl{stroke:var(--ok);transition:stroke .3s}
 
@@ -10014,7 +10016,6 @@ function checkNotes() {
   // a new learner: the full-screen welcome (style, video, app, signing in), and no other window after it
   if (S.intro !== undefined || (!seen && !used)) {
     if (GM.ch && GM.screen === 'challenge') { if (S.intro === undefined) { S.intro = 0; save(); } return; }   // a friend with a challenge link plays first
-    if (SY.tok) return itSave();   // back from Google, where the welcome ended
     return openIntro(+S.intro || 0);
   }
   if (!S.tutSeen) TUT_PENDING = true;
@@ -12730,7 +12731,8 @@ async function syRun() {
     sySetBase(M);
     SY.st.last = Date.now(); if (wrote) SY.st.push = Date.now(); SY.st.dirty = syEq(F, M) ? 0 : 1; sySt();
     syStatus('ok');
-    if (SY.fresh) { SY.fresh = false; toast(wasEmpty && hasProgress() ? 'Signed in. Your progress from your other devices is here.' : 'Signed in. Your progress is now synced.'); }
+    if (IT.on) SY.fresh = false;   // the welcome says it itself
+    else if (SY.fresh) { SY.fresh = false; toast(wasEmpty && hasProgress() ? 'Signed in. Your progress from your other devices is here.' : 'Signed in. Your progress is now synced.'); }
     else if (before !== syJ(F.p) && R && !document.body.classList.contains('sess')) toast('Progress from your other device is here.');
   } catch (e) {
     if (e.net || e.code === 'auth/network-request-failed') { syStatus('offline'); SY.busy = false; return sySchedule(5 * 60000); }
@@ -12935,7 +12937,7 @@ function syPageHtml() {
         <li><b>Your choice:</b> sync is off unless you sign in. Signing out keeps your progress on the device; you can delete the synced copy below at any time.</li><li><a href="privacy.html">How your data is handled</a></li></ul></details>
       ${on ? `<div id="sy-del"><div class="card-actions"><button type="button" class="btn danger-o sm" data-sy="del">Delete my synced data…</button></div></div>` : ''}</div></div>`;
 }
-function syStatus(s) { if (!SY) return; SY.status = s; syRenderStatus(); }
+function syStatus(s) { if (!SY) return; SY.status = s; syRenderStatus(); if (SY.hook) SY.hook(s); }   // hook: the welcome waits for the answer (intro.js)
 function syRenderStatus() {
   const a = $('#sy-st'); if (a) a.textContent = syLine();
   const b = $('#sy-short'); if (b) b.textContent = syShort();
@@ -12967,7 +12969,7 @@ window.addEventListener('offline', () => { if (SY.st.on) syStatus('offline'); })
 setTimeout(() => {
   syRenderStatus();
   if (SY.tok) { syToken(); return; }
-  if (SY.msg) toast(SY.msg);
+  if (SY.msg && !IT.on) toast(SY.msg);
   if (SY.st.on) syFb().catch(() => syStatus('offline'));
 }, 600);
 
@@ -13858,7 +13860,7 @@ window.addEventListener('keydown', e => {
    Two things stay on the screen the whole time and never cut: the device in the middle (its screen shows the app, the video, the home screen)
    and the panda (it sits on the device, makes room for the video, becomes the app icon, and at the end jumps onto the Learn page).
    It lives in #modal, so everything that waits for a closed window waits for it too. S.intro = the step to go on from (this device only). */
-const IT = { on: false, el: null, view: null, steps: [], p: 0, v: 0, to: 0, at: -1, raf: 0, t: 0, poses: [], drag: null, kind: 'ph', vid: null, vidOf: '', busy: false, inst: false, end: false };
+const IT = { on: false, el: null, view: null, steps: [], p: 0, v: 0, to: 0, at: -1, raf: 0, t: 0, poses: [], drag: null, kind: 'ph', vid: null, vidOf: '',  inst: false, end: false, st: '' };
 const IT_DEV = { ph: { w: 300, h: 620 }, pc: { w: 720, h: 450 } }, IT_PAD = 40, IT_PD = 160;
 const IT_PART = { style: 'Style', tour: 'Video', app: 'App' };
 const IT_G = '<svg class="it-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
@@ -13929,16 +13931,19 @@ const IT_PG = {
 function openIntro(at = 0) {
   const m = $('#modal'); m.classList.remove('sheet', 'st-full'); m.classList.add('intro');
   IT.steps = ['hello', 'style', 'tour', ...(isStandalone() ? [] : ['app']), 'sign'];
-  IT.p = IT.to = Math.max(0, Math.min(IT.steps.length - 1, at)); IT.v = 0; IT.at = -1; IT.on = true; IT.end = false; IT.busy = false;
-  const parts = IT.steps.slice(1, -1);
+  const was = syOn() && !SY.tok; if (was) IT.steps.pop();
+  IT.p = IT.to = Math.max(0, Math.min(IT.steps.length - 1, at)); IT.v = 0; IT.at = -1; IT.on = true; IT.end = false; IT.st = ''; IT.sub = undefined; SY.hook = itHook;
+  const parts = IT.steps.filter(k => IT_PART[k]);
   m.innerHTML = `<div class="it" role="dialog" aria-modal="true" aria-label="Welcome to Panda Chinese">
     <div class="it-bar"><button type="button" class="it-bk" data-itback aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="it-skip" data-itskip>Skip</button></div>
-    <div class="it-view"><i class="it-sun" aria-hidden="true"></i>${IT.steps.map(k => `<section class="it-pg" data-k="${k}">${IT_PG[k]()}</section>`).join('')}<div class="it-dev"></div><div class="it-tv" id="it-vid"></div><div class="it-pd" aria-hidden="true"><div>${pandaSvg('yay')}</div></div></div>
+    <div class="it-view"><i class="it-sun" aria-hidden="true"></i>${[...IT.steps, ...(was ? ['sign'] : [])].map(k => `<section class="it-pg" data-k="${k}">${IT_PG[k]()}</section>`).join('')}<div class="it-dev"></div><div class="it-tv" id="it-vid"></div><div class="it-pd" aria-hidden="true"><div>${pandaSvg('yay')}</div></div></div>
     <div class="it-foot"><nav class="it-ind" aria-label="${parts.length} steps">${parts.map((k, i) => `<button type="button" data-itgo="${i + 1}"><i><u></u></i><span>${IT_PART[k]}</span></button>`).join('')}</nav>
       <div class="it-btns"><button type="button" class="btn primary big" id="it-go" data-itnext></button><button type="button" class="it-no" id="it-no" data-itno></button></div></div></div>`;
   IT.el = $('.it', m); IT.view = $('.it-view', m); IT.kind = '';
   m.hidden = false; document.body.classList.add('modal-open');
+  if (was) { const e = itPage('sign'); e.style.visibility = 'hidden'; e.inert = true; }
   itDrag(); itLayout(); itSettle();
+  if (SY.tok || (was && IT.at === 0)) { IT.el.classList.add('quick'); itState('busy'); } else if (SY.msg && itAsks()) itSay(SY.msg);   // back from Google
   IT.ro = new ResizeObserver(() => { if (IT.on) itLayout(); }); IT.ro.observe(IT.view);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (IT.on) itLayout(); });
 }
@@ -14008,6 +14013,7 @@ function itDraw() {
 
 /* ----- the spring: it can be caught at any moment and goes on with the speed of the finger ----- */
 function itGo(i, v) {
+  if (!IT.on || IT.end || (itAsks() && (IT.st === 'busy' || IT.st === 'back'))) i = IT.to;   // waiting for the account: the page stays
   if (!IT.on || IT.end) return;
   IT.to = Math.max(0, Math.min(IT.steps.length - 1, i)); if (v !== undefined) IT.v = v;
   if (itStep(IT.to) === 'tour') itPlay();   // straight from the tap, so that the sound may start
@@ -14045,9 +14051,12 @@ function itSettle() {
 function itFoot(now) {
   const k = itStep(IT.at), go = $('#it-go'), no = $('#it-no'); if (!go) return;
   const inst = k === 'app' && PWA.prompt && !IT.inst;
-  const a = k === 'hello' ? 'Get started' : k === 'sign' ? (IT.busy ? 'Signing in…' : IT_G + 'Continue with Google') : inst ? 'Install the app' : 'Continue';
-  const b = k === 'hello' ? 'I already have an account' : k === 'sign' || inst ? 'Not now' : '';
-  go.classList.toggle('it-goog', k === 'sign'); go.disabled = k === 'sign' && IT.busy;
+  const last = IT.at === IT.steps.length - 1, st = itAsks() ? IT.st : '', ST = { busy: [SY.status === 'syncing' ? 'Getting your progress…' : 'Signing in…', ''], back: ['Signed in', ''], retry: ['Try again', 'Go to the app'], empty: ['Start fresh', 'Use another account'] }[st];
+  let a = k === 'hello' ? 'Get started' : k === 'sign' ? IT_G + 'Continue with Google' : inst ? 'Install the app' : last ? 'Start learning' : 'Continue';
+  let b = k === 'hello' ? 'I already have an account' : k === 'sign' || inst ? 'Not now' : '';
+  if (ST) [a, b] = ST;
+  IT.el.classList.toggle('calm', st === 'busy' || st === 'back');   // the three parts are not for someone who is coming back
+  go.classList.toggle('it-goog', k === 'sign' && !ST); go.disabled = st === 'busy' || st === 'back'; no.classList.toggle('sec', itAsks() && !!b && b !== 'Not now');
   if (go.innerHTML !== a) { go.innerHTML = `<span>${a}</span>`; if (!now && !uiStill()) go.firstChild.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: UI_EASE }); }
   no.textContent = b; no.style.visibility = b ? 'visible' : 'hidden';
   $('[data-itback]', IT.el).classList.toggle('off', IT.at === 0); $('[data-itskip]', IT.el).classList.toggle('off', k === 'hello' || k === 'sign');
@@ -14059,7 +14068,7 @@ function itDrag() {
   const v = IT.view;
   ['touchstart', 'touchmove'].forEach(t => v.addEventListener(t, e => e.stopPropagation(), { passive: true }));
   v.addEventListener('pointerdown', e => {
-    if (IT.end || (e.pointerType === 'mouse' && e.button) || e.target.closest('input, .seg, [data-nodrag]')) return;
+    if (IT.end || IT.st === 'busy' || IT.st === 'back' || (e.pointerType === 'mouse' && e.button) || e.target.closest('input, .seg, [data-nodrag]')) return;
     IT.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, p: IT.p, lx: e.clientX, lt: e.timeStamp, v: 0 };
   });
   v.addEventListener('pointermove', e => {
@@ -14126,7 +14135,7 @@ function itVidEnd() { if (IT.vid && IT.vid.destroy) IT.vid.destroy(); IT.vid = n
 
 /* ----- installing ----- */
 function itInstall() {
-  const p = PWA.prompt; if (!p) return itGo(IT.at + 1);
+  const p = PWA.prompt; if (!p) return itNext();
   p.prompt(); p.userChoice.then(c => { PWA.prompt = null; if (c && c.outcome === 'accepted') itInstalled(); else if (IT.on) { itFoot(); $('#it-app').innerHTML = itAppCtl(); itLayout(); } }).catch(() => {});
 }
 function itInstalled() {
@@ -14138,19 +14147,53 @@ function itInstalled() {
 window.addEventListener('beforeinstallprompt', () => { if (IT.on) { const a = $('#it-app'); if (a) { a.innerHTML = itAppCtl(); itLayout(); } itFoot(); } });
 window.addEventListener('appinstalled', itInstalled);
 
-/* ----- signing in ----- */
-function itSign() {
-  if (IT.busy) return; const msg = t => { const e = $('#it-msg'); if (e) e.textContent = t; };
-  if (navigator.onLine === false) return msg('You’re offline. You can sign in later on the Learn page.');
-  if (!SY.fb && !syDirect()) return syGoogle(false);   // not loaded yet: a window opened after the wait would be blocked, so go to Google directly
-  IT.busy = true; msg(''); itFoot(true);
-  sySignIn().then(() => {
-    IT.busy = false; if (!IT.on) return;
-    if (!SY.user) { itFoot(true); return msg(SY.msg || ''); }
-    IT.el.classList.add('synced'); sfx('star'); itHop(); $('#it-go').innerHTML = '<span>Signed in</span>'; $('#it-go').disabled = true; $('#it-no').style.visibility = 'hidden';
-    setTimeout(itEnd, 1100);
-  });
+/* ----- signing in: from the last step, or from the first screen on a new device of someone who has an account -----
+   Then the welcome waits for the first answer of the sync. An account that has been through a welcome (seenVersion comes with
+   the synced copy) gets "Welcome back" and goes straight to Learn, in its own style. Until that answer nothing is saved here
+   that could beat the account. IT.st: '' | 'busy' | 'retry' (signed in, nothing loaded) | 'empty' (a new account) | 'back'. */
+function itSay(p, h) {   // on the first screen the words change in place, so nothing moves
+  const k = itStep(IT.at), g = itPage(k), m = $('#it-msg'), t = $('.it-tx p', g);
+  if (h) $('h1', g).innerHTML = h;
+  if (k === 'sign' && !h) { if (m) m.textContent = p; return; }
+  if (IT.sub === undefined) IT.sub = t.innerHTML;
+  if (p) t.textContent = p; else t.innerHTML = IT.sub;
 }
+const itState = (st, p = '') => { IT.st = st; clearTimeout(IT.waitT); if (st === 'busy' && !(IT.pop && SY.status === 'signing')) IT.waitT = setTimeout(() => itState('retry', IT_RETRY), 15000); itSay(p); itFoot(); };
+const IT_RETRY = 'Your progress couldn’t be loaded yet. Check your internet.';
+const itAsks = () => ['hello', 'sign'].includes(itStep(IT.at));   // the pages where signing in is on show
+function itHook(s) {
+  if (!IT.on || IT.end || IT.st === 'back') return;
+  if (s === 'ask') { itSave(); itVidEnd(); cancelAnimationFrame(IT.raf); IT.ro.disconnect(); IT.on = false; $('#modal').classList.remove('intro'); return; }   // sync.js asks whose progress this is
+  if (s === 'ok' && S.seenVersion) return itWelcomeBack();
+  if (!itAsks()) { if (s === 'ok') itNoSign(); return; }
+  if (s === 'signing' || s === 'syncing') return itState('busy');
+  if (s === 'off') return itState('', SY.msg || '');
+  if (s !== 'ok') return itState('retry', IT_RETRY);
+  if (itStep(IT.at) === 'hello') { itNoSign(); return itState('empty', `No progress in ${SY.st.email || 'this account'} yet.`); }
+  IT.st = 'back'; clearTimeout(IT.waitT); IT.el.classList.add('synced'); sfx('star'); itHop(); itFoot(); setTimeout(itEnd, 1100);
+}
+function itWelcomeBack() {
+  IT.st = 'back'; clearTimeout(IT.waitT); cancelAnimationFrame(IT.raf);
+  if (!itAsks()) return itEnd();
+  IT.p = IT.to = IT.at; IT.v = 0; itDraw(); itFoot();
+  itSay('Your levels, words and style are here.', userName() ? `Welcome back,<br>${esc(userName())}!` : 'Welcome back<br>to Panda Chinese!');
+  IT.el.classList.add('synced'); setMood($('.it-pd svg', IT.el), 'yay:spark'); sfx('star'); buzz([10, 40, 16]); itHop(); setTimeout(itEnd, 1700);
+}
+// signed in already: the last step is not needed any more
+function itNoSign() { const i = itIdx('sign'); if (i < 0 || IT.at === i || IT.to === i) return; IT.steps.splice(i, 1); const e = itPage('sign'); e.style.visibility = 'hidden'; e.inert = true; itLayout(); itFoot(); }
+function itSign() {
+  if (IT.st === 'busy' || IT.st === 'back') return;
+  if (navigator.onLine === false) return itSay('You’re offline. You can sign in later on the Learn page.');
+  SY.msg = ''; itSay('');
+  if (!SY.fb && !syDirect()) return syGoogle(false);   // not loaded yet: a window opened after the wait would be blocked, so go to Google directly
+  IT.pop = true; sySignIn().then(() => { IT.pop = false; });   // Google's window may stay open as long as it takes
+}
+function itRetry() {
+  if (navigator.onLine === false) return itSay('You’re still offline. Your progress comes as soon as there is internet.');
+  if (!SY.user && !syOn()) { itState(''); return itSign(); }
+  itState('busy'); if (SY.user) syRun(); else syFb().catch(() => syStatus('offline'));
+}
+const itOther = () => sySignOut().then(() => { itState(''); syGoogle(false); });   // the wrong account was picked
 
 /* ----- the end: the panda jumps onto the Learn page ----- */
 function itSave() {
@@ -14160,35 +14203,37 @@ function itSave() {
   save();
 }
 function itEnd() {
-  if (IT.end || !IT.on) return; IT.end = true; cancelAnimationFrame(IT.raf); if (IT.ro) IT.ro.disconnect();
+  if (IT.end || !IT.on) return; IT.end = true; SY.hook = null; clearTimeout(IT.waitT); cancelAnimationFrame(IT.raf); if (IT.ro) IT.ro.disconnect();
   itSave(); itVidEnd(); sfx('done'); setMood($('.it-pd svg', IT.el), 'happy'); document.body.classList.remove('modal-open');
   const el = IT.el, done = () => { IT.on = false; IT.el = IT.view = null; closeModal(); $('#modal').classList.remove('intro'); };
   $('.app').style.visibility = ''; go(); window.scrollTo(0, 0);
   const home = $('#lp-hero .hero-pds'), r = home && home.getBoundingClientRect();
   if (uiStill()) return done();
   const pd = $('.it-pd', el), o = IT.view.getBoundingClientRect(), fade = { duration: 260, easing: 'ease-out', fill: 'both' };
-  el.classList.add('bye'); [$('.it-foot', el), $('.it-bar', el), itPage('sign'), $('.it-dev', el), $('.it-sun', el)].forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], fade));
+  el.classList.add('bye'); [$('.it-foot', el), $('.it-bar', el), itPage(itStep(IT.at)), $('.it-dev', el), $('.it-sun', el)].forEach(x => x.animate([{ opacity: getComputedStyle(x).opacity }, { opacity: 0 }], fade));
   el.animate([{ backgroundColor: getComputedStyle(el).backgroundColor }, { backgroundColor: 'transparent' }], { duration: 420, delay: 120, easing: 'ease-out', fill: 'both' });
   $('#modal').animate([{ backgroundColor: 'transparent' }, { backgroundColor: 'transparent' }], { duration: 900, fill: 'both' });
   if (!r || r.width < 8 || r.bottom < 0 || r.top > innerHeight) { pd.animate([{ opacity: 1 }, { opacity: 0 }], fade); setTimeout(done, 560); return; }
-  const a = IT.poses[IT.poses.length - 1].pd, tr = (x, y, s) => `translate3d(${x}px,${y}px,0) scale(${s})`, X = r.left - o.left, Y = r.top - o.top, s1 = r.width / IT_PD;
+  const a = IT.poses[IT.at].pd, tr = (x, y, s) => `translate3d(${x}px,${y}px,0) scale(${s})`, X = r.left - o.left, Y = r.top - o.top, s1 = r.width / IT_PD;
   home.style.visibility = 'hidden';
   pd.animate([{ transform: tr(a.x, a.y, a.s) }, { transform: tr(a.x, a.y - 46, a.s), offset: .3, easing: 'cubic-bezier(.45,0,.35,1)' }, { transform: tr(X, Y, s1) }], { duration: 720, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' }).onfinish = () => { home.style.visibility = ''; done(); };
 }
 
 /* ----- buttons, keys, the back button ----- */
-const itBack = () => { if (IT.at <= 0) return false; IT.focus = false; itGo(Math.round(IT.to) - 1); return true; };
+const itNext = () => IT.at === IT.steps.length - 1 ? itEnd() : itGo(IT.at + 1);
+const itBack = () => { if (IT.st === 'busy' || IT.st === 'back') return IT.at > 0; if (IT.at <= 0) return false; IT.focus = false; itGo(Math.round(IT.to) - 1); return true; };
 document.addEventListener('click', e => {
   if (!IT.on || IT.end || !IT.el.contains(e.target)) return;
   if (IT.noTap && performance.now() - IT.noTap < 60) { e.preventDefault(); e.stopPropagation(); return; }
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset, k = itStep(IT.at), kb = e.detail === 0;   // from the keyboard: the focus goes to the new title
   IT.focus = kb;
+  const st = itAsks() ? IT.st : '';
   if (d.itstyle || d.ittheme) return itLook(t);
   if (d.itback !== undefined) return itBack();
-  if (d.itskip !== undefined) return itGo(itIdx('sign'));
+  if (d.itskip !== undefined) return itIdx('sign') < 0 ? itEnd() : itGo(itIdx('sign'));
   if (d.itgo) return itGo(+d.itgo);
-  if (d.itno !== undefined) return k === 'hello' ? itGo(itIdx('sign')) : k === 'sign' ? itEnd() : itGo(IT.at + 1);
-  if (d.itnext !== undefined) return k === 'sign' ? itSign() : k === 'app' && PWA.prompt && !IT.inst ? itInstall() : itGo(IT.at + 1);
+  if (d.itno !== undefined) return st === 'retry' ? itEnd() : st === 'empty' ? itOther() : k === 'hello' ? itSign() : itNext();
+  if (d.itnext !== undefined) return st === 'retry' ? itRetry() : k === 'sign' ? itSign() : k === 'app' && PWA.prompt && !IT.inst ? itInstall() : itNext();
 });
 document.addEventListener('keydown', e => {
   if (!IT.on || IT.end) return;
