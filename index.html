@@ -5693,12 +5693,43 @@ function renderVoice() {
   const dv = $('#dev-voice'); if (dv) dv.hidden = recOn();
   n.innerHTML = `${esc(short)} <button type="button" class="link" data-voicemore>Details</button><span id="voice-more" hidden> ${esc(voiceNote())}</span>`;
 }
-function recCtx() {
-  if (!REC.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { REC.ctx = new AC(); } catch (e) { return null; } }
-  if (REC.ctx.state === 'suspended') { try { REC.ctx.resume(); } catch (e) { /* ignore */ } }
-  return REC.ctx;
+/* ----- audio after a pause: while the app is in the background a phone can take the sound away. Then the context is "interrupted" (iPhone),
+   doesn't answer resume(), or says "running" while its clock stands still. acWake asks for the sound back (H = REC or SFX); acLive makes sure
+   that the clock really runs, and opens a new context if it doesn't. ----- */
+function acWake(H) {
+  if (H.ctx && (H.dead || H.ctx.state === 'closed')) {
+    const old = H.ctx; H.ctx = null; if (old.state !== 'closed') { try { old.close().catch(() => {}); } catch (e) { /* ignore */ } }
+    if (H.bufs) Object.keys(H.bufs).forEach(f => { if (!H.bufs[f].ok) delete H.bufs[f]; });   // these were waiting for the old one
+  }
+  if (!H.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { H.ctx = new AC(); } catch (e) { return null; } H.dead = false; H.check = true; }
+  if (H.ctx.state !== 'running') { H.check = true; try { const p = H.ctx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ } }
+  return H.ctx;
 }
-document.addEventListener('pointerdown', () => { if (recOn()) recCtx(); }, true);
+function acRuns(H, ms) {
+  const c = H.ctx, t0 = c.currentTime, end = Date.now() + ms;
+  return new Promise(res => {
+    const look = () => {
+      if (H.ctx !== c) return res(false);
+      if (c.state === 'running' && c.currentTime > t0) { H.check = false; return res(true); }
+      if (Date.now() > end) { H.dead = true; return res(false); }
+      setTimeout(look, 20);
+    };
+    look();
+  });
+}
+async function acLive(H) {
+  for (let k = 0; k < 2; k++) {
+    if (!acWake(H)) return false;
+    if (!H.check || await acRuns(H, 700)) return true;
+  }
+  return false;
+}
+const recCtx = () => acWake(REC);
+// a phone gives the sound back only during a tap or a key
+['pointerdown', 'pointerup', 'click', 'keydown'].forEach(n => document.addEventListener(n, () => { if (recOn()) recCtx(); if (SFX.ctx) acWake(SFX); }, true));
+const acBack = () => { if (!document.hidden) [REC, SFX].forEach(H => { if (H.ctx) { H.check = true; acWake(H); acRuns(H, 1000); } }); };
+document.addEventListener('visibilitychange', acBack);
+window.addEventListener('pageshow', e => { if (e.persisted) acBack(); });
 // A dialogue line has its own clip, spoken in the voice of its character (key: "spk:<name>|<text>").
 function recClip(text, spk) {
   const r = voiceRate(), sp = r <= 0.7 ? 's' : r < 1 ? 'm' : 'n', t = String(text).trim(), k = fnv(t), cl = REC.idx.clips;
@@ -5711,14 +5742,14 @@ function recClip(text, spk) {
 function recBuf(file) {
   if (!REC.bufs[file]) {
     // a failure says why: 'net' (it didn't arrive) or 'play' (it arrived but can't be played)
-    REC.bufs[file] = fetch('audio/' + file).then(r => r.ok ? r.arrayBuffer() : Promise.reject('net'), () => Promise.reject('net'))
-      .then(a => new Promise((ok, no) => { const pr = REC.ctx.decodeAudioData(a, ok, () => no('play')); if (pr && pr.catch) pr.catch(() => {}); }))
+    const p = REC.bufs[file] = fetch('audio/' + file).then(r => r.ok ? r.arrayBuffer() : Promise.reject('net'), () => Promise.reject('net'))
+      .then(a => new Promise((ok, no) => { const c = REC.ctx, pr = c.decodeAudioData(a, ok, () => no(c === REC.ctx ? 'play' : 'net')); if (pr && pr.catch) pr.catch(() => {}); }))
       .catch(why => {
         // a broken file saved for offline use: remove it, so it is downloaded again next time
         if (why !== 'net' && window.caches) caches.open('pc-audio-1').then(c => c.delete(new URL('audio/' + file, location.href).href)).catch(() => {});
         return Promise.reject(why === 'net' ? 'net' : 'play');
       });
-    REC.bufs[file].catch(() => { delete REC.bufs[file]; });
+    p.then(() => { p.ok = true; }, () => { if (REC.bufs[file] === p) delete REC.bufs[file]; });
   }
   return REC.bufs[file];
 }
@@ -5726,8 +5757,12 @@ function ttsOne(text, done) {
   if (!hasSpeech) { toast('Speech isn’t available in this browser.'); return done(); }
   const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN';
   const v = zhVoice(); if (v) u.voice = v;
+  let on = false; u.onstart = () => { on = true; };
   u.rate = voiceRate(); u.onend = () => done(); u.onerror = () => done();
+  if (speechSynthesis.paused) speechSynthesis.resume();   // a phone can leave it paused after a break
   speechSynthesis.speak(u);
+  // it never began (the phone doesn't answer): don't wait for ever, or the next tap would only "stop" it
+  setTimeout(() => { if (!on && !speechSynthesis.speaking) done(); }, 6000);
 }
 // Plays one text: the recorded clip when there is one, otherwise the device's voice. Resolves when it ends.
 function sayOne(text, tok, spk) {
@@ -5740,16 +5775,31 @@ function sayOne(text, tok, spk) {
       return ttsOne(text, done);
     }
     // a slow connection: after 4 s the device's voice speaks; the recording keeps loading for next time
-    let late = false;
+    let late = false, t = 0;
     const fallback = why => { voiceWarn(why === 'play' ? 'play' : 'weak', why === 'play' ? 'cannot play ' + c.file : ''); if (tok === seqTok) ttsOne(text, done); else done(); };
-    const t = setTimeout(() => { late = true; fallback(); }, 4000);
-    recBuf(c.file).then(buf => {
-      clearTimeout(t); if (late) return;
+    const device = () => { if (tok === seqTok) ttsOne(text, done); else done(); };
+    const play = again => acLive(REC).then(live => {
       if (tok !== seqTok) return done();
-      const s = REC.ctx.createBufferSource(); s.buffer = buf; s.playbackRate.value = c.rate; s.connect(REC.ctx.destination);
-      s.onended = () => { if (REC.src === s) REC.src = null; done(); };
-      REC.src = s; const z = Math.min(buf.duration, c.z); s.start(0, c.a, Math.max(0.05, z - c.a));
+      if (!live) return device();   // the phone gives no sound without a tap: the next tap opens it again
+      t = setTimeout(() => { late = true; fallback(); }, 4000);
+      return recBuf(c.file).then(buf => {
+        clearTimeout(t); if (late) return;
+        if (tok !== seqTok) return done();
+        const x = REC.ctx, s = x.createBufferSource(); s.buffer = buf; s.playbackRate.value = c.rate; s.connect(x.destination);
+        const z = Math.min(buf.duration, c.z), len = Math.max(0.05, z - c.a), t0 = x.currentTime;
+        let over = false; const end = () => { over = true; clearTimeout(w1); clearTimeout(w2); if (REC.src === s) REC.src = null; };
+        s.onended = () => { if (!over) { end(); done(); } };
+        // the clock stands still: once more with a new context, then the device's voice
+        const w1 = setTimeout(() => {
+          if (over || x.currentTime > t0) return;
+          end(); try { s.stop(); } catch (e) { /* ignore */ } REC.dead = true;
+          if (tok !== seqTok) done(); else if (again) play(false); else device();
+        }, 600);
+        const w2 = setTimeout(() => { if (!over) { end(); REC.check = true; done(); } }, len * 1000 + 2500);   // stopped half way
+        REC.src = s; s.start(0, c.a, len);
+      });
     }).catch(why => { clearTimeout(t); if (!late) fallback(why === 'net' ? 'net' : 'play'); });
+    play(true);
   });
 }
 function stopAudio() {
@@ -5781,9 +5831,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopA
 const sfxOn = () => !(S.settings && S.settings.sfx === false);
 const SFX = { ctx: null, noise: null, rate: 1 };
 function sfxCtx() {
-  if (!SFX.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; SFX.ctx = new AC(); }
-  if (SFX.ctx.state === 'suspended') SFX.ctx.resume().catch(() => {});
-  return SFX.ctx;
+  return acWake(SFX);
 }
 function sfxTone(c, t, f1, f2, dur, type = 'sine', vol = 0.1) {
   if (isCute()) { type = 'sine'; vol *= 0.8; }   // Cute bamboo: softer, rounder sounds
