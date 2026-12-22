@@ -884,10 +884,10 @@ details.howto>summary,details.more>summary,.ln-ctx>summary,.msg-more summary,.pa
 .t-top{position:sticky;top:0;z-index:4;background:var(--paper);padding-top:8px}
 .actions,.mk-bar{bottom:var(--bot);border-top:2px solid var(--rule)}
 .modal{background:var(--dim);animation:fade .2s}
-.modal-box{background:var(--paper);border:2px solid var(--rule);animation:rise .25s cubic-bezier(.2,.7,.2,1)}
+.modal-box{background:var(--paper);border:2px solid var(--rule);animation:rise .25s cubic-bezier(.2,.85,.2,1)}
 .modal.sheet{align-items:end}
 .modal.sheet .qs-box{max-width:480px}
-@media (max-width:760px){.modal.sheet{padding:0}.modal.sheet .modal-box{border-radius:14px 14px 0 0;border-width:2px 0 0;max-width:none;animation:up .32s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(18px + var(--safe-b))}}
+@media (max-width:760px){.modal.sheet{padding:0}.modal.sheet .modal-box{border-radius:14px 14px 0 0;border-width:2px 0 0;max-width:none;animation:up .32s cubic-bezier(.2,.85,.2,1);padding-bottom:calc(18px + var(--safe-b))}}
 #toast{background:var(--ink);color:var(--paper);bottom:calc(var(--bot) + var(--safe-b) + 18px);border-radius:var(--r);font-weight:600}
 .qs-row{min-height:48px;border-bottom:1px solid var(--line)}
 /* switches (1.1.0): the whole track always shows, off is a grey track with the knob left and ✕, on is the style colour with the knob right and ✓ */
@@ -983,7 +983,7 @@ body.sess footer,body.lesson footer{display:none}
 .ico[hidden]{display:none}
 .col{flex:1;min-width:0;display:flex;flex-direction:column}
 main{width:100%;max-width:1180px;margin:0 auto;padding:28px 40px 40px;flex:1}
-main.enter{animation:rise .38s cubic-bezier(.2,.7,.2,1)}
+main.enter{animation:rise .28s cubic-bezier(.2,.85,.2,1)}
 .tabbar,.mtop{display:none}
 .streak{display:inline-flex;align-items:baseline;gap:6px;border:0;background:none;color:var(--ink);cursor:pointer;padding:4px 2px;white-space:nowrap}
 .streak b{font:900 26px/1 var(--hz)}
@@ -1129,7 +1129,7 @@ select option:disabled{color:var(--muted)}
 body.lesson{overflow:hidden}
 body.lesson .side,body.lesson .tabbar,body.lesson .mtop{display:none}
 body.lesson main{position:fixed;inset:0;max-width:none;margin:0;padding:env(safe-area-inset-top,0px) 0 0;background:var(--paper);z-index:20;display:flex;flex-direction:column;animation:none}
-body.lesson main.enter-l{animation:up .4s cubic-bezier(.2,.8,.2,1)}
+body.lesson main.enter-l{animation:up .3s cubic-bezier(.2,.85,.2,1)}
 .ln-top{padding:16px 22px 10px;display:flex;align-items:center;gap:16px;width:100%;max-width:1084px;margin:0 auto;flex:none}
 .ln-x{width:44px;height:44px;border-radius:var(--r);border:1.5px solid var(--edge);background:none;display:grid;place-items:center;flex:none;color:var(--ink);cursor:pointer;padding:0}
 .ln-x:hover{background:var(--paper2)}
@@ -1464,8 +1464,8 @@ svg.panda.pd-love{animation:pd-love .7s ease-out}
 /* page changes slide a little, in the direction of the tab */
 @keyframes slideR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes slideL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
-main.enter.from-r{animation:slideR .26s cubic-bezier(.2,.7,.2,1)}
-main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
+main.enter.from-r{animation:slideR .26s cubic-bezier(.2,.85,.2,1)}
+main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.85,.2,1)}
 
 /* ===== B2: My mistakes, search, diploma, practice sheets ===== */
 .mis-hero .hero-tx{gap:8px}
@@ -1612,8 +1612,8 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
 /* ----- fixes (18 Nov) ----- */
 /* Settings: between Settings and a category only the content slides in (the window stays: no flash of the app behind it) */
 .modal .modal-box.st-nav{animation:none!important}
-.st-nav.st-fwd>:not(.modal-x){animation:stF .2s cubic-bezier(.2,.7,.2,1)}
-.st-nav.st-bk>:not(.modal-x){animation:stB .2s cubic-bezier(.2,.7,.2,1)}
+.st-nav.st-fwd>:not(.modal-x){animation:stF .2s cubic-bezier(.2,.85,.2,1)}
+.st-nav.st-bk>:not(.modal-x){animation:stB .2s cubic-bezier(.2,.85,.2,1)}
 @keyframes stF{from{opacity:0;transform:translateX(18px)}}
 @keyframes stB{from{opacity:0;transform:translateX(-18px)}}
 @media (prefers-reduced-motion:reduce){.st-nav>*{animation:none!important}}
@@ -2671,6 +2671,154 @@ main.enter.from-l{animation:slideL .26s cubic-bezier(.2,.7,.2,1)}
   :root:root .w-info .seg button{min-width:0;width:100%}
 }
 
+/* ===================== second pass (22 Dec): one movement, one line of choices, fewer words ===================== */
+:root{--ease-out:cubic-bezier(.2,.85,.2,1);--t1:.14s;--t2:.22s;--t3:.3s}
+
+/* ----- grow.js: the shell that grows out of the button ----- */
+.gr-sh{position:fixed;left:0;top:0;box-sizing:border-box;pointer-events:none;display:block;z-index:auto;margin:0!important;grid-area:auto}
+:root .gr-in{background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;overflow:hidden!important}
+:root .gr-in>.sheet-grip,:root .gr-in::before{opacity:0}
+:root .gr-out{pointer-events:none!important}
+:root .gr-out,:root .gr-out *{animation:none}
+
+/* ----- unit menus: a card over the button on phones, a list under it on computers ----- */
+.um-hd{display:none}
+@media (max-width:760px){
+  :root .um.open::before{background:transparent;animation:none}
+  :root .um .um-menu,:root .hbar .um .um-menu{left:12px;right:12px;top:var(--um-y,20vh);bottom:auto;max-height:min(76vh,640px);padding:6px 8px 10px;border-radius:24px;border:1.5px solid var(--line);box-shadow:0 18px 50px rgba(40,25,10,.22),0 2px 8px rgba(40,25,10,.08)}
+  :root .um.open .um-menu{animation:none}
+  :root .um-menu::before{display:none}
+  .um-hd{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;font-weight:700;font-size:17px;cursor:pointer}
+  .um-hd svg{width:15px;height:15px;transform:rotate(180deg);color:var(--muted)}
+}
+
+/* ----- one line that says what is chosen, and opens into a card ----- */
+.pk{position:relative;height:58px;margin:12px 0 18px;max-width:760px}
+.pk-c{position:absolute;left:0;right:0;top:0;height:58px;overflow:hidden;background:var(--surface);border:1.5px solid var(--line);border-radius:calc(var(--rc) + 6px);transition:box-shadow .2s}
+:root[data-style="cute"] .pk-c{background:var(--card);border-width:2px;border-radius:24px}
+.pk.open{z-index:30}
+.pk.open .pk-c{height:auto;box-shadow:0 18px 50px rgba(40,25,10,.2),0 2px 8px rgba(40,25,10,.07)}
+.pk-h{display:flex;align-items:center;gap:10px;width:100%;height:54px;padding:0 18px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pk-s{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;white-space:nowrap;overflow:hidden}
+.pk-s b{font-size:17px;font-weight:700;flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+:root[data-style="cute"] .pk-s b{font-weight:800}
+.pk-s small{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.pk-h svg{width:18px;height:18px;flex:none;color:var(--muted);transition:transform var(--t2) var(--ease-out)}
+.pk.open .pk-h svg{transform:rotate(180deg)}
+.pk-b{visibility:hidden;padding:0 18px 16px}
+.pk.open .pk-b,.pk.mv .pk-b{visibility:visible}
+:root .pk-b .frow{margin:0;padding:12px 0;gap:8px;border-top:1px solid var(--line)}
+:root .pk-b .flabel{flex:0 0 100%;min-width:0;font-size:15px;font-weight:600;color:var(--muted)}
+:root .pk-b .frow .flabel+.seg{display:flex;width:100%}
+:root .pk-b .pk-ok{width:100%;justify-content:center;margin:6px 0 0;min-height:50px}
+@media (min-width:761px){:root .pk-b .flabel{flex:0 0 5.5em}:root .pk-b .frow .flabel+.seg{width:auto}:root .pk-b .pk-ok{width:auto;min-width:140px}}
+@media (hover:hover){.pk-h:hover svg{color:var(--ink)}}
+
+/* ----- the same rows on computers as on phones, two next to each other ----- */
+@media (min-width:721px){
+  .mc-tx{display:block;flex:1;min-width:0}
+  .mc-ic{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:var(--pri-soft,var(--paper2));color:var(--pri-ink,var(--ink));font-size:25px}
+  :root .menu-grid:has(.mc-r){grid-template-columns:1fr 1fr;gap:12px}
+  :root .mcard.mc-r{flex-direction:row;align-items:center;gap:16px;min-height:84px;padding:14px 16px!important;margin:0!important;border:1.5px solid var(--line-2)!important;border-radius:calc(var(--rc) + 4px)!important;background:var(--surface);cursor:pointer;transition:border-color .16s,transform .16s var(--ease)}
+  :root[data-style="cute"] .mcard.mc-r{border:2px solid var(--line)!important;border-radius:22px!important;background:var(--card)}
+  .mc-r h2{line-height:1.25}
+  .mc-r p{font-size:15px;color:var(--muted);line-height:1.4}
+  .mc-dk{display:none}
+  :root .mc-r details.more{display:none}
+  :root .mcard.mc-r .btn{width:34px;height:34px;min-height:0;margin:0;padding:0;align-self:center;flex:none;border:0;background:none;box-shadow:none;font-size:0;color:var(--muted);justify-content:center}
+  :root .mcard.mc-r .btn::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transition:transform .16s var(--ease)}
+}
+@media (hover:hover) and (min-width:721px){:root .mcard.mc-r:hover{border-color:var(--acc)!important}:root .mcard.mc-r:hover .btn::before{transform:translateX(3px)}}
+
+/* ----- rows of exercises: no tag that repeats the heading above it ----- */
+:root .cat>.set-row:not(.g-row):not(:has(.u-tag)){grid-template-columns:1fr auto}
+.go-i{width:16px;height:16px;background:var(--muted);-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat}
+
+/* ----- Daily practice on phones: the button next to the text, so the path starts higher ----- */
+@media (max-width:760px){
+  :root .dp-box:not(.off){display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center}
+  :root .dp-box:not(.off)>*{grid-column:1/-1;margin-block:0}
+  :root .dp-box:not(.off)>:is(.cap,.box-t,.box-s){grid-column:1}
+  :root .dp-box:not(.off)>.dp-act{grid-column:2;grid-row:1/4;align-self:center;flex-direction:column;gap:4px}
+  :root .dp-box:not(.off)>.dp-week{margin-top:10px}
+  :root .dp-box:not(.off)>.dp-week~.box-s{display:none}
+}
+
+/* ----- messages: a card that opens from the bell ----- */
+@media (max-width:760px){
+  :root .msg-panel{left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;max-height:78vh;max-height:78dvh;border:1.5px solid var(--line);border-radius:24px;padding:16px 20px 20px;box-shadow:0 18px 50px rgba(40,25,10,.24),0 2px 8px rgba(40,25,10,.08);animation:none}
+}
+
+/* unit menus on computers: wide enough for one line per unit, and clearly above the page */
+@media (min-width:761px){
+  :root .um .um-menu,:root .hbar .um .um-menu{width:max-content;min-width:min(400px,80vw);max-width:min(520px,90vw);max-height:min(74vh,620px);padding:8px;border:1.5px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(40,25,10,.2),0 2px 8px rgba(40,25,10,.08)}
+  :root .um-menu button:not(.um-done){align-items:center;min-height:46px;border-radius:12px;padding:8px 14px}
+  :root .um-menu button b{min-width:3.4em}
+  :root .um-menu button.on{background:var(--acc-soft);color:var(--acc-ink)}
+}
+/* windows: only the dark layer fades, the window itself is solid from the first frame; a full page needs no dark layer */
+@keyframes dimIn{from{background-color:transparent}}
+:root .modal{animation:dimIn .22s linear}
+@media (max-width:760px){:root .modal:is(.st-full,:has(.sr-box)){background:transparent}:root .modal:is(.st-full,:has(.sr-box)) .gr-sh{box-shadow:0 10px 50px rgba(40,25,10,.28)!important}}
+
+/* ----- titles always start at the same height; short intros ----- */
+:root .pg-head{min-height:44px;align-items:center}
+:root .mk-lead{margin:4px 0 0}
+@media (max-width:760px){
+  :root .pr-note{display:none}
+  :root .qc-hero{align-items:center;margin-bottom:0}
+}
+
+/* ----- computers: one column width everywhere, larger text on large screens ----- */
+@media (min-width:761px){:root .pk{max-width:none}}
+@media (min-width:1280px){
+  :root main.yd-on{padding-right:362px}
+  :root main.yd-on>.yd{right:40px;width:282px}
+  :root .lp-b{flex:0 0 282px;max-width:none}
+  body[data-view="games"] .yd .gm-box{display:none}
+}
+.lp-b .box .link,.yd .box .link{text-align:left}
+@media (min-width:1000px){
+  :root .tab{font-size:13px}
+  :root .subtab .st-tx span{font-size:14px}
+  :root .subtab .st-tx b{font-size:17px}
+  :root .tl>b{font-size:14.5px;line-height:1.3}
+  :root .tl .tl-part{font-size:12.5px}
+  :root .tl-new{font-size:12px}
+  :root .dp-week i{font-size:12.5px}
+  :root .gm-mini small,:root .ltag{font-size:13px}
+  :root .set-row .badge,:root .yd-h{font-size:14px}
+}
+@media (min-width:1700px) and (min-height:850px){
+  :root main:not(.sess *),:root .subtabs{max-width:1340px}
+  :root main.yd-on{padding-right:412px}
+  :root main.yd-on>.yd{width:332px}
+  :root .lp-b{flex-basis:332px}
+  :root .tab{font-size:14px}
+  :root .subtab .st-tx b{font-size:18px}
+  :root .subtab .st-tx span{font-size:15px}
+  :root .tl>b{font-size:16px}
+  :root :is(.set-title,.set-row,.u-fold>summary,.lead,.btn,.chip,.seg button,.um-btn,.mcard p){font-size:17px}
+  :root :is(.view-title,.lp-top h1){font-size:36px}
+  :root .mcard h2,:root .pk-s b{font-size:19px}
+  :root .box{font-size:16px}
+}
+@media (min-width:761px){:root .menu-grid>.mc-r:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:1700px) and (min-height:850px){:root .setup{max-width:900px}:root :is(footer,.foot){max-width:1340px}}
+@media (max-width:760px){:root .qc-hero+*,:root .qc-hero~.setup{margin-top:12px}:root .tl .tl-no{font-size:11px}}
+
+/* ----- a unit in a list opens and closes smoothly (older browsers: at once, as before) ----- */
+@media (prefers-reduced-motion:no-preference){
+  @supports selector(::details-content) and (interpolate-size:allow-keywords){
+    :root .u-fold{interpolate-size:allow-keywords}
+    :root .u-fold::details-content{height:0;overflow:clip;opacity:0;transition:height .26s var(--ease-out),opacity .18s,content-visibility .26s allow-discrete}
+    :root .u-fold[open]::details-content{height:auto;opacity:1}
+    :root .u-fold:not([open])::details-content{transition-duration:.17s,.1s,.17s}
+  }
+}
+:root .modal.st-nav .qs-grp .card-actions,:root .modal .st-nav .qs-grp .card-actions,:root .qs-grp>.card-actions{justify-content:flex-start;margin:14px 0 22px}
+@media (max-width:760px){:root .qs-grp>.card-actions .btn.primary{flex:1 1 100%;justify-content:center;min-height:52px}}
+
 /* ===== 1.6.0: the frame around everything you answer, and the results (player.js) ===== */
 :root{--sel:var(--ink);--sel-bg:var(--paper2);--sel-ink:var(--ink)}
 :root[data-style="cute"]{--sel:#E0A526;--sel-bg:#FFF6DC;--sel-ink:#3B2F2A}
@@ -2807,7 +2955,7 @@ body.player .pl-q .favrow,body.player .item .body>.fav{align-self:flex-end}
 
 /* ----- results ----- */
 :root .ln-done{gap:16px}
-.ring{position:relative;width:204px;height:204px;display:grid;place-items:center;flex:none}
+.ring:where(:not(.tut-hole)){position:relative;width:204px;height:204px;display:grid;place-items:center;flex:none}
 .ring>svg:first-child{position:absolute;inset:0;transform:rotate(-90deg)}
 :root .ring .panda,:root .ln-done .ring .panda{width:112px;margin:0}
 .ring circle{fill:none;stroke-width:12;stroke-linecap:round}
@@ -5593,21 +5741,21 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 /* ================= unit menu: one dropdown instead of a row of chips ================= */
 // The options keep the old data-* attributes, so the page handlers work as before.
 // multi = several can be on at once: the menu shows ticks and stays open while you choose.
-const UM = { open: null };
+const UM = { open: null, y: 0 };
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const BACK = '<svg class="bk-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 function unitMenu(id, text, opts, o = {}) {
   const open = UM.open === id;
-  return `<span class="um${open ? ' open stay' : ''}${o.right ? ' right' : ''}" data-um="${id}"${o.multi ? ' data-ummulti' : ''}><button type="button" class="um-btn" data-umbtn aria-haspopup="true" aria-expanded="${open}">${text}${CHEV}</button><span class="um-menu" role="group" aria-label="${o.label || 'Units'}">${opts.map(x => `<button type="button" class="${x.on ? 'on' : ''}" aria-pressed="${!!x.on}" ${x.attrs}>${o.multi ? `<span class="ck" aria-hidden="true">${x.on ? '✓' : ''}</span>` : ''}<b>${x.label}</b>${x.sub ? `<small>${x.sub}</small>` : ''}</button>`).join('')}${o.multi ? '<button type="button" class="um-done">Done</button>' : ''}</span></span>`;
+  return `<span class="um${open ? ' open stay' : ''}${o.right ? ' right' : ''}" data-um="${id}"${o.multi ? ' data-ummulti' : ''}${open ? ` style="--um-y:${UM.y}px"` : ''}><button type="button" class="um-btn" data-umbtn aria-haspopup="true" aria-expanded="${open}">${text}${CHEV}</button><span class="um-menu" role="group" aria-label="${o.label || 'Units'}"><span class="um-hd">${text}${CHEV}</span>${opts.map(x => `<button type="button" class="${x.on ? 'on' : ''}" aria-pressed="${!!x.on}" ${x.attrs}>${o.multi ? `<span class="ck" aria-hidden="true">${x.on ? '✓' : ''}</span>` : ''}<b>${x.label}</b>${x.sub ? `<small>${x.sub}</small>` : ''}</button>`).join('')}${o.multi ? '<button type="button" class="um-done">Done</button>' : ''}</span></span>`;
 }
 const unitsText = (set, all) => { const us = all.filter(u => set.has(u)); return us.length === all.length ? 'All units' : !us.length ? 'No units' : us.length === 1 ? `Unit ${us[0]}` : us.every((u, i) => !i || u === us[i - 1] + 1) ? `Units ${us[0]}–${us[us.length - 1]}` : `Units ${us.join(', ')}`; };
 // the usual list of units for a menu: name, title of the unit, and the page's own data attribute
 const unitOpts = (all, isOn, attr) => all.map(u => ({ label: UNIT_NAMES[u], sub: esc(LUNITS[u] || ''), on: isOn(u), attrs: `data-${attr}="${u}"` }));
-function umClose() { UM.open = null; $$('.um.open').forEach(x => { x.classList.remove('open', 'stay'); const b = $('[data-umbtn]', x); if (b) b.setAttribute('aria-expanded', 'false'); }); }
+function umClose() { const w = $('.um.open'), p = w && grCopy('menu', $('.um-menu', w), w); if (p) growOut(p); UM.open = null; document.body.classList.toggle('pkon', !!PK.open); $$('.um.open').forEach(x => { x.classList.remove('open', 'stay'); const b = $('[data-umbtn]', x); if (b) b.setAttribute('aria-expanded', 'false'); }); }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-umbtn]'), w = e.target.closest('[data-um]');
-  if (b && w) { const id = w.dataset.um, was = UM.open === id; umClose(); if (!was) { UM.open = id; w.classList.add('open'); b.setAttribute('aria-expanded', 'true'); } return; }
-  if (w && e.target.closest('.um-menu button')) { if (w.dataset.ummulti === undefined) UM.open = null; return; }   // the page renders again: open (multi) or closed
+  if (b && w) { const id = w.dataset.um, was = UM.open === id; umClose(); if (!was) { UM.open = id; w.classList.add('open'); b.setAttribute('aria-expanded', 'true'); document.body.classList.add('pkon'); umPlace(w); } return; }
+  if (w && e.target.closest('.um-menu button')) { if (w.dataset.ummulti === undefined) umClose(); return; }   // the page renders again: open (multi) or closed
   if (UM.open) umClose();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && UM.open) umClose(); });
@@ -5860,29 +6008,21 @@ const CDESC = {
 // phones: the Words and Writing menus are short rows (a character, the name, one line, Start) instead of big cards
 const MC_HZ = { dict: '默', list: '表', flash: '卡', mean: '意', py: '拼', hz: '写', listen: '听', watch: '看', trace: '描', memory: '记', free: '画' };
 const isNarrow = () => window.matchMedia('(max-width:720px)').matches;
-const CF_OPEN = { on: false };
-document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('fmore')) CF_OPEN.on = e.target.open; }, true);
-// on a phone the whole row starts it (not the More text)
+// the whole row starts it (not the More text)
 document.addEventListener('click', e => {
-  const r = e.target.closest('.mc-r'); if (!r || !isNarrow() || e.target.closest('button,a,details,input,select')) return;
+  const r = e.target.closest('.mc-r'); if (!r || e.target.closest('button,a,details,input,select')) return;
   const b = $(':scope > .btn', r); if (b && !b.disabled) b.click();
 });
+const unitChips = (all, isOn, attr) => all.map(u => chip(UNIT_NAMES[u], isOn(u), `data-${attr}="${u}"`)).join('');
 function charFilters() {
-  if (isNarrow()) {
-    const more = [C.fav, C.ph, C.names, C.weak].filter(Boolean).length, L = wlActive();
-    if (L) return wlFilterHtml(L);
-    return `<div class="filters fcomp">
-      <div class="frow">${unitMenu('c', unitsText(C.units, [0, 1, 2, 3, 4, 5]), unitOpts([0, 1, 2, 3, 4, 5], u => C.units.has(u), 'cunit'), { multi: true })}${chip('Core', C.core, 'data-cf="core"')}${chip('Extension', C.ext, 'data-cf="ext"')}</div>
-      <div class="fline">${chip('My lists', false, 'data-wlopen')}<details class="fmore"${CF_OPEN.on ? ' open' : ''}><summary>More filters${more ? ` (${more} on)` : ''}</summary><div class="frow">${chip(HEART + ' Only favourites', C.fav, 'data-cf="fav"')}${chip('Unit 0 phrases', C.ph, 'data-cf="ph"')}${chip('Names', C.names, 'data-cf="names"')}${chip('Words I missed', C.weak, 'data-cf="weak"')}</div></details></div>
-    </div>`;
-  }
-  if (wlActive()) return wlFilterHtml(wlActive());
-  return `<div class="filters">
-      <div class="frow"><span class="flabel">List</span>${chip('My word lists…', false, 'data-wlopen')}</div>
-      <div class="frow"><span class="flabel">Units</span>${unitMenu('c', unitsText(C.units, [0, 1, 2, 3, 4, 5]), unitOpts([0, 1, 2, 3, 4, 5], u => C.units.has(u), 'cunit'), { multi: true })}</div>
-      <div class="frow"><span class="flabel">Include</span>${chip(HEART + ' Only favourites', C.fav, 'data-cf="fav"')}${chip('Core vocabulary', C.core, 'data-cf="core"')}${chip('Vocabulary extension', C.ext, 'data-cf="ext"')}${chip('Unit 0 phrases', C.ph, 'data-cf="ph"')}${chip('Names', C.names, 'data-cf="names"')}</div>
-      <div class="frow"><span class="flabel">Only</span>${chip('Words I missed', C.weak, 'data-cf="weak"')}</div>
-    </div>`;
+  const L = wlActive(); if (L) return wlFilterHtml(L);
+  const kinds = [C.core && 'core', C.ext && 'extension', C.ph && 'phrases', C.names && 'names'].filter(Boolean), only = [C.fav && 'favourites', C.weak && 'missed'].filter(Boolean);
+  const kt = kinds.join(', ');
+  return pickCard('c', `<b>${unitsText(C.units, [0, 1, 2, 3, 4, 5])}</b><small>${kt ? kt[0].toUpperCase() + kt.slice(1) + ' words' : 'No words'}${only.length ? `, only ${only.join(' and ')}` : ''}</small>`,
+    `<div class="frow"><span class="flabel">Units</span>${unitChips([0, 1, 2, 3, 4, 5], u => C.units.has(u), 'cunit')}</div>
+      <div class="frow"><span class="flabel">Include</span>${chip('Core', C.core, 'data-cf="core"')}${chip('Extension', C.ext, 'data-cf="ext"')}${chip('Unit 0 phrases', C.ph, 'data-cf="ph"')}${chip('Names', C.names, 'data-cf="names"')}</div>
+      <div class="frow"><span class="flabel">Only</span>${chip(HEART + ' Favourites', C.fav, 'data-cf="fav"')}${chip('Words I missed', C.weak, 'data-cf="weak"')}</div>
+      <div class="frow"><span class="flabel">Or</span>${chip('My word lists…', false, 'data-wlopen')}</div>`);
 }
 function renderChars() {
   if (C.screen === 'menu') {
@@ -6040,9 +6180,11 @@ const bookSec = s => { const m = String(s.src).match(/^(Textbook \d+\.\d+|Textbo
 // unit, then the book (textbook, exercise book, character book), then the lesson (3.1, 3.2 …), then as listed
 const bookRank = s => { const k = bookSec(s), b = /^Textbook/.test(k) ? 0 : /^Exercise/.test(k) ? 1 : 2, m = k.match(/(\d+)\.(\d+)/); return [s.u, b, m ? +m[2] : 0, SETS.indexOf(s)]; };
 const bookSort = list => list.slice().sort((a, b) => { const x = bookRank(a), y = bookRank(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; });
-function setRowHtml(s) {
+// sec: under its own heading (Textbook 4.1) a row doesn't repeat the heading and the unit
+function setRowHtml(s, sec) {
   const st = S.sets[s.id], n = s.items.reduce((a, it) => a + Math.max(1, inputsOf(s, it).length), 0);
-  return `<button type="button" class="set-row" data-open-set="${s.id}"><span class="u-tag">U${s.u}</span><span><span class="set-src">${esc(s.src)}</span><span class="set-title">${isListenSet(s) ? LTAG : ''}${esc(s.title)}</span></span><span class="badge ${st && st.got === st.max ? 'full' : ''}">${st ? `${st.got}/${st.max}` : `${n} q`}</span></button>`;
+  const rest = sec ? String(s.src).slice(sec.length).replace(/^[\s,]+/, '') : '', name = rest && !rest.startsWith('(') ? rest[0].toUpperCase() + rest.slice(1) : s.src;
+  return `<button type="button" class="set-row" data-open-set="${s.id}">${sec ? '' : `<span class="u-tag">U${s.u}</span>`}<span><span class="set-src">${esc(name)}</span><span class="set-title">${isListenSet(s) ? LTAG : ''}${esc(s.title)}</span></span><span class="badge ${st && st.got === st.max ? 'full' : ''}">${st ? `${st.got}/${st.max}` : `${n} q`}</span></button>`;
 }
 // Long lists by unit (Book exercises, Grammar): each unit folds, so the page stays short. Open are the unit
 // you are on in Learn and any unit you opened or came back from. Never folded when a filter already narrows the list.
@@ -6055,7 +6197,7 @@ document.addEventListener('toggle', e => { const d = e.target; if (d && d.matche
 function bookByBook(vis) {
   const secs = [];
   bookSort(vis).forEach(s => { const k = s.u + '|' + bookSec(s); let g = secs.find(x => x.k === k); if (!g) secs.push(g = { k, label: bookSec(s), ss: [] }); g.ss.push(s); });
-  const html = g => `<section class="cat"><h2>${esc(g.label)}</h2>${g.ss.map(setRowHtml).join('')}</section>`;
+  const html = g => `<section class="cat"><h2>${esc(g.label)}</h2>${g.ss.map(s => setRowHtml(s, g.label)).join('')}</section>`;
   if (B.unit !== 'all' || B.fav) return secs.map(html).join('');
   const us = [...new Set(vis.map(x => x.u))].sort((a, b) => a - b);
   return us.map(u => { const ss = vis.filter(x => x.u === u), done = ss.filter(x => S.sets[x.id]).length; return foldUnit('b', u, secs.filter(g => g.ss[0].u === u).map(html).join(''), `${ss.length} exercises${done ? ` · ${done} done` : ''}`); }).join('');
@@ -6066,8 +6208,10 @@ function renderBook() {
   const vis = visibleSets();
   main.innerHTML = `${pageHead('Book exercises', { how: 'h1' })}
     ${howto('h1', `<p>Every exercise from the textbook, exercise book and character book for every unit that works without the recordings, with the book’s own instructions, in the order of the books or, with “By type”, grouped by type. Pick one to start; the label on the left shows its unit and the badge on the right your last score.</p><p>Inside an exercise, type answers in characters with your Chinese keyboard (Enter jumps to the next box) or in pinyin where asked. “Check answers” marks every item green or red and shows the right answer, “Show answers” only reveals them, and “Try again” clears the page. Answers are checked against the key at the back of the exercise book, including its alternative answers.</p>`)}
-    <div class="frow"><span class="flabel">Show</span>${unitMenu('b', B.unit === 'all' ? 'All units' : UNIT_NAMES[+B.unit], [{ label: 'All units', on: B.unit === 'all', attrs: 'data-bunit="all"' }, ...unitOpts([0, 1, 2, 3, 4, 5], u => B.unit === String(u), 'bunit')])}${chip(HEART + ' Only favourites', !!B.fav, 'data-bfav')}</div>
-    <div class="frow"><span class="flabel">Order</span><div class="seg" role="group" aria-label="Order">${[['book', 'Book order'], ['type', 'By type']].map(([v, l]) => `<button type="button" aria-pressed="${bookOrd() === v}" data-border="${v}">${l}</button>`).join('')}</div></div>${B.fav && !vis.length ? '<p class="empty">No favourite book exercises yet. Tap the heart next to a task to save it.</p>' : ''}
+    ${pickCard('b', `<b>${B.unit === 'all' ? 'All units' : UNIT_NAMES[+B.unit]}</b><small>${bookOrd() === 'book' ? 'In book order' : 'By type'}${B.fav ? ', only favourites' : ''}</small>`,
+    `<div class="frow"><span class="flabel">Units</span>${chip('All', B.unit === 'all', 'data-bunit="all"')}${unitChips([0, 1, 2, 3, 4, 5], u => B.unit === String(u), 'bunit')}</div>
+      <div class="frow"><span class="flabel">Order</span><div class="seg" role="group" aria-label="Order">${[['book', 'Book order'], ['type', 'By type']].map(([v, l]) => `<button type="button" aria-pressed="${bookOrd() === v}" data-border="${v}">${l}</button>`).join('')}</div></div>
+      <div class="frow"><span class="flabel">Only</span>${chip(HEART + ' Favourites', !!B.fav, 'data-bfav')}</div>`)}${B.fav && !vis.length ? '<p class="empty">No favourite book exercises yet. Tap the heart next to a task to save it.</p>' : ''}
     ${bookOrd() === 'book' ? bookByBook(vis) : CATS.map(([k, label]) => { const ss = vis.filter(s => s.cat === k); if (!ss.length) return ''; return `<section class="cat"><h2>${esc(label)}</h2><p class="cat-desc">${esc(CAT_DESC[k] || '')}</p>${ss.map(s => { const st = S.sets[s.id]; const n = s.items.reduce((a, it) => a + Math.max(1, inputsOf(s, it).length), 0); return `<button type="button" class="set-row" data-open-set="${s.id}"><span class="u-tag">U${s.u}</span><span><span class="set-src">${esc(s.src)}</span><span class="set-title">${isListenSet(s) ? LTAG : ''}${esc(s.title)}</span></span><span class="badge ${st && st.got === st.max ? 'full' : ''}">${st ? `${st.got}/${st.max}` : `${n} q`}</span></button>`; }).join('')}</section>`; }).join('')}`;
 }
 function renderBookSet() {
@@ -6084,7 +6228,7 @@ function renderBookSet() {
 const G = { id: null };
 function renderGrammar() {
   if (!G.id) {
-    const sumOn = G.mode === 'sum', rowsOf = u => GRAMMAR.filter(g => g.u === u && (!G.fav || favUnitsOf(g.drill).some(x => isFav(x.key)))).map(g => { const st = S.sets['gd-' + g.id]; return `<button type="button" class="set-row g-row" data-gram="${g.id}"><span class="g-zh">${esc(g.zh)}</span><span class="set-src">${esc(g.title)}</span><span class="badge ${st && st.got === st.max ? 'full' : ''}">${st ? `${st.got}/${st.max}` : 'drill'}</span></button>`; }).join('');
+    const sumOn = G.mode === 'sum', rowsOf = u => GRAMMAR.filter(g => g.u === u && (!G.fav || favUnitsOf(g.drill).some(x => isFav(x.key)))).map(g => { const st = S.sets['gd-' + g.id]; return `<button type="button" class="set-row g-row" data-gram="${g.id}"><span class="g-zh">${esc(g.zh)}</span><span class="set-src">${esc(g.title)}</span>${st ? `<span class="badge ${st.got === st.max ? 'full' : ''}">${st.got}/${st.max}</span>` : '<i class="go-i" aria-hidden="true"></i>'}</button>`; }).join('');
     main.innerHTML = `${pageHead('Grammar', { cap: sumOn ? 'Each unit on one page' : '', how: 'h2' })}${howto('h2', `<p>Each page explains one rule from the language points in 1.3 and 2.3 and the notes after the texts. You get the rule in plain words, examples with pinyin and English (tap the speaker to hear them), the typical mistakes marked in red, and a short drill at the bottom.</p><p>The drill works like the book exercises: type your answers, then “Check answers”. Use the buttons at the bottom of a page to go to the previous or next point.</p><p><b>Summary</b> shows the grammar of a unit on one page: every rule in a line or two with an example, and the usual mistakes under “Watch out”. You can print it.</p>`)}
       <div class="frow"><span class="flabel">Show</span><div class="seg" role="group" aria-label="Show"><button type="button" aria-pressed="${!sumOn}" data-gmode="drills">Drills</button><button type="button" aria-pressed="${sumOn}" data-gmode="sum">Summary</button></div>${sumOn ? '' : chip(HEART + ' Only favourites', !!G.fav, 'data-gfav')}</div>
       ${sumOn ? gsumHtml() : [1, 2, 3, 4, 5].map(u => { const rows = rowsOf(u); if (G.fav) return `<section class="cat"><h2>${UNIT_NAMES[u]}</h2>${rows}</section>`; const n = GRAMMAR.filter(g => g.u === u).length; return foldUnit('g', u, `<div class="cat">${rows}</div>`, `${n} rules`); }).join('')}`;
@@ -6309,8 +6453,9 @@ function renderWriting() {
     const all = groups.every(g => W.sel.has(g.id));
     main.innerHTML = `${pageHead('Writing', { how: 'h4' })}
       ${howto('h4', `<p>Learn to write every character from your units in the correct stroke order. First choose which characters to practise (pick as many groups as you like, or All), then start one of the four modes below. A good order is: Watch, then Trace the outline, then Write from memory.</p><p>In every mode you move with Previous, Random and Next, or tap any character in the strip above the drawing box, and you can switch mode without going back. “Colour the radical” shows the radical in red, and “Relaxed checking” makes the stroke check more tolerant of shaky lines. It works best with a finger or stylus.</p>`)}
-      <div class="frow wrap"><span class="flabel">Characters</span>${unitMenu('w', all ? 'All groups' : `${groups.filter(g => W.sel.has(g.id)).length} of ${groups.length} groups`, [{ label: 'All', on: all, attrs: 'data-wall' }, ...groups.map(g => ({ label: esc(g.label), sub: `${g.list.length} characters`, on: W.sel.has(g.id), attrs: `data-wgroup="${g.id}"` }))], { multi: true, label: 'Character groups' })}${chip(HEART + ' Only favourite words', !!W.fav, 'data-wfav')}${wlActive() ? chip(`Only “${esc(wlActive().n)}”`, !!W.list, 'data-wlist') : chip('My lists', false, 'data-wlopen')}</div>
-      <p class="sel-count">${list.length} characters selected${W.list && wlActive() ? ` from “${esc(wlActive().n)}”` : W.fav ? ' from your favourite words' : ''}.${W.fav && !list.length ? ' Star some words in Words first.' : ''}</p>
+      ${pickCard('w', `<b>${W.list && wlActive() ? esc(wlActive().n) : W.fav ? 'Favourite words' : all ? 'All groups' : `${groups.filter(g => W.sel.has(g.id)).length} of ${groups.length} groups`}</b><small>${list.length} character${list.length === 1 ? '' : 's'}${W.fav && !list.length ? '. Star some words in Words first.' : ''}</small>`,
+    `<div class="frow"><span class="flabel">Groups</span>${chip('All', all, 'data-wall')}${groups.map(g => chip(esc(g.label), W.sel.has(g.id), `data-wgroup="${g.id}"`)).join('')}</div>
+      <div class="frow"><span class="flabel">Only</span>${chip(HEART + ' Favourite words', !!W.fav, 'data-wfav')}${wlActive() ? chip(`“${esc(wlActive().n)}”`, !!W.list, 'data-wlist') : chip('My lists…', false, 'data-wlopen')}</div>`)}
       <div class="menu-grid">${WMODES.map(([k, l]) => `<div class="mcard mc-r"><span class="mc-ic hzf" aria-hidden="true">${MC_HZ[k] || ''}</span><div class="mc-tx"><h2>${esc(l)}</h2><p>${esc(WDESC[k].short)}</p><details class="more"><summary>More</summary><p>${esc(WDESC[k].p)}</p><p class="onscreen">${esc(WDESC[k].s)}</p></details></div><button type="button" class="btn primary" data-wstart="${k}" ${list.length ? '' : 'disabled'}>Start</button></div>`).join('')}<div class="mcard mc-r"><span class="mc-ic hzf" aria-hidden="true">印</span><div class="mc-tx"><h2>Practice sheets</h2><p>Print a unit’s characters with their stroke order and boxes to write in, or its word list.</p></div><button type="button" class="btn" data-printopen>Print<span class="mc-dk"> practice sheets</span></button></div></div>`;
     return;
   }
@@ -6585,16 +6730,17 @@ function mkUpdateCount() {
   const c = $('#mk-count'); if (c) c.textContent = `${k} of ${MK.test.items.length} answered`; const pb = $('#mk-pb'); if (pb) pb.style.width = 100 * k / MK.test.items.length + '%';
 }
 function mkMenu() {
-  main.innerHTML = `${pageHead('Mock exam', { cap: 'Midterm format', how: 'h5' })}
+  main.innerHTML = `${pageHead('Mock exam', { how: 'h5' })}
     ${howto('h5', `<p>A full practice test in exactly the format of your Winter Semester midterm: 50 questions, 100 points, in three parts (listening; grammar and vocabulary; reading and writing). Every time you start, a new test is built from a pool of about 170 questions written only with vocabulary from the midterm units, and the answers are shuffled.</p>
       <p><b>Listening:</b> press Play at each question. Words and sentences are read twice, then the question; the paragraph for true / false is read twice, like in the exam.</p>
       <p><b>Answering:</b> pinyin with tone marks or numbers (lao3), the neutral tone without a number or with 0; characters with your Chinese keyboard; in part 6 the letters A–E. The numbered boxes at the top show which questions you’ve answered; tap one to jump to it.</p>
       <p><b>After submitting:</b> your score per part, every question marked green or red with the correct answer, and the text and translation of every listening item. The five sentences in part 9 are graded by hand in the real exam, so here you compare them with model answers and give yourself 3, 1.5 or 0 points.</p>`)}
     ${mkDraftHtml()}
-    <div class="menu-grid"><div class="mcard"><h2>New mock exam</h2><p>50 questions, 100 points. Takes about 45–60 minutes.</p>
-      <div class="go-row"><button type="button" class="btn primary big" data-mkstart>Start</button><span class="go-sub">${MK.timerMin ? `Timer: ${MK.timerMin} min` : 'No timer'}</span></div>
+    <p class="lead mk-lead">Just like the midterm: 50 questions, 100 points, about 45–60 minutes.</p>
+    <div class="setup">
       <div class="frow"><span class="flabel">Timer</span><div class="seg">${[0, 45, 60, 90].map(m => `<button type="button" aria-pressed="${MK.timerMin === m}" data-mktmin="${m}">${m ? m + ' min' : 'No timer'}</button>`).join('')}</div></div>
-      <p class="onscreen">With a timer, the test is submitted automatically when the time runs out.</p></div></div>
+      ${MK.timerMin ? '<p class="onscreen">The exam is submitted automatically when the time runs out.</p>' : ''}</div>
+    <div class="go-row"><button type="button" class="btn primary big" data-mkstart>Start exam</button><span class="go-sub">50 questions · ${MK.timerMin ? `${MK.timerMin} min` : 'no timer'}</span></div>
     ${Object.keys(S.favs || {}).some(k => k.startsWith('m:')) ? `<p><button type="button" class="btn" data-mkfavs>Practise your saved mock questions (${Object.keys(S.favs).filter(k => k.startsWith('m:')).length})</button></p>` : ''}
     ${MK.hist.length ? `<div class="mk-hist"><h2>Your mock exams on this device</h2><table>${MK.hist.slice(0, 10).map(h => `<tr><td>${esc(h.when)}</td><td>${h.got} / ${h.max || 100}${h.pending ? ` <span class="muted small">(${h.pending} pts not graded)</span>` : ''}</td></tr>`).join('')}</table></div>` : ''}`;
   resSide('mock');
@@ -7106,7 +7252,7 @@ function renderQC() {
   if (QC.phase === 'done') return;
   if (!QC.preview) QC.preview = qcBuild();
   const P = QC.preview, valid = parseInt(QC.custom, 10) >= 1;
-  main.innerHTML = `<div class="qc-hero">${pandaSvg('idle', 'qc-big bob')}<div class="hero-tx"><h1 class="view-title">Quick challenge ${howBtn('qc')}</h1><p class="lead">A short round that mixes everything you’ve learned. Pick the lessons and your time, and the panda will keep you company.</p><p class="pr-note">Word quizzes, your characters and writing are in the <button type="button" class="link" data-sec="words">Words</button> tab.</p></div></div>
+  main.innerHTML = `<div class="qc-hero">${pandaSvg('idle', 'qc-big bob')}<div class="hero-tx"><h1 class="view-title">Quick challenge ${howBtn('qc')}</h1><p class="lead">A short round that mixes everything you’ve learned.</p><p class="pr-note">Word quizzes, your characters and writing are in the <button type="button" class="link" data-sec="words">Words</button> tab.</p></div></div>
     ${howto('qc', `
       <p>Pick the lessons, what to practise and how long you have. You get a random mix of tasks that fits that time, one at a time: answer, press Check, and the panda reacts. At the end you see your score in percent.</p>
       <p><b>Not included here: the harder exam-style questions from the Practice test and the Mock exam.</b> Included are the exercises from your books (the same ones the Practice test offers as “Questions from the books”), word quizzes from Words (pinyin, meaning, writing in characters, listening), the drills from Grammar and, if you switch it on, writing characters from memory.</p>
@@ -9380,7 +9526,7 @@ function wmPlay() {
 function closeModal() {
   const m = $('#modal'), sp = !!$('.sp-box', m); wmTok++;
   // the Welcome window closed any other way than with its buttons: the name you typed stays
-  const wn = $('[data-wlstart]', m) && $('#wl-name', m); if (wn && wn.value.trim() && wn.value.trim() !== userName()) { setName(wn.value); if (view === 'learn' && LN.phase === 'path') lPath(); } if (!m.hidden) stopAudio(); m.hidden = true; m.innerHTML = ''; m.classList.remove('sheet', 'st-full'); MODAL_W = []; document.body.classList.remove('modal-open'); if (typeof modalA11y === 'function') modalA11y();
+  const wn = $('[data-wlstart]', m) && $('#wl-name', m); if (wn && wn.value.trim() && wn.value.trim() !== userName()) { setName(wn.value); if (view === 'learn' && LN.phase === 'path') lPath(); } if (!m.hidden) stopAudio(); grBeforeClose(); m.hidden = true; m.innerHTML = ''; m.classList.remove('sheet', 'st-full'); MODAL_W = []; document.body.classList.remove('modal-open'); if (typeof modalA11y === 'function') modalA11y();
   if (sp) { S.styleAsked = 2; S.settings.style = styleOf(); save(); const a = SP.after; SP.after = null; if (a) { setTimeout(a, 120); return; } }
   if (TUT_PENDING && !TUT.on) { TUT_PENDING = false; setTimeout(tutStart, 300); }
   else if (PWA.pending && !TUT.on) pwaMaybe();
@@ -9479,7 +9625,7 @@ function swSmooth(el, oh) {
   s.transition = 'height .28s ease, opacity .28s ease'; if (nh !== oh) s.height = nh + 'px'; s.opacity = '1';
   setTimeout(() => { s.transition = ''; s.height = ''; s.overflow = ''; s.opacity = ''; }, 320);
 }
-const swPos = (el, x, ms) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,.7,.2,1)` : 'none'; el.style.transform = x ? `translateX(${x}px)` : ''; };
+const swPos = (el, x, ms) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,.85,.2,1)` : 'none'; el.style.transform = x ? `translateX(${x}px)` : ''; };
 function swStart(dir) {
   SW.dir = dir; SW.W = main.getBoundingClientRect().width + 24;
   const tg = swTarget(dir);
@@ -10275,10 +10421,10 @@ function renderMsgBtn() { $$('.msg-btn').forEach(b => { b.outerHTML = msgBtnHtml
 function toggleMsgs(open) {
   const p = $('#msg-panel'); if (!p) return;
   if (open === undefined) open = p.hidden;
-  if (!open) { p.hidden = true; return; }
+  if (!open) { const c = !p.hidden && grCopy('msg', p, document.createElement('div')); p.hidden = true; if (c) growOut(c); return; }
   const list = msgList(), seen = S.msgSeen || [];
   p.innerHTML = `<div class="msg-head"><b>Messages</b><button type="button" class="icon-btn msg-x" data-msgclose aria-label="Close">✕</button></div>${list.map(m => `<section class="msg-item${seen.includes(m.id) ? '' : ' new'}"><h3>${esc(m.title)}</h3>${m.html()}</section>`).join('')}`;
-  p.hidden = false;
+  p.hidden = false; growIn('msg', p);
   S.msgSeen = [...new Set([...seen, ...list.map(m => m.id)])]; save(); renderMsgBtn();
   const x = $('.msg-x', p); if (x) x.focus();
 }
@@ -10352,7 +10498,7 @@ function renderMistakes() {
   const D = misData(), n = D.lq.length + D.chars.length + D.words.length, pl = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
   main.innerHTML = `${pageHead('My mistakes', { how: 'mis' })}
     ${howto('mis', `<p>Everything you got wrong comes here: questions from Learn and Daily practice, your weak characters, and the words you missed in Words. Answer a question right and it leaves the list.</p><p>“Practise these” makes a round of up to 18 questions from this list. Remove a question with ✕ if you don’t want to see it again.</p>`)}
-    ${n ? `<section class="hero mis-hero"><div class="hero-tx"><div class="hero-t">${pl(n, 'thing')} to practise</div><div class="hero-s">${pl(D.lq.length, 'question')}, ${pl(D.chars.length, 'weak character')}, ${pl(D.words.length, 'word')}.</div><button type="button" class="btn primary big" data-mistart>Practise these</button></div></section>`
+    ${n ? `<section class="hero mis-hero"><div class="hero-tx"><div class="hero-t">${pl(n, 'thing')} to practise</div><div class="hero-s">${[[D.lq.length, 'question'], [D.chars.length, 'weak character'], [D.words.length, 'word']].filter(x => x[0]).map(x => pl(...x)).join(', ')}.</div><button type="button" class="btn primary big" data-mistart>Practise these</button></div></section>`
       : `<div class="mis-empty">${pandaSvg('yay', 'mis-pd bob', '', true)}<p><b>No mistakes yet.</b> Questions you get wrong in Learn and Daily practice, weak characters and words you miss in Words come here.</p></div>`}
     ${D.lq.length ? `<h2 class="mg-h">Questions (${D.lq.length})</h2><ul class="mis-list">${D.lq.map(x => `<li><span class="hzf mis-ic" aria-hidden="true">${esc(x.lv.icon)}</span><div class="mis-tx"><div>${esc(misQ(x.q))}</div><div class="small"><span class="muted">Answer:</span> <b class="hzf">${esc(misAns(x.q))}</b> <span class="muted">· ${esc(x.lv.title)}</span></div></div><button type="button" class="icon-btn mis-x" data-misdel="${esc(x.id)}" aria-label="Remove from the list" title="Remove">✕</button></li>`).join('')}</ul>` : ''}
     ${D.chars.length ? `<h2 class="mg-h">Weak characters (${D.chars.length})</h2><div class="zi-mine">${D.chars.map(c => `<button type="button" class="zi-m hzf lv1" data-ziopen="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
@@ -13233,8 +13379,8 @@ document.addEventListener('touchend', () => {
   const fast = SD.dy / Math.max(1, Date.now() - SD.t) > 0.5;
   if (SD.dy > Math.min(140, b.offsetHeight * 0.3) || (fast && SD.dy > 40)) {
     b.style.transition = 'transform .2s ease-in'; b.style.transform = `translateY(${b.offsetHeight}px)`;
-    setTimeout(() => { b.style.transform = ''; b.style.transition = ''; closeModal(); }, 190);
-  } else { b.style.transition = 'transform .2s cubic-bezier(.2,.8,.2,1)'; b.style.transform = ''; setTimeout(() => { b.style.transition = ''; }, 220); }
+    setTimeout(() => { GR.skip = true; b.style.transform = ''; b.style.transition = ''; closeModal(); GR.skip = false; }, 190);
+  } else { b.style.transition = 'transform .2s cubic-bezier(.2,.85,.2,1)'; b.style.transform = ''; setTimeout(() => { b.style.transition = ''; }, 220); }
 }, { passive: true });
 
 /* ===== 1.6.0: controls shared by every page (styles in ui.css) =====
@@ -13280,9 +13426,9 @@ new MutationObserver(ms => {
   if (tabs) ['subtabs', 'tabbar'].forEach(id => { const n = $('#' + id); if (n) { UI_RO.observe(n); uiTabs(n); } });
 }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-current'] });
 
-/* ----- the unit menu is a sheet on phones: a tap on the dimmed page, or Done, closes it ----- */
+/* ----- unit menu: a tap beside it, on its first line or on Done closes it ----- */
 document.addEventListener('click', e => {
-  if (UM.open && (e.target.matches('.um') || e.target.closest('.um-done'))) umClose();
+  if (UM.open && (e.target.matches('.um') || e.target.closest('.um-done, .um-hd'))) umClose();
 });
 
 /* ----- Panda Run difficulty: the panda is the handle, and the road under it runs as fast as the level ----- */
@@ -13384,6 +13530,163 @@ function railJump(u) {
 let railRaf = 0;
 window.addEventListener('scroll', () => { if (!railRaf) railRaf = requestAnimationFrame(() => { railRaf = 0; railSpy(); }); }, { passive: true });
 
+/* ===== things open out of what you tapped, and go back into it =====
+   One movement for the whole app. A window, a menu or the message panel starts at the size and place of the button, tile or row
+   that opened it, grows to its own place while its text fades in, and shrinks back when it closes (faster than it opened).
+   Opening: the real box is shown at once; a "shell" (background, border, shadow) and a clip on the box move together.
+   Closing: the real box is gone at once too, so nothing waits; a copy without ids makes the way back and is then removed.
+   Without a visible button (a window that opens by itself, a swipe down) the usual sheet or fade from the styles stays. */
+const GR = { el: null, at: 0, open: new Map(), skip: false };
+const GR_IN = 'cubic-bezier(.2,.85,.2,1)', GR_OUT = 'cubic-bezier(.3,0,.2,1)';
+const GR_TRIG = 'button, a, summary, tr[data-wrow], .mcard, .tl, [role="button"]';
+['pointerdown', 'click', 'keydown'].forEach(t => document.addEventListener(t, e => {
+  if (t === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+  const el = e.target.closest && e.target.closest(GR_TRIG);
+  if (el && e.isTrusted !== false && !el.closest('#modal, #msg-panel, .um-menu')) { GR.el = el; GR.at = performance.now(); }
+}, true));
+
+const grVisible = r => r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+const grRect = r => ({ x: r.left, y: r.top, w: r.width, h: r.height });
+function grRadius(el, r) {
+  const s = getComputedStyle(el).borderTopLeftRadius, v = parseFloat(s) || 0;
+  return Math.min(s.endsWith('%') ? r.w * v / 100 : v, Math.min(r.w, r.h) / 2);
+}
+// the place to go back to: the same button, or the same one after the page was drawn again
+function grFind(k) {
+  if (k.el.isConnected) return k.el;
+  if (!k.sel) return null;
+  return $$(k.sel).find(x => x.offsetWidth) || null;
+}
+function grKey(el) {
+  const u = el.closest('[data-um]'); if (u) return `[data-um="${u.dataset.um}"] .um-btn`;
+  if (el.id) return '#' + CSS.escape(el.id);
+  const a = [...el.attributes].find(x => x.name.startsWith('data-'));
+  return a ? `${el.tagName.toLowerCase()}[${a.name}="${CSS.escape(a.value)}"]` : '';
+}
+const grClip = (box, r, rad) => `inset(${Math.max(0, r.y - box.y)}px ${Math.max(0, box.x + box.w - r.x - r.w)}px ${Math.max(0, box.y + box.h - r.y - r.h)}px ${Math.max(0, r.x - box.x)}px round ${rad}px)`;
+// a small thing can lie outside the box it opens (a tile above a sheet): the content then follows the shell with a shift
+function grShift(box, r) {
+  const dx = Math.min(0, r.x - box.x) + Math.max(0, r.x + r.w - box.x - box.w), dy = Math.min(0, r.y - box.y) + Math.max(0, r.y + r.h - box.y - box.h);
+  return { dx, dy };
+}
+function grShell(box, style, host) {
+  const sh = document.createElement('i'); sh.className = 'gr-sh'; sh.setAttribute('aria-hidden', 'true');
+  Object.assign(sh.style, { background: style.backgroundColor, border: `${style.borderTopWidth} solid ${style.borderTopColor}`, boxShadow: style.boxShadow, zIndex: style.zIndex || 'auto' });
+  host.insertBefore(sh, host.contains(box) ? box : host.firstChild);
+  const o = sh.getBoundingClientRect(); sh._o = { x: o.left, y: o.top };
+  return sh;
+}
+const grFrame = (sh, r, rad) => ({ left: r.x - sh._o.x + 'px', top: r.y - sh._o.y + 'px', width: r.w + 'px', height: r.h + 'px', borderRadius: rad + 'px' });
+function grMove(sh, box, from, to, r0, r1, full, ms, ease, opening) {
+  const a = grShift(full, opening ? from : to), out = { transform: `translate(${a.dx}px,${a.dy}px)` }, on = { transform: 'none' };
+  const small = opening ? from : to, smallR = opening ? r0 : r1, bigR = opening ? r1 : r0;
+  const k0 = { ...out, clipPath: grClip({ ...full, x: full.x + a.dx, y: full.y + a.dy }, small, smallR) }, k1 = { ...on, clipPath: grClip(full, opening ? to : from, bigR) };
+  sh.animate([grFrame(sh, from, r0), grFrame(sh, to, r1)], { duration: ms, easing: ease, fill: 'both' });
+  return box.animate(opening ? [k0, k1] : [k1, k0], { duration: ms, easing: ease, fill: opening ? 'none' : 'both' });
+}
+// the content of the box comes in a moment after the shell, and leaves before it
+const grKids = box => [...box.children].filter(x => !x.classList.contains('gr-sh'));
+function growIn(name, box, host) {
+  const el = GR.el; GR.open.delete(name);
+  if (!el || uiStill() || document.hidden || performance.now() - GR.at > 700 || !el.isConnected) return false;
+  const r = el.getBoundingClientRect(); if (!grVisible(r)) return false;
+  const s = getComputedStyle(box); box.style.animation = 'none';
+  const b = box.getBoundingClientRect(); if (!b.width) return false;
+  const from = grRect(r), full = grRect(b), ms = name === 'menu' ? 230 : 300;
+  const st = { backgroundColor: s.backgroundColor, borderTopWidth: s.borderTopWidth, borderTopColor: s.borderTopColor, boxShadow: s.boxShadow, zIndex: s.zIndex }, rad = parseFloat(s.borderTopLeftRadius) || 0;
+  const sh = grShell(box, st, host || box.parentElement);
+  box.classList.add('gr-in');
+  const an = grMove(sh, box, from, full, grRadius(el, from), rad, full, ms, GR_IN, true);
+  grKids(box).forEach(c => c.animate([{ opacity: 0 }, { opacity: 0, offset: .15 }, { opacity: 1 }], { duration: ms * .8, easing: 'linear' }));
+  const end = () => { const k = GR.open.get(name); if (k && k.sh === sh) k.sh = null; sh.remove(); box.classList.remove('gr-in'); };
+  an.onfinish = end; an.oncancel = end;
+  GR.open.set(name, { el, sel: grKey(el), r: from, rad: grRadius(el, from), sh, end });
+  return true;
+}
+// copy = a picture of the box to send back; made while the box is still on the page
+function grCopy(name, box, wrap) {
+  if (uiStill() || document.hidden || GR.skip || !box) { GR.skip = false; return null; }
+  const b = box.getBoundingClientRect(); if (!b.width) return null;
+  const s = getComputedStyle(box), w = wrap.cloneNode(false), c = box.cloneNode(true);
+  w.append(c);
+  // closed while still opening: the way back starts from where it is now
+  const live = GR.open.get(name), now = live && live.sh ? grRect(live.sh.getBoundingClientRect()) : null; if (now) live.end();
+  [w, ...w.querySelectorAll('*')].forEach(x => { x.removeAttribute('id'); [...x.attributes].forEach(a => { if (a.name.startsWith('data-') || /^aria-(controls|labelledby|describedby|live)$/.test(a.name)) x.removeAttribute(a.name); }); });
+  c.querySelectorAll('.gr-sh').forEach(x => x.remove());
+  w.classList.add('gr-out'); w.setAttribute('aria-hidden', 'true'); w.inert = true;
+  return { name, w, c, top: box.scrollTop, full: grRect(b), now, rad: parseFloat(s.borderTopLeftRadius) || 0,
+    st: { backgroundColor: s.backgroundColor, borderTopWidth: s.borderTopWidth, borderTopColor: s.borderTopColor, boxShadow: s.boxShadow, zIndex: s.zIndex } };
+}
+function growOut(p) {
+  const k = GR.open.get(p.name); GR.open.delete(p.name);
+  // a button that has gone meanwhile (the bell once everything is read): back to where it was
+  const el = k && grFind(k), r = k && (el ? el.getBoundingClientRect() : { ...k.r, left: k.r.x, top: k.r.y, width: k.r.w, height: k.r.h, right: k.r.x + k.r.w, bottom: k.r.y + k.r.h }), ms = p.name === 'menu' ? 150 : 200;
+  const f = p.full, c = p.c; document.body.append(p.w);
+  Object.assign(c.style, { position: 'fixed', left: f.x + 'px', top: f.y + 'px', width: f.w + 'px', height: f.h + 'px', maxHeight: 'none', maxWidth: 'none', margin: 0, right: 'auto', bottom: 'auto', animation: 'none', transition: 'none', transform: 'none' });
+  c.scrollTop = p.top;
+  const gone = () => p.w.remove(); setTimeout(gone, ms + 250);
+  p.w.animate([{}, { backgroundColor: 'transparent' }], { duration: ms, easing: 'linear', fill: 'both' });
+  if (r && grVisible(r)) {
+    const sh = grShell(c, p.st, p.w), to = grRect(r); c.classList.add('gr-in');
+    grKids(c).forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * .45, easing: 'linear', fill: 'both' }));
+    grMove(sh, c, p.now || f, to, p.rad, el ? grRadius(el, to) : k.rad, f, ms, GR_OUT, false);
+    sh.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: ms + 40, fill: 'both' }).onfinish = gone;
+  } else {
+    const sheet = f.y + f.h > innerHeight - 4 && f.w > innerWidth - 4;
+    c.animate(sheet ? [{ transform: 'none' }, { transform: `translateY(${f.h}px)` }] : [{ opacity: 1 }, { opacity: 0, transform: 'scale(.98)' }], { duration: ms, easing: GR_OUT, fill: 'both' }).onfinish = gone;
+  }
+}
+
+/* ----- the window (#modal) and the message panel ----- */
+const GR_W = { on: false, copy: null, box: null };
+// called by closeModal before the window is emptied; if another window opens in its place, nothing moves
+function grBeforeClose() { const m = $('#modal'); GR_W.copy = m.hidden ? null : grCopy('win', $('.modal-box', m), m); }
+new MutationObserver(() => {
+  const m = $('#modal'), on = !m.hidden && !!$('.modal-box', m), p = GR_W.copy; GR_W.copy = null;
+  if (on && !GR_W.on) growIn('win', $('.modal-box', m)); else if (!on && GR_W.on && p) growOut(p);
+  GR_W.on = on;
+}).observe($('#modal'), { attributes: true, attributeFilter: ['hidden'], childList: true });
+
+/* ----- unit menus: a card that opens over its button ----- */
+function umPlace(w) {
+  const m = $('.um-menu', w), b = $('.um-btn', w); if (!m || !b) return;
+  if (isPhone()) {
+    const r = b.getBoundingClientRect(), tb = $('#tabbar'), low = tb && tb.offsetHeight ? tb.getBoundingClientRect().top : innerHeight;
+    m.style.animation = 'none'; UM.y = Math.round(Math.max(10, Math.min(r.top - 8, low - m.offsetHeight - 10)));
+    w.style.setProperty('--um-y', UM.y + 'px');
+  }
+  GR.el = b; GR.at = performance.now(); growIn('menu', m);
+}
+
+/* ----- one line that says what is chosen, and opens into a card with all the choices (Words, Writing, Book exercises) ----- */
+const PK = { open: null };
+function pickCard(id, sum, body) {
+  const on = PK.open === id;
+  return `<div class="pk${on ? ' open' : ''}" data-pk="${id}"><div class="pk-c"><button type="button" class="pk-h" data-pkbtn aria-expanded="${on}"><span class="pk-s">${sum}</span>${CHEV}</button>
+    <div class="pk-b"${on ? '' : ' inert'}>${body}<button type="button" class="btn primary pk-ok" data-pkbtn>Done</button></div></div></div>`;
+}
+function pkSet(id) {
+  const was = PK.open; if (was === id) return; PK.open = id;
+  [was, id].forEach(k => {
+    const p = k && $(`.pk[data-pk="${k}"]`); if (!p) return;
+    const on = k === id, c = $('.pk-c', p), b = $('.pk-b', p), h0 = c.offsetHeight;
+    p.classList.toggle('open', on); b.inert = !on; $('.pk-h', p).setAttribute('aria-expanded', on);
+    const h1 = c.offsetHeight; if (uiStill()) return;
+    p.classList.add('mv');
+    c.getAnimations().forEach(a => a.cancel());
+    c.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: on ? 260 : 170, easing: on ? GR_IN : GR_OUT }).onfinish = () => p.classList.remove('mv');
+    b.animate(on ? [{ opacity: 0 }, { opacity: 0, offset: .15 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: on ? 220 : 80, fill: on ? 'none' : 'both' }).onfinish = e => { if (!on) setTimeout(() => e.target.cancel(), 120); };
+  });
+  document.body.classList.toggle('pkon', !!PK.open);
+}
+const pkClose = () => pkSet(null);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pkbtn]'), p = e.target.closest('.pk');
+  if (b && p) return pkSet(PK.open === p.dataset.pk ? null : p.dataset.pk);
+  if (PK.open && !p && e.target.isConnected && !e.target.closest('#modal, .gr-out')) pkClose();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && PK.open && $('#modal').hidden) pkClose(); });
+
 /* ===== 1.6.0: one frame for everything you answer (styles in player.css) =====
    A Learn level, Quick challenge, the Practice test and the word quizzes share it: ✕ and the progress at the top, the question, and one bar at the
    bottom with the main button, which turns into the green or red answer bar. The results share one ring. */
@@ -13452,7 +13755,7 @@ const nbMine = st => !!(st && st.lid === NB.lid);
 const NB_BACK = '[data-cmenu], [data-back-book], [data-back-gram], [data-wmenu], [data-favback], [data-t="quit"], [data-mkact="quit"], [data-qc="end"], [data-qc="menu"], [data-gm="menu"]';
 const nbSub = () => !document.body.classList.contains('lesson') && !!main.querySelector(NB_BACK);
 // a page of Settings (Learning, Voice…) is one more step: back returns to Settings
-const nbLayers = () => { const b = document.body.classList; return (b.contains('lesson') || b.contains('sess') || nbSub() ? 1 : 0) + ((!$('#modal').hidden || !$('#msg-panel').hidden) ? 1 : 0) + (!$('#modal').hidden && $('#modal .st-sub') ? 1 : 0); };
+const nbLayers = () => { const b = document.body.classList; return (b.contains('lesson') || b.contains('sess') || nbSub() ? 1 : 0) + ((!$('#modal').hidden || !$('#msg-panel').hidden) ? 1 : 0) + (!$('#modal').hidden && $('#modal .st-sub') ? 1 : 0) + (b.contains('pkon') ? 1 : 0); };
 const nbLevel = () => (nbMine(history.state) && history.state.ov) || 0;
 // Changing page. From Learn it is a new step (back returns to Learn); between pages the step is replaced,
 // so back never walks through the tabs: from any page it goes to Learn, and from Learn it leaves.
@@ -13496,7 +13799,7 @@ window.addEventListener('popstate', e => {
   const lvl = st.ov || 0;
   let have = nbLayers();
   if (lvl < have) {
-    if (!$('#msg-panel').hidden) toggleMsgs(false); else if (!$('#modal').hidden) { if ($('#modal .st-sub')) openSettings(); else if ($('#modal .st-ret')) openSettings(ST.ret || ''); else closeModal(); } else nbSessExit();
+    if (!$('#msg-panel').hidden) toggleMsgs(false); else if (!$('#modal').hidden) { if ($('#modal .st-sub')) openSettings(); else if ($('#modal .st-ret')) openSettings(ST.ret || ''); else closeModal(); } else if (document.body.classList.contains('pkon')) { umClose(); pkClose(); } else nbSessExit();
     have = nbLayers();
     if (have > lvl) nbPush(lvl, have);   // it asks first (e.g. leaving the Mock exam) or could not close: the step comes back
     return;
