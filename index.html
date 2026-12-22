@@ -2839,6 +2839,7 @@ select,summary,label:has(input),input:is([type=checkbox],[type=radio],[type=rang
 /* Settings on a computer: one window that keeps its size and place while you go through its pages */
 @media (min-width:761px){:root .modal.st-full{place-items:center}:root .modal.st-full .modal-box{height:min(88vh,800px);max-height:none}}
 .qs-line b small{font-weight:400;color:var(--muted)}
+.st-first{margin-top:20px}
 
 /* ===== 1.6.0: the frame around everything you answer, and the results (player.js) ===== */
 :root{--sel:var(--ink);--sel-bg:var(--paper2);--sel-ink:var(--ink)}
@@ -7415,7 +7416,7 @@ function openHelp() {
     <button type="button" class="icon-btn modal-x" data-modalclose aria-label="Close">✕</button>
     <h1 class="view-title">Info</h1>
     <div class="in-rows">${[['学', 'Learn', 'Levels step by step: a few cards, then a short quiz.'], ['练', 'Practice', 'Quick challenge, grammar with drills, the exercises from your books, and your mistakes.'], ['词', 'Words', 'Word quizzes, how well you know each character, writing, and your favourites.'], ['考', 'Tests', 'Practice test in exam style, and a full 50-question mock exam.'], ['玩', 'Games', 'Panda Run and Bun Shop.']].map(([h, t, d]) => `<div><span class="mc-ic hzf" aria-hidden="true">${h}</span><p><b>${t}</b>${d}</p></div>`).join('')}</div>
-    <h2>Favourites</h2><p>Tap the heart next to a word or task to save it. “Only favourites” on most pages lets you practise just those.</p>
+    <h2>Favourites</h2><p>Tap the heart next to a word or task to save it. You find them all in Words › Favourites. “Only favourites” on most pages lets you practise just those.</p>
     <h2>Your progress</h2><p>It’s saved in this browser on this device. In Settings you can turn on Sync or save a backup.</p>
     <div class="card-actions help-end"><button type="button" class="btn primary" data-tutorial>Tutorial</button><button type="button" class="btn" data-install>Install the app</button><button type="button" class="btn" data-about>About this app</button><button type="button" class="btn" data-report>Report a mistake or bug</button></div>
     <p class="small muted">Found something wrong? Write to <b>draunic@gmail.com</b>. Please say which page and which exercise.</p>
@@ -10598,14 +10599,14 @@ document.addEventListener('click', e => {
 const MSGS = [
   // Keep each message short: one or two sentences, details under "More".
   { id: 'install-1', when: () => !isStandalone(), title: 'Install the app', html: () => `<p>Panda Chinese can now be installed on your phone. It opens like an app and works without internet.</p><p><button type="button" class="btn sm" data-install>How to install</button></p>${msgMore(`<p><b>iPhone and Safari:</b> ${SAFARI_WHY}</p>`)}` },
-  { id: 'voice-1', title: 'The voice is still improving', html: () => `<p>The recorded voice is still being fine-tuned and gets better with every update.</p>${msgMore('<p>Some words or tones may not sound perfect yet. No sound right now? Turn off listening exercises in Settings.</p><p><button type="button" class="btn sm" data-stpage="learning">Open Settings</button></p>')}` },
+  { id: 'voice-1', title: 'The voice is still improving', html: () => `<p>The recorded voice is still being fine-tuned and gets better with every update.</p>${msgMore('<p>Some words or tones may not sound perfect yet. No sound right now? Turn off listening exercises in Settings.</p><p><button type="button" class="btn sm" data-stpage="">Open Settings</button></p>')}` },
   { id: 'refresh-1', title: 'Getting the newest version', html: () => `<p>If the app looks old, refresh the page.</p>${msgMore(`<ul><li><b>Computer:</b> Ctrl+F5 (Mac: Cmd+Shift+R)</li><li><b>Phone:</b> pull the page down, or close the tab and open the app again</li></ul><p class="small muted">This also applies when you open the app from a bookmark or your Home Screen. You’re on version ${APP_VERSION}.</p>`)}` },
   { id: 'safari-1', title: 'Keep your progress safe', html: () => `<p>Your progress is saved in this browser. Turn on Sync in Settings (My account), or save a backup now and then.</p><p><button type="button" class="btn sm" data-stpage="progress">Save a backup</button></p>${msgMore('<p><b>iPhone, iPad or Mac with Safari?</b> Safari deletes saved progress after 7 days without opening the app.</p><ul><li><b>iPhone and iPad:</b> Share → Add to Home Screen, and open the app from there.</li><li><b>Mac:</b> use Chrome, Edge or Firefox.</li></ul>')}` }
 ];
 function msgMore(html) { return `<details class="msg-more"><summary>More</summary>${html}</details>`; }
 const msgList = () => MSGS.filter(m => !m.when || m.when());
 // The button is a plain bell. A red dot with a number shows only while something is unread.
-// On phones the bell is in the top row only while something is unread; the messages are always under Settings → More.
+// On phones the bell is in the top row only while something is unread; the messages are always under Settings › Help and info.
 const msgUnread = () => { const seen = S.msgSeen || []; return msgList().filter(m => !seen.includes(m.id)).length; };
 function msgBtnHtml(cls = '') {
   if (!msgList().length) return '';
@@ -13125,16 +13126,6 @@ document.addEventListener('click', e => {
   vwClose();
 });
 
-/* ----- Settings: a card above "More" (phone and computer alike) that leads to installing the app;
-   inside the installed app it offers the voice for offline use instead ----- */
-function qsInstallHtml() {
-  const app = isStandalone(), pc = pwaKind() === 'pc';
-  if (app && (!vdlOk() || S.voiceDl === vdlFiles().length)) return '';
-  const t = app ? 'Use the voice without internet' : pc ? 'Panda Chinese on your phone' : 'Install the app';
-  const s = app ? `Download it once: about ${vdlMB()} MB` : pc ? 'Install it on your phone: it works like an app, even offline' : 'Opens like an app and works without internet';
-  return `<div class="qs-grp"><h3>${app ? 'Offline' : 'Install'}</h3><button type="button" class="qs-card" data-install>${pandaSvg('yay', 'qs-pd', '', true)}<span class="qs-l"><b>${t}</b><small>${s}</small></span><span class="qs-go" aria-hidden="true">›</span></button></div>`;
-}
-
 /* ----- a new version while opening: the panda shows it is downloading (up to 10 s), then the app opens
    anyway and the download goes on; when it is ready the app restarts by itself, or offers to. ----- */
 const T0 = Date.now(), UPD_WAIT = 10000;
@@ -13202,10 +13193,10 @@ setTimeout(() => { const b = document.getElementById('boot'); if (b) { b.classLi
    A category opens its own page (← back to Settings). Phones: full screen. ----- */
 const ST_PAGES = [
   ['account', '人', 'My account', 'Your name and sync across devices'],
-  ['learning', '学', 'Learning', 'Tones, tone colours, character size, course'],
+  ['learning', '学', 'Learning', 'Tones, tone colours, questions a day'],
   ['voice', '声', 'Voice and sound', 'Recorded voice, speed, offline, sound effects'],
   ['progress', '存', 'Backup and reset', 'Save, load, start over'],
-  ['help', '问', 'Help and info', 'Info, tutorial, install, report a mistake'],
+  ['help', '问', 'Help and info', 'Messages, tutorial, report a mistake'],
   ['msgs', '信', 'Messages', 'News and tips from the app']
 ];
 // the line under a category says how things are now, so you don't have to open it to see
@@ -13215,27 +13206,26 @@ const stNow = k => k === 'learning' ? `${S.settings.strict ? 'Tones must be righ
 const ST = { page: '', q: '' };
 const stAgo = t => { if (!t) return 'Not yet'; const d = Math.floor((Date.now() - t) / 864e5); return d < 1 ? 'Today' : d === 1 ? 'Yesterday' : `${d} days ago`; };
 function stMain() {
-  const n = userName(), done = Object.keys(S.learn || {}).length, course = (COURSES.find(c => c[0] === (S.settings.course || 'cc1')) || COURSES[0])[1];
-  const unread = msgUnread(), rate = (S.settings && S.settings.rate) || 0.6, favN = Object.keys(S.favs || {}).length;
+  const n = userName(), done = Object.keys(S.learn || {}).length;
+  const unread = msgUnread(), rate = (S.settings && S.settings.rate) || 0.6;
   return `<button type="button" class="qs-card st-acct" data-stpage="account">${pandaSvg('happy', 'st-av', '', true)}<span class="qs-l"><b class="st-nm">${n ? esc(n) : 'Add your name'}</b><small>${done} level${done === 1 ? '' : 's'} done</small>
       <span class="st-acc-l"><span class="hzf" aria-hidden="true">云</span> <b>My account</b> · <span id="sy-short">${esc(syShort())}</span></span></span><span class="qs-go" aria-hidden="true">›</span></button>
-    <div class="st-tiles" style="--n:${stInstTile() ? 4 : 3}">
-      <button type="button" class="st-tile" data-favs><span class="st-ti" aria-hidden="true">${HEART}</span><b>Favourites</b><small>${favN} saved</small></button>
-      <button type="button" class="st-tile" data-stpage="progress"><span class="st-ti hzf" aria-hidden="true">存</span><b>Backup</b><small>${SY.st && SY.st.on ? 'Synced' : stAgo(S.lastBackup)}</small></button>
-      <button type="button" class="st-tile" data-stpage="msgs"><span class="st-ti hzf" aria-hidden="true">信</span><b>Messages</b><small>${unread ? `${unread} new` : 'News, tips'}</small>${unread ? `<span class="st-n">${unread}</span>` : ''}</button>${stInstTile()}</div>
-    <div class="qs-grp"><h3>Most used</h3>
+    <div class="qs-grp st-first"><h3>Most used</h3>
       ${qsw('listen', !noListenOn(), 'Listening exercises', 'Questions where you listen')}
       ${qsw('pinyin', !!S.settings.pinyin, 'Pinyin under characters', 'In exercises, tests and grammar')}
       <div class="qs-line"><b>Voice speed</b><div class="seg" role="group" aria-label="Voice speed">${VOICE_RATES.map(([l, r]) => `<button type="button" aria-pressed="${rate === r}" data-rate="${r}">${l}</button>`).join('')}</div></div>
+    </div>
+    <div class="qs-grp"><h3>Look</h3>
       <div class="qs-line"><b>Style</b>${styleSeg()}</div>
-      <div class="qs-line"><b>Colours</b>${themeSeg()}</div></div>
-    <div class="qs-grp"><h3>More settings</h3><div class="st-cats">${ST_PAGES.filter(p => p[0] !== 'account' && p[0] !== 'msgs').map(([k, hz, l, sub]) => stRow(`data-stpage="${k}"`, hz, l, stNow(k) || sub, k === 'help' && unread ? `<span class="st-n">${unread}</span>` : '')).join('')}</div></div>
+      <div class="qs-line"><b>Light or dark</b>${themeSeg()}</div>
+      <div class="qs-line"><b>Character size</b>${zhSeg()}</div></div>
+    <div class="qs-grp"><h3>More settings</h3><div class="st-cats">${ST_PAGES.filter(p => p[0] !== 'account' && p[0] !== 'msgs').map(([k, hz, l, sub]) => stRow(`data-stpage="${k}"`, hz, l, stNow(k) || sub, k === 'help' && unread ? `<span class="st-n">${unread}</span>` : '')).join('')}${stInstRow()}</div></div>
     <p class="qs-ver"><button type="button" class="link" data-notes>Version ${APP_VERSION}: what’s new</button><button type="button" class="link" data-about>About</button></p>`;
 }
-// the fourth shortcut: install the app (in the installed app: the voice for offline use, until it is downloaded)
-function stInstTile() {
-  const app = isStandalone(); if (app && (!vdlOk() || S.voiceDl === vdlFiles().length)) return '';
-  return `<button type="button" class="st-tile" data-install><span class="st-ti hzf" aria-hidden="true">${app ? '声' : '装'}</span><b>${app ? 'Offline' : 'Install'}</b><small>${app ? 'Voice' : 'Get the app'}</small></button>`;
+// Install has its own row on the first page, until the app is installed; in the installed app: the voice for offline use, until it is downloaded
+function stInstRow() {
+  if (!isStandalone()) return stRow('data-install', '装', 'Install the app', 'Opens like an app, works offline');
+  return vdlOk() && S.voiceDl !== vdlFiles().length ? stRow('data-stpage="voice"', '下', 'Listen without internet', `Download the voice once, about ${vdlMB()} MB`) : '';
 }
 const stRow = (attr, hz, l, sub, extra = '') => `<button type="button" class="qs-card st-cat" ${attr}><span class="st-ci hzf" aria-hidden="true">${hz}</span><span class="qs-l"><b>${l}</b><small>${sub}</small></span>${extra}<span class="qs-go" aria-hidden="true">›</span></button>`;
 // Search in Settings: every setting, with its real switch (it works right there), and the pages that hold the rest
@@ -13247,14 +13237,13 @@ function stIndex() {
     ['Most used', 'pinyin under characters romanization letters reading help', () => qsw('pinyin', !!S.settings.pinyin, 'Pinyin under characters', 'In exercises, tests and grammar')],
     ['Voice and sound', 'voice speed slow fast rate audio speak', () => line('Voice speed', rates)],
     ['Look', 'style classic bamboo green sweet pink look design theme', () => line('Style', styleSeg())],
-    ['Look', 'colours colors dark light night mode theme device auto', () => line('Colours', themeSeg())],
+    ['Look', 'colours colors dark light night mode theme device auto', () => line('Light or dark', themeSeg())],
     ['Learning', 'tones must be right strict tone mistake', () => qsw('strict', !!S.settings.strict, 'Tones must be right', 'A wrong tone counts as a mistake')],
     ['Learning', 'tone colours colors pinyin colour', () => qsw('tc', !!S.settings.toneCol, 'Tone colours', 'Pinyin in one colour per tone')],
     ['Learning', 'say the answer aloud pronunciation hear sound after voice', () => qsw('sayAns', sayAnsOn(), 'Say the answer', 'Hear the right answer after every question')],
     ...(SPEAKING ? [['Learning', 'speaking exercises speak microphone record talk', () => qsw('speak', spWant(), 'Speaking exercises', 'Record yourself and compare')]] : []),
     ['Learning', 'daily practice questions a day number review size', () => `<div class="qs-line"><b>Questions a day <small>in Daily practice</small></b>${dailySeg()}</div>`],
-    ['Learning', 'character size larger bigger font text zoom', () => line('Character size', zhSeg())],
-    ['Learning', 'course book contemporary chinese hsk', () => line('Course', courseSelect('set'))],
+    ['Look', 'character size larger bigger font text zoom', () => line('Character size', zhSeg())],
     ['Voice and sound', 'recorded voice natural audio', () => qsw('rec', recWanted(), 'Recorded voice', 'A natural voice recorded for this app')],
     ['Voice and sound', 'sound effects ding bonk sfx beep', () => qsw('sfx', sfxOn(), 'Sound effects', 'Ding for right, bonk for wrong')],
     ['Voice and sound', 'device voice offline download without internet test voice', () => stRow('data-stpage="voice"', '声', 'Voice and sound', 'Test the voice, offline voice, device voice')],
@@ -13265,7 +13254,7 @@ function stIndex() {
     ['Favourites', 'favourites favorites star saved', () => stRow('data-favs', HEART, 'Favourites', 'Words and tasks you saved')],
     ['Help and info', 'help info tutorial tour film video guide how', () => stRow('data-help', '?', 'Info', 'What is where in the app') + stRow('data-tutorial', '看', 'Tutorial', 'A half-minute film about the app')],
     ['Help and info', 'report mistake error bug wrong contact email', () => stRow('data-report', '错', 'Report a mistake', 'Found something wrong? Tell us')],
-    ['Help and info', 'install app home screen phone offline', () => isStandalone() ? '' : stRow('data-install', '装', 'Install the app', 'On your phone it opens like an app')],
+    ['More settings', 'install app home screen phone offline download voice without internet', stInstRow],
     ['Help and info', 'messages news bell notifications', () => msgList().length ? stRow('data-stpage="msgs"', '信', 'Messages', 'News and tips from the app') : ''],
     ['Help and info', 'version what’s new whats new changes update about', () => stRow('data-notes', '新', 'What’s new', `Version ${APP_VERSION}`) + stRow('data-about', '熊', 'About', 'Who made the app')]
   ];
@@ -13285,9 +13274,7 @@ function stPage(k) {
       ${qsw('sayAns', sayAnsOn(), 'Say the answer', 'Hear the right answer after every question')}
       ${SPEAKING ? qsw('speak', spWant(), 'Speaking exercises', 'Record yourself and compare') : ''}
       <div class="qs-line"><b>Questions a day <small>in Daily practice</small></b>${dailySeg()}</div>
-      <div class="qs-line"><b>Character size</b>${zhSeg()}</div>
-      <div class="qs-line"><b>Course</b>${courseSelect('set')}</div>
-      <p class="small muted">HSK is coming later.</p></div>`;
+    </div>`;
   if (k === 'voice') return stVoice();
   if (k === 'msgs') {   // the same messages as the red button, here inside Settings (they count as read)
     const list = msgList(), seen = S.msgSeen || [];
@@ -13298,8 +13285,7 @@ function stPage(k) {
   if (k === 'account') { const n = userName(); return `<div class="qs-grp"><div class="st-me">${pandaSvg('happy', 'st-av', '', true)}<div class="st-me-t">
       <button type="button" class="st-name" data-stname aria-label="Change your name">${n ? esc(n) : 'Add your name'} <span class="st-pen" aria-hidden="true">✎</span></button>
       <small>The name the panda uses. Only you see it.</small></div></div></div><h2 class="st-h2">Sync across devices</h2>${syPageHtml()}`; }
-  if (k === 'progress') return `<div class="qs-grp"><h3>Favourites</h3><div class="qs-more"><button type="button" class="btn" data-favs>${HEART} Your favourites</button></div></div>
-    <div class="qs-grp"><h3>Backup</h3>
+  if (k === 'progress') return `<div class="qs-grp"><h3>Backup</h3>
     <p class="small">Your progress and favourites are saved <b>in this browser, on this device</b>. A backup lets you keep them safe or move them to another device. Or turn on <button type="button" class="link" data-stpage="account">Sync</button> to have them on all your devices.</p>
     <div class="bk-panel">
       <div class="card-actions"><button type="button" class="btn primary" data-bksave>Save backup file</button><button type="button" class="btn" data-bkload>Load backup file</button><input type="file" id="bk-file" accept=".json,application/json" hidden></div>
@@ -13320,8 +13306,7 @@ function stPage(k) {
   const row = stRow;
   return `<div class="qs-grp"><div class="qs-more st-rows">
       ${row('data-help', '?', 'Info', 'What is where in the app')}${row('data-tutorial', '看', 'Tutorial', 'A half-minute film about the app')}
-      ${msgList().length ? row('data-stpage="msgs"', '信', 'Messages', 'News and tips from the app', n ? `<span class="st-n">${n}</span>` : '') : ''}${row('data-report', '错', 'Report a mistake', 'Found something wrong? Tell us')}
-      ${isStandalone() ? '' : row('data-install', '装', 'Install the app', 'On your phone it opens like an app')}</div></div>`;
+      ${msgList().length ? row('data-stpage="msgs"', '信', 'Messages', 'News and tips from the app', n ? `<span class="st-n">${n}</span>` : '') : ''}${row('data-report', '错', 'Report a mistake', 'Found something wrong? Tell us')}</div></div>`;
 }
 // Voice and sound: the same switches and rows as the rest of Settings
 function stVoice() {
@@ -13338,8 +13323,8 @@ function stVoice() {
         <li><b>Computer:</b> open the app in <b>Microsoft Edge</b>. It has free, natural-sounding Chinese voices; their names end in “Online (Natural)”.</li>
         <li><b>Android:</b> in Settings, search for “Text-to-speech”, choose Google’s engine and install the Chinese (Mandarin) voice.</li>
         <li><b>iPhone and iPad:</b> Settings → Accessibility → Spoken Content → Voices → Chinese, and download a voice.</li>
-        <li>Then restart the browser and choose the voice above.</li></ul></details></div></div>
-    <div class="qs-grp"><h3>Sound</h3>${qsw('sfx', sfxOn(), 'Sound effects', 'Ding for right, bonk for wrong')}</div>`;
+        <li>Then restart the browser and choose the voice above.</li></ul></details></div>
+      ${qsw('sfx', sfxOn(), 'Sound effects', 'Ding for right, bonk for wrong')}</div>`;
 }
 // going between Settings and a category: no new fade-in of the whole window (it flashed the app behind it), only the content slides in;
 // back on Settings, you are where you were
