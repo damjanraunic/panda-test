@@ -35,19 +35,30 @@ function fresh(url, key, ms) {
 let UPD = { st: 'none', t: 0 };
 async function tell(msg) { UPD = { ...msg, t: Date.now() }; for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ pc: 'upd', ...msg }); }
 const sig = r => r && (r.headers.get('etag') || r.headers.get('last-modified') || r.headers.get('content-length') || '');
+const sizeOf = r => ((r.headers.get('etag') || '').match(/^(?:W\/)?"[0-9a-f]+-([0-9a-f]+)"$/) || [])[1];
+async function same(a, b) {
+  if (a.size !== b.size) return false;
+  const [x, y] = (await Promise.all([a.arrayBuffer(), b.arrayBuffer()])).map(d => new Uint8Array(d));
+  return x.every((v, i) => v === y[i]);
+}
 async function checkNew(url, key) {
   try {
     const c = await caches.open(CORE), old = await c.match(key);
     const r = await fetch(url, { cache: 'no-cache' });
     if (!r.ok) return tell({ st: 'none' });
     if (old && sig(old) && sig(old) === sig(r)) return tell({ st: 'none' });
-    await tell({ st: 'downloading', p: 0 });
+    // GitHub's servers can give the very same page different etags ("time-size"): with the same size, look quietly first
+    const quiet = !!old && !!sizeOf(old) && sizeOf(old) === sizeOf(r);
+    if (!quiet) await tell({ st: 'downloading', p: 0 });
     // read it piece by piece, so the page can show how far it is
     // (the size of the saved version is the best guess: the server may send the page compressed)
     const total = (old ? (await old.clone().blob()).size : 0) || +r.headers.get('content-length') || 0, parts = []; let got = 0, last = 0;
     const rd = r.body && r.body.getReader ? r.body.getReader() : null;
-    if (rd) for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; const pc = total ? Math.floor(got * 100 / total) : 0; if (pc >= last + 5) { last = pc; tell({ st: 'downloading', p: Math.min(99, pc) }); } }
+    if (rd) for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; const pc = total ? Math.floor(got * 100 / total) : 0; if (!quiet && pc >= last + 5) { last = pc; tell({ st: 'downloading', p: Math.min(99, pc) }); } }
     const body = rd ? new Blob(parts) : await r.blob();
+    // the same page after all: nothing to tell, only remember the new etag
+    if (old && await same(await old.clone().blob(), body)) { await c.put(key, new Response(body, { status: 200, headers: r.headers })); return tell({ st: 'none' }); }
+    if (quiet) await tell({ st: 'downloading', p: 99 });
     // the stroke data the new version needs, before it is called ready (so it also works offline)
     await saveStrokes(c, body, url);
     await c.put(key, new Response(body, { status: 200, headers: r.headers }));
